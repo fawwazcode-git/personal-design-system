@@ -1,0 +1,1415 @@
+{
+  "primitive": {
+    "color": {
+      "brandPalettes": {
+        "technologyCorporate": {
+          "corporateBlue": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.078431,
+                  0.168627,
+                  0.290196
+                ],
+                "hex": "#142B4A"
+              },
+              "$type": "color",
+              "$description": "Corporate Blue primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.145098,
+                  0.388235,
+                  0.921569
+                ],
+                "hex": "#2563EB"
+              },
+              "$type": "color",
+              "$description": "Corporate Blue secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.023529,
+                  0.713725,
+                  0.831373
+                ],
+                "hex": "#06B6D4"
+              },
+              "$type": "color",
+              "$description": "Corporate Blue accent brand color."
+            }
+          },
+          "cyberTech": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.043137,
+                  0.066667,
+                  0.12549
+                ],
+                "hex": "#0B1120"
+              },
+              "$type": "color",
+              "$description": "Cyber Tech primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.113725,
+                  0.305882,
+                  0.847059
+                ],
+                "hex": "#1D4ED8"
+              },
+              "$type": "color",
+              "$description": "Cyber Tech secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.133333,
+                  0.827451,
+                  0.933333
+                ],
+                "hex": "#22D3EE"
+              },
+              "$type": "color",
+              "$description": "Cyber Tech accent brand color."
+            }
+          },
+          "modernSaas": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.2,
+                  0.254902,
+                  0.333333
+                ],
+                "hex": "#334155"
+              },
+              "$type": "color",
+              "$description": "Modern SaaS primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.231373,
+                  0.509804,
+                  0.964706
+                ],
+                "hex": "#3B82F6"
+              },
+              "$type": "color",
+              "$description": "Modern SaaS secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.219608,
+                  0.741176,
+                  0.972549
+                ],
+                "hex": "#38BDF8"
+              },
+              "$type": "color",
+              "$description": "Modern SaaS accent brand color."
+            }
+          }
+        },
+        "natureSustainability": {
+          "forestGreen": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.094118,
+                  0.227451,
+                  0.176471
+                ],
+                "hex": "#183A2D"
+              },
+              "$type": "color",
+              "$description": "Forest Green primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.247059,
+                  0.462745,
+                  0.321569
+                ],
+                "hex": "#3F7652"
+              },
+              "$type": "color",
+              "$description": "Forest Green secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.639216,
+                  0.694118,
+                  0.541176
+                ],
+                "hex": "#A3B18A"
+              },
+              "$type": "color",
+              "$description": "Forest Green accent brand color."
+            }
+          },
+          "freshOrganic": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.321569,
+                  0.47451,
+                  0.435294
+                ],
+                "hex": "#52796F"
+              },
+              "$type": "color",
+              "$description": "Fresh Organic primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.517647,
+                  0.662745,
+                  0.54902
+                ],
+                "hex": "#84A98C"
+              },
+              "$type": "color",
+              "$description": "Fresh Organic secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.913725,
+                  0.768627,
+                  0.415686
+                ],
+                "hex": "#E9C46A"
+              },
+              "$type": "color",
+              "$description": "Fresh Organic accent brand color."
+            }
+          },
+          "earthyNatural": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.376471,
+                  0.423529,
+                  0.219608
+                ],
+                "hex": "#606C38"
+              },
+              "$type": "color",
+              "$description": "Earthy Natural primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.65098,
+                  0.541176,
+                  0.392157
+                ],
+                "hex": "#A68A64"
+              },
+              "$type": "color",
+              "$description": "Earthy Natural secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.866667,
+                  0.631373,
+                  0.368627
+                ],
+                "hex": "#DDA15E"
+              },
+              "$type": "color",
+              "$description": "Earthy Natural accent brand color."
+            }
+          }
+        },
+        "luxuryPremium": {
+          "classicLuxury": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.090196,
+                  0.090196,
+                  0.090196
+                ],
+                "hex": "#171717"
+              },
+              "$type": "color",
+              "$description": "Classic Luxury primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.772549,
+                  0.643137,
+                  0.427451
+                ],
+                "hex": "#C5A46D"
+              },
+              "$type": "color",
+              "$description": "Classic Luxury secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.960784,
+                  0.941176,
+                  0.909804
+                ],
+                "hex": "#F5F0E8"
+              },
+              "$type": "color",
+              "$description": "Classic Luxury accent brand color."
+            }
+          },
+          "modernLuxury": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.160784,
+                  0.145098,
+                  0.141176
+                ],
+                "hex": "#292524"
+              },
+              "$type": "color",
+              "$description": "Modern Luxury primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.658824,
+                  0.635294,
+                  0.619608
+                ],
+                "hex": "#A8A29E"
+              },
+              "$type": "color",
+              "$description": "Modern Luxury secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.839216,
+                  0.772549,
+                  0.647059
+                ],
+                "hex": "#D6C5A5"
+              },
+              "$type": "color",
+              "$description": "Modern Luxury accent brand color."
+            }
+          },
+          "softLuxury": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.419608,
+                  0.356863,
+                  0.313725
+                ],
+                "hex": "#6B5B50"
+              },
+              "$type": "color",
+              "$description": "Soft Luxury primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.721569,
+                  0.662745,
+                  0.603922
+                ],
+                "hex": "#B8A99A"
+              },
+              "$type": "color",
+              "$description": "Soft Luxury secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.945098,
+                  0.913725,
+                  0.862745
+                ],
+                "hex": "#F1E9DC"
+              },
+              "$type": "color",
+              "$description": "Soft Luxury accent brand color."
+            }
+          }
+        },
+        "foodBeverage": {
+          "coffeeWarm": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.360784,
+                  0.25098,
+                  0.2
+                ],
+                "hex": "#5C4033"
+              },
+              "$type": "color",
+              "$description": "Coffee & Warm primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.768627,
+                  0.643137,
+                  0.517647
+                ],
+                "hex": "#C4A484"
+              },
+              "$type": "color",
+              "$description": "Coffee & Warm secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.85098,
+                  0.466667,
+                  0.270588
+                ],
+                "hex": "#D97745"
+              },
+              "$type": "color",
+              "$description": "Coffee & Warm accent brand color."
+            }
+          },
+          "freshNatural": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.321569,
+                  0.47451,
+                  0.435294
+                ],
+                "hex": "#52796F"
+              },
+              "$type": "color",
+              "$description": "Fresh & Natural primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.792157,
+                  0.823529,
+                  0.772549
+                ],
+                "hex": "#CAD2C5"
+              },
+              "$type": "color",
+              "$description": "Fresh & Natural secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.913725,
+                  0.768627,
+                  0.415686
+                ],
+                "hex": "#E9C46A"
+              },
+              "$type": "color",
+              "$description": "Fresh & Natural accent brand color."
+            }
+          },
+          "modernPlayful": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.94902,
+                  0.419608,
+                  0.356863
+                ],
+                "hex": "#F26B5B"
+              },
+              "$type": "color",
+              "$description": "Modern & Playful primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.956863,
+                  0.635294,
+                  0.380392
+                ],
+                "hex": "#F4A261"
+              },
+              "$type": "color",
+              "$description": "Modern & Playful secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.14902,
+                  0.27451,
+                  0.32549
+                ],
+                "hex": "#264653"
+              },
+              "$type": "color",
+              "$description": "Modern & Playful accent brand color."
+            }
+          },
+          "artisanRustic": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.611765,
+                  0.290196,
+                  0.196078
+                ],
+                "hex": "#9C4A32"
+              },
+              "$type": "color",
+              "$description": "Artisan & Rustic primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.690196,
+                  0.537255,
+                  0.407843
+                ],
+                "hex": "#B08968"
+              },
+              "$type": "color",
+              "$description": "Artisan & Rustic secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.901961,
+                  0.8,
+                  0.698039
+                ],
+                "hex": "#E6CCB2"
+              },
+              "$type": "color",
+              "$description": "Artisan & Rustic accent brand color."
+            }
+          }
+        },
+        "creativeDigital": {
+          "digitalViolet": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.192157,
+                  0.180392,
+                  0.505882
+                ],
+                "hex": "#312E81"
+              },
+              "$type": "color",
+              "$description": "Digital Violet primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.388235,
+                  0.4,
+                  0.945098
+                ],
+                "hex": "#6366F1"
+              },
+              "$type": "color",
+              "$description": "Digital Violet secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.654902,
+                  0.545098,
+                  0.980392
+                ],
+                "hex": "#A78BFA"
+              },
+              "$type": "color",
+              "$description": "Digital Violet accent brand color."
+            }
+          },
+          "vibrantCreative": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.901961,
+                  0.223529,
+                  0.27451
+                ],
+                "hex": "#E63946"
+              },
+              "$type": "color",
+              "$description": "Vibrant Creative primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.956863,
+                  0.635294,
+                  0.380392
+                ],
+                "hex": "#F4A261"
+              },
+              "$type": "color",
+              "$description": "Vibrant Creative secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.415686,
+                  0.298039,
+                  0.576471
+                ],
+                "hex": "#6A4C93"
+              },
+              "$type": "color",
+              "$description": "Vibrant Creative accent brand color."
+            }
+          },
+          "modernGradient": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.145098,
+                  0.388235,
+                  0.921569
+                ],
+                "hex": "#2563EB"
+              },
+              "$type": "color",
+              "$description": "Modern Gradient primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.486275,
+                  0.227451,
+                  0.929412
+                ],
+                "hex": "#7C3AED"
+              },
+              "$type": "color",
+              "$description": "Modern Gradient secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.023529,
+                  0.713725,
+                  0.831373
+                ],
+                "hex": "#06B6D4"
+              },
+              "$type": "color",
+              "$description": "Modern Gradient accent brand color."
+            }
+          }
+        },
+        "minimalEditorial": {
+          "pureMinimal": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.090196,
+                  0.090196,
+                  0.090196
+                ],
+                "hex": "#171717"
+              },
+              "$type": "color",
+              "$description": "Pure Minimal primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.45098,
+                  0.45098,
+                  0.45098
+                ],
+                "hex": "#737373"
+              },
+              "$type": "color",
+              "$description": "Pure Minimal secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.831373,
+                  0.831373,
+                  0.831373
+                ],
+                "hex": "#D4D4D4"
+              },
+              "$type": "color",
+              "$description": "Pure Minimal accent brand color."
+            }
+          },
+          "editorialClassic": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.160784,
+                  0.145098,
+                  0.141176
+                ],
+                "hex": "#292524"
+              },
+              "$type": "color",
+              "$description": "Editorial Classic primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.658824,
+                  0.635294,
+                  0.619608
+                ],
+                "hex": "#A8A29E"
+              },
+              "$type": "color",
+              "$description": "Editorial Classic secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.690196,
+                  0.537255,
+                  0.407843
+                ],
+                "hex": "#B08968"
+              },
+              "$type": "color",
+              "$description": "Editorial Classic accent brand color."
+            }
+          },
+          "warmMinimal": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.341176,
+                  0.32549,
+                  0.305882
+                ],
+                "hex": "#57534E"
+              },
+              "$type": "color",
+              "$description": "Warm Minimal primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.658824,
+                  0.635294,
+                  0.619608
+                ],
+                "hex": "#A8A29E"
+              },
+              "$type": "color",
+              "$description": "Warm Minimal secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.839216,
+                  0.772549,
+                  0.709804
+                ],
+                "hex": "#D6C5B5"
+              },
+              "$type": "color",
+              "$description": "Warm Minimal accent brand color."
+            }
+          },
+          "monochrome": {
+            "primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "hex": "#000000"
+              },
+              "$type": "color",
+              "$description": "Monochrome primary brand color."
+            },
+            "secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.4,
+                  0.4,
+                  0.4
+                ],
+                "hex": "#666666"
+              },
+              "$type": "color",
+              "$description": "Monochrome secondary brand color."
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "hex": "#FFFFFF"
+              },
+              "$type": "color",
+              "$description": "Monochrome accent brand color."
+            }
+          }
+        }
+      },
+      "neutralProfiles": {
+        "pureNeutral": {
+          "neutral950": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.039216,
+                0.039216,
+                0.039216
+              ],
+              "hex": "#0A0A0A"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 950."
+          },
+          "neutral900": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.090196,
+                0.090196,
+                0.090196
+              ],
+              "hex": "#171717"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 900."
+          },
+          "neutral700": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.25098,
+                0.25098,
+                0.25098
+              ],
+              "hex": "#404040"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 700."
+          },
+          "neutral500": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.45098,
+                0.45098,
+                0.45098
+              ],
+              "hex": "#737373"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 500."
+          },
+          "neutral300": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.831373,
+                0.831373,
+                0.831373
+              ],
+              "hex": "#D4D4D4"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 300."
+          },
+          "neutral200": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.898039,
+                0.898039,
+                0.898039
+              ],
+              "hex": "#E5E5E5"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 200."
+          },
+          "neutral100": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.960784,
+                0.960784,
+                0.960784
+              ],
+              "hex": "#F5F5F5"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 100."
+          },
+          "neutral50": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.980392,
+                0.980392,
+                0.980392
+              ],
+              "hex": "#FAFAFA"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 50."
+          },
+          "white": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#FFFFFF"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral white."
+          }
+        },
+        "coolNeutral": {
+          "neutral950": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.043137,
+                0.066667,
+                0.12549
+              ],
+              "hex": "#0B1120"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 950."
+          },
+          "neutral900": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.066667,
+                0.094118,
+                0.152941
+              ],
+              "hex": "#111827"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 900."
+          },
+          "neutral700": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.215686,
+                0.254902,
+                0.317647
+              ],
+              "hex": "#374151"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 700."
+          },
+          "neutral500": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.419608,
+                0.447059,
+                0.501961
+              ],
+              "hex": "#6B7280"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 500."
+          },
+          "neutral300": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.796078,
+                0.835294,
+                0.882353
+              ],
+              "hex": "#CBD5E1"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 300."
+          },
+          "neutral200": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.886275,
+                0.909804,
+                0.941176
+              ],
+              "hex": "#E2E8F0"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 200."
+          },
+          "neutral100": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.945098,
+                0.960784,
+                0.976471
+              ],
+              "hex": "#F1F5F9"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 100."
+          },
+          "neutral50": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.972549,
+                0.980392,
+                0.988235
+              ],
+              "hex": "#F8FAFC"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 50."
+          },
+          "white": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#FFFFFF"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral white."
+          }
+        },
+        "warmNeutral": {
+          "neutral950": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.109804,
+                0.098039,
+                0.090196
+              ],
+              "hex": "#1C1917"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 950."
+          },
+          "neutral900": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.160784,
+                0.145098,
+                0.141176
+              ],
+              "hex": "#292524"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 900."
+          },
+          "neutral700": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.341176,
+                0.32549,
+                0.305882
+              ],
+              "hex": "#57534E"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 700."
+          },
+          "neutral500": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.470588,
+                0.443137,
+                0.423529
+              ],
+              "hex": "#78716C"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 500."
+          },
+          "neutral300": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.839216,
+                0.827451,
+                0.819608
+              ],
+              "hex": "#D6D3D1"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 300."
+          },
+          "neutral200": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.905882,
+                0.898039,
+                0.894118
+              ],
+              "hex": "#E7E5E4"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 200."
+          },
+          "neutral100": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.960784,
+                0.960784,
+                0.956863
+              ],
+              "hex": "#F5F5F4"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 100."
+          },
+          "neutral50": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.980392,
+                0.980392,
+                0.976471
+              ],
+              "hex": "#FAFAF9"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 50."
+          },
+          "white": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#FFFFFF"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral white."
+          }
+        }
+      },
+      "green": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.941176,
+              0.992157,
+              0.956863
+            ],
+            "hex": "#F0FDF4"
+          },
+          "$type": "color",
+          "$description": "Green color primitive at scale 50."
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.733333,
+              0.968627,
+              0.815686
+            ],
+            "hex": "#BBF7D0"
+          },
+          "$type": "color",
+          "$description": "Green color primitive at scale 200."
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.082353,
+              0.501961,
+              0.239216
+            ],
+            "hex": "#15803D"
+          },
+          "$type": "color",
+          "$description": "Green color primitive at scale 600."
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.086275,
+              0.396078,
+              0.203922
+            ],
+            "hex": "#166534"
+          },
+          "$type": "color",
+          "$description": "Green color primitive at scale 800."
+        }
+      },
+      "red": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.996078,
+              0.94902,
+              0.94902
+            ],
+            "hex": "#FEF2F2"
+          },
+          "$type": "color",
+          "$description": "Red color primitive at scale 50."
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.996078,
+              0.792157,
+              0.792157
+            ],
+            "hex": "#FECACA"
+          },
+          "$type": "color",
+          "$description": "Red color primitive at scale 200."
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.862745,
+              0.14902,
+              0.14902
+            ],
+            "hex": "#DC2626"
+          },
+          "$type": "color",
+          "$description": "Red color primitive at scale 600."
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6,
+              0.105882,
+              0.105882
+            ],
+            "hex": "#991B1B"
+          },
+          "$type": "color",
+          "$description": "Red color primitive at scale 800."
+        }
+      },
+      "amber": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              0.984314,
+              0.921569
+            ],
+            "hex": "#FFFBEB"
+          },
+          "$type": "color",
+          "$description": "Amber color primitive at scale 50."
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.992157,
+              0.901961,
+              0.541176
+            ],
+            "hex": "#FDE68A"
+          },
+          "$type": "color",
+          "$description": "Amber color primitive at scale 200."
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.85098,
+              0.466667,
+              0.023529
+            ],
+            "hex": "#D97706"
+          },
+          "$type": "color",
+          "$description": "Amber color primitive at scale 600."
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.572549,
+              0.25098,
+              0.054902
+            ],
+            "hex": "#92400E"
+          },
+          "$type": "color",
+          "$description": "Amber color primitive at scale 800."
+        }
+      },
+      "blue": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.937255,
+              0.964706,
+              1.0
+            ],
+            "hex": "#EFF6FF"
+          },
+          "$type": "color",
+          "$description": "Blue color primitive at scale 50."
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.74902,
+              0.858824,
+              0.996078
+            ],
+            "hex": "#BFDBFE"
+          },
+          "$type": "color",
+          "$description": "Blue color primitive at scale 200."
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.145098,
+              0.388235,
+              0.921569
+            ],
+            "hex": "#2563EB"
+          },
+          "$type": "color",
+          "$description": "Blue color primitive at scale 600."
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.117647,
+              0.25098,
+              0.686275
+            ],
+            "hex": "#1E40AF"
+          },
+          "$type": "color",
+          "$description": "Blue color primitive at scale 800."
+        }
+      }
+    }
+  }
+}

@@ -175,17 +175,48 @@ Four categories are defined:
 - Info.
 
 Each category uses four roles:
-- Default.
-- Background.
-- Foreground.
-- Border.
 
-| Category | Default | Background | Foreground | Border |
-|---|---|---|---|---|
-| Success | #15803D | #F0FDF4 | #166534 | #BBF7D0 |
-| Error | #DC2626 | #FEF2F2 | #991B1B | #FECACA |
-| Warning | #D97706 | #FFFBEB | #92400E | #FDE68A |
-| Info | #2563EB | #EFF6FF | #1E40AF | #BFDBFE |
+- **Default:** The primary status color used for icons, indicators, and informative visual elements.
+- **Background:** The background color of a status-related component.
+- **Foreground:** The text and content color displayed on the status background.
+- **Border:** The border color used to separate status-related components. When a border is necessary to identify a component or communicate information, it must achieve at least 3:1 contrast against adjacent colors. Decorative borders are not required to meet this threshold.
+
+### 6.1 Primitive-to-Semantic Mapping
+
+The current JSON implementation separates status color values into Primitive Color families and Semantic Color roles.
+
+Primitive status color families:
+
+| Semantic Category | Primitive Family |
+|---|---|
+| Success | `primitive.color.green` |
+| Error | `primitive.color.red` |
+| Warning | `primitive.color.amber` |
+| Info | `primitive.color.blue` |
+
+Each family provides four scales mapped to Semantic Color roles:
+
+| Semantic Role | Primitive Scale |
+|---|---|
+| Default | `600` |
+| Background | `50` |
+| Foreground | `800` |
+| Border | `200` |
+
+The mapping is implemented through aliases in:
+
+- `tokens/primitives/color.json`
+- `tokens/semantic/color.json`
+
+This separation allows Semantic Color roles to maintain consistent system meaning independently of the selected brand palette.
+
+Role usage requirements:
+
+- Default must provide sufficient contrast against its adjacent background when used as an informative visual element.
+- Background must support readable foreground content.
+- Foreground must meet WCAG 2.2 AA text contrast requirements against its intended background: 4.5:1 for normal text and 3:1 for large text.
+- Border must provide sufficient contrast when it is necessary to identify a component or communicate meaningful information.
+- Decorative use alone must not determine semantic color selection.
 
 Semantic colors must not be used purely for decoration.
 
@@ -332,9 +363,25 @@ See:
 | Text colors | Approved Draft |
 | Border colors | Approved Draft |
 | Theme architecture | Approved Draft |
-| Contrast testing | Pending Validation |
-| Token implementation | Pending Implementation |
+| Contrast testing | Partially Validated |
+| Token implementation | Partially Implemented |
 | Combination testing | Pending Validation |
+
+The current contrast validation includes testing of:
+
+- Semantic foreground colors against their defined backgrounds.
+- Semantic default colors against their defined backgrounds when used as informative visual elements.
+- Semantic border colors against their defined backgrounds.
+
+Results:
+
+- All tested foreground combinations meet their applicable text contrast thresholds.
+- All tested default combinations meet the 3:1 non-text contrast threshold.
+- All tested semantic border combinations fail the 3:1 threshold against their defined backgrounds.
+
+Therefore, current semantic border values must not be used as essential identifying or informative boundaries in those tested combinations.
+
+This is a partial validation, not a complete WCAG conformance assessment.
 
 ## 14. Document Status
 
@@ -344,8 +391,8 @@ See:
 
 **Decision Status:** Approved Draft
 
-**Implementation Status:** Not yet implemented as a complete color token package.
+**Implementation Status:** Partially implemented. Primitive Color and Semantic Color tokens are available in JSON. Remaining color token categories and mappings are pending implementation.
 
-**Validation Status:** Pending technical verification.
+**Validation Status:** Partial technical validation completed. Full contrast validation, broader token combination testing, and DTCG compatibility verification remain pending.
 
 Approval of the conceptual specification does not mean that all color combinations have passed accessibility testing.

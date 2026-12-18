@@ -37,6 +37,37 @@ Primitive → Semantic → Component.
 
 Circular dependencies are prohibited.
 
+## 2.1 Current JSON Implementation
+
+The current color token implementation is organized into two JSON files:
+
+| File | Logical Namespace | Token Count |
+|---|---|---:|
+| `tokens/primitives/color.json` | `primitive.color` | 103 |
+| `tokens/semantic/color.json` | `semantic.color` | 16 |
+| **Total** | | **119** |
+
+### Primitive Color Structure
+
+The Primitive Color namespace contains:
+
+- `brandPalettes`: 60 tokens across 20 brand palettes.
+- `neutralProfiles`: 27 tokens across 3 neutral profiles.
+- Status color families (`green`, `red`, `amber`, and `blue`): 16 tokens across four scales.
+
+### Semantic Color Structure
+
+The Semantic Color namespace contains 16 tokens:
+
+- `success`: default, background, foreground, border.
+- `error`: default, background, foreground, border.
+- `warning`: default, background, foreground, border.
+- `info`: default, background, foreground, border.
+
+Semantic color values reference Primitive Color tokens through aliases.
+
+These counts represent the current implementation only. They do not indicate that all token categories in this reference document have been implemented.
+
 # 3. COLOR PALETTE TOKENS
 
 Each palette contains Primary, Secondary, and Accent roles.
@@ -478,15 +509,30 @@ Every supported combination must be tested.
 
 # 17. TOKEN NAMING CONVENTION
 
-- Use kebab-case.
+## 17.1 JSON Source Naming
+
+- Use camelCase for JSON token properties.
 - Use English.
-- Use lowercase.
-- Separate words with hyphens.
+- Use descriptive names.
 - Primitive names describe category and value.
 - Semantic names describe purpose.
 - Component names describe component, property, and state.
+- Avoid ambiguous abbreviations and duplicated names.
 
-Avoid ambiguous or duplicated names.
+## 17.2 Platform Output Naming
+
+- Platform-specific naming conventions are applied during token transformation.
+- CSS Custom Properties use kebab-case.
+- Other platforms may use their native naming conventions.
+- Platform transformations must preserve the original token identity and semantic meaning.
+
+Example:
+
+| Source JSON | CSS Custom Property |
+|---|---|
+| `textPrimary` | `--text-primary` |
+| `backgroundDefault` | `--background-default` |
+| `borderStrong` | `--border-strong` |
 
 # 18. TOKEN IMPLEMENTATION RULES
 
@@ -536,7 +582,7 @@ The following values or implementation details have not been finalized:
 | Exact easing curves | Pending Specification |
 | Interactive target dimensions | Requires detailed specification |
 | Complete component token mappings | Pending Specification |
-| JSON DTCG implementation | Pending Implementation |
+| JSON DTCG implementation | Partially Implemented |
 | CSS variable generation | Pending Implementation |
 | Full color contrast matrix | Pending Validation |
 | Token combination testing | Pending Validation |
@@ -549,9 +595,9 @@ The following values or implementation details have not been finalized:
 
 **Decision Status:** Conceptually agreed upon.
 
-**Implementation Status:** Not yet implemented as a complete token package.
+**Implementation Status:** Partially implemented. Primitive Color and Semantic Color tokens are available in JSON. Other token categories and complete token mappings remain pending.
 
-**Validation Status:** Pending technical verification.
+**Validation Status:** Partial technical validation completed. Full DTCG compatibility, complete contrast validation, and broader token combination testing remain pending.
 
 The values in this document are approved conceptual defaults where marked accordingly. Pending specifications must not be treated as finalized tokens.
 

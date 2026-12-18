@@ -113,6 +113,66 @@ Example:
 }
 ```
 
+> **Note:** The examples in Sections 3.1 and 3.2 are illustrative architecture examples. They do not represent the exact token paths currently implemented in the JSON files. Refer to Section 3.2.1 for the current implementation structure and actual token paths.
+
+### 3.2.1 Current Color Token Implementation
+
+The current JSON implementation uses the Primitive → Semantic architecture defined in this specification.
+
+Physical file organization:
+
+- `tokens/primitives/color.json`
+- `tokens/semantic/color.json`
+
+Logical Primitive namespace:
+
+`primitive.color`
+
+The current Primitive Color implementation contains 103 tokens:
+
+| Group | Structure | Token Count |
+|---|---|---:|
+| Brand palettes | `brandPalettes` | 60 |
+| Neutral profiles | `neutralProfiles` | 27 |
+| Status color families | `green`, `red`, `amber`, `blue` | 16 |
+| **Total** | | **103** |
+
+Status color families use four scales:
+
+- `50`
+- `200`
+- `600`
+- `800`
+
+Example logical paths:
+
+- `primitive.color.brandPalettes`
+- `primitive.color.neutralProfiles`
+- `primitive.color.green.600`
+- `primitive.color.red.600`
+- `primitive.color.amber.600`
+- `primitive.color.blue.600`
+
+Logical Semantic namespace:
+
+`semantic.color`
+
+The current Semantic Color implementation contains 16 tokens:
+
+- Four categories: Success, Error, Warning, and Info.
+- Four roles per category: Default, Background, Foreground, and Border.
+
+Example logical paths:
+
+- `semantic.color.success.default`
+- `semantic.color.error.default`
+- `semantic.color.warning.default`
+- `semantic.color.info.default`
+
+Semantic tokens reference Primitive tokens through aliases. Status color families are independent Primitive values and must not depend on brand palette selections.
+
+Implementation counts describe the current JSON files, not the completion of the entire token architecture.
+
 ### 3.3 Component Tokens
 
 Component tokens define values associated with specific UI components.
