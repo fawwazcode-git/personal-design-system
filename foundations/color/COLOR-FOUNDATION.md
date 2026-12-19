@@ -194,14 +194,14 @@ Primitive status color families:
 | Warning | `primitive.color.amber` |
 | Info | `primitive.color.blue` |
 
-Each family provides four scales mapped to Semantic Color roles:
+Each family provides five primitive scales, with four mapped to Semantic Color roles:
 
 | Semantic Role | Primitive Scale |
 |---|---|
 | Default | `600` |
 | Background | `50` |
 | Foreground | `800` |
-| Border | `200` |
+| Border | `400` |
 
 The mapping is implemented through aliases in:
 
@@ -377,9 +377,18 @@ Results:
 
 - All tested foreground combinations meet their applicable text contrast thresholds.
 - All tested default combinations meet the 3:1 non-text contrast threshold.
-- All tested semantic border combinations fail the 3:1 threshold against their defined backgrounds.
+- All four tested semantic border combinations meet the 3:1 non-text contrast threshold against their defined backgrounds.
 
-Therefore, current semantic border values must not be used as essential identifying or informative boundaries in those tested combinations.
+The tested semantic border contrast ratios are:
+
+| Semantic Category | Contrast Ratio |
+|---|---:|
+| Success | 3.50:1 |
+| Error | 3.51:1 |
+| Warning | 3.50:1 |
+| Info | 3.50:1 |
+
+Therefore, the tested semantic border values meet the minimum contrast requirement against their defined backgrounds. Other combinations and usage contexts still require validation.
 
 This is a partial validation, not a complete WCAG conformance assessment.
 

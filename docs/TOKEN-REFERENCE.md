@@ -43,9 +43,9 @@ The current color token implementation is organized into two JSON files:
 
 | File | Logical Namespace | Token Count |
 |---|---|---:|
-| `tokens/primitives/color.json` | `primitive.color` | 103 |
+| `tokens/primitives/color.json` | `primitive.color` | 107 |
 | `tokens/semantic/color.json` | `semantic.color` | 16 |
-| **Total** | | **119** |
+| **Total** | | **123** |
 
 ### Primitive Color Structure
 
@@ -53,7 +53,7 @@ The Primitive Color namespace contains:
 
 - `brandPalettes`: 60 tokens across 20 brand palettes.
 - `neutralProfiles`: 27 tokens across 3 neutral profiles.
-- Status color families (`green`, `red`, `amber`, and `blue`): 16 tokens across four scales.
+- Status color families (`green`, `red`, `amber`, and `blue`): 20 tokens across five scales (`50`, `200`, `400`, `600`, and `800`).
 
 ### Semantic Color Structure
 

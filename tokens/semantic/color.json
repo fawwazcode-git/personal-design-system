@@ -18,7 +18,7 @@
           "$description": "Success semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.green.200}",
+          "$value": "{primitive.color.green.400}",
           "$type": "color",
           "$description": "Success semantic color for border."
         }
@@ -40,7 +40,7 @@
           "$description": "Error semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.red.200}",
+          "$value": "{primitive.color.red.400}",
           "$type": "color",
           "$description": "Error semantic color for border."
         }
@@ -62,7 +62,7 @@
           "$description": "Warning semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.amber.200}",
+          "$value": "{primitive.color.amber.400}",
           "$type": "color",
           "$description": "Warning semantic color for border."
         }
@@ -84,7 +84,7 @@
           "$description": "Info semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.blue.200}",
+          "$value": "{primitive.color.blue.400}",
           "$type": "color",
           "$description": "Info semantic color for border."
         }

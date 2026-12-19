@@ -128,19 +128,20 @@ Logical Primitive namespace:
 
 `primitive.color`
 
-The current Primitive Color implementation contains 103 tokens:
+The current Primitive Color implementation contains 107 tokens:
 
 | Group | Structure | Token Count |
 |---|---|---:|
 | Brand palettes | `brandPalettes` | 60 |
 | Neutral profiles | `neutralProfiles` | 27 |
-| Status color families | `green`, `red`, `amber`, `blue` | 16 |
-| **Total** | | **103** |
+| Status color families | `green`, `red`, `amber`, `blue` | 20 |
+| **Total** | | **107** |
 
-Status color families use four scales:
+Status color families use five scales:
 
 - `50`
 - `200`
+- `400`
 - `600`
 - `800`
 

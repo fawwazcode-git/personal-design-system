@@ -1221,6 +1221,19 @@
           "$type": "color",
           "$description": "Green color primitive at scale 200."
         },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.294118,
+              0.580392,
+              0.403922
+            ],
+            "hex": "#4B9467"
+          },
+          "$type": "color",
+          "$description": "Green color primitive at scale 400."
+        },
         "600": {
           "$value": {
             "colorSpace": "srgb",
@@ -1274,6 +1287,19 @@
           },
           "$type": "color",
           "$description": "Red color primitive at scale 200."
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.772549,
+              0.4,
+              0.4
+            ],
+            "hex": "#C56666"
+          },
+          "$type": "color",
+          "$description": "Red color primitive at scale 400."
         },
         "600": {
           "$value": {
@@ -1329,6 +1355,19 @@
           "$type": "color",
           "$description": "Amber color primitive at scale 200."
         },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.713725,
+              0.474510,
+              0.219608
+            ],
+            "hex": "#B67938"
+          },
+          "$type": "color",
+          "$description": "Amber color primitive at scale 400."
+        },
         "600": {
           "$value": {
             "colorSpace": "srgb",
@@ -1382,6 +1421,19 @@
           },
           "$type": "color",
           "$description": "Blue color primitive at scale 200."
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.380392,
+              0.501961,
+              0.815686
+            ],
+            "hex": "#6180D0"
+          },
+          "$type": "color",
+          "$description": "Blue color primitive at scale 400."
         },
         "600": {
           "$value": {
