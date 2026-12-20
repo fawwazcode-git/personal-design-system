@@ -3,88 +3,88 @@
     "color": {
       "success": {
         "default": {
-          "$value": "{primitive.color.green.600}",
+          "$value": "{primitive.color.green.scale600}",
           "$type": "color",
           "$description": "Success semantic color for default."
         },
         "background": {
-          "$value": "{primitive.color.green.50}",
+          "$value": "{primitive.color.green.scale50}",
           "$type": "color",
           "$description": "Success semantic color for background."
         },
         "foreground": {
-          "$value": "{primitive.color.green.800}",
+          "$value": "{primitive.color.green.scale800}",
           "$type": "color",
           "$description": "Success semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.green.400}",
+          "$value": "{primitive.color.green.scale400}",
           "$type": "color",
           "$description": "Success semantic color for border."
         }
       },
       "error": {
         "default": {
-          "$value": "{primitive.color.red.600}",
+          "$value": "{primitive.color.red.scale600}",
           "$type": "color",
           "$description": "Error semantic color for default."
         },
         "background": {
-          "$value": "{primitive.color.red.50}",
+          "$value": "{primitive.color.red.scale50}",
           "$type": "color",
           "$description": "Error semantic color for background."
         },
         "foreground": {
-          "$value": "{primitive.color.red.800}",
+          "$value": "{primitive.color.red.scale800}",
           "$type": "color",
           "$description": "Error semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.red.400}",
+          "$value": "{primitive.color.red.scale400}",
           "$type": "color",
           "$description": "Error semantic color for border."
         }
       },
       "warning": {
         "default": {
-          "$value": "{primitive.color.amber.600}",
+          "$value": "{primitive.color.amber.scale600}",
           "$type": "color",
           "$description": "Warning semantic color for default."
         },
         "background": {
-          "$value": "{primitive.color.amber.50}",
+          "$value": "{primitive.color.amber.scale50}",
           "$type": "color",
           "$description": "Warning semantic color for background."
         },
         "foreground": {
-          "$value": "{primitive.color.amber.800}",
+          "$value": "{primitive.color.amber.scale800}",
           "$type": "color",
           "$description": "Warning semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.amber.400}",
+          "$value": "{primitive.color.amber.scale400}",
           "$type": "color",
           "$description": "Warning semantic color for border."
         }
       },
       "info": {
         "default": {
-          "$value": "{primitive.color.blue.600}",
+          "$value": "{primitive.color.blue.scale600}",
           "$type": "color",
           "$description": "Info semantic color for default."
         },
         "background": {
-          "$value": "{primitive.color.blue.50}",
+          "$value": "{primitive.color.blue.scale50}",
           "$type": "color",
           "$description": "Info semantic color for background."
         },
         "foreground": {
-          "$value": "{primitive.color.blue.800}",
+          "$value": "{primitive.color.blue.scale800}",
           "$type": "color",
           "$description": "Info semantic color for foreground."
         },
         "border": {
-          "$value": "{primitive.color.blue.400}",
+          "$value": "{primitive.color.blue.scale400}",
           "$type": "color",
           "$description": "Info semantic color for border."
         }

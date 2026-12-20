@@ -1195,7 +1195,7 @@
         }
       },
       "green": {
-        "50": {
+        "scale50": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1208,7 +1208,7 @@
           "$type": "color",
           "$description": "Green color primitive at scale 50."
         },
-        "200": {
+        "scale200": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1221,7 +1221,7 @@
           "$type": "color",
           "$description": "Green color primitive at scale 200."
         },
-        "400": {
+        "scale400": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1234,7 +1234,7 @@
           "$type": "color",
           "$description": "Green color primitive at scale 400."
         },
-        "600": {
+        "scale600": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1247,7 +1247,7 @@
           "$type": "color",
           "$description": "Green color primitive at scale 600."
         },
-        "800": {
+        "scale800": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1262,7 +1262,7 @@
         }
       },
       "red": {
-        "50": {
+        "scale50": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1275,7 +1275,7 @@
           "$type": "color",
           "$description": "Red color primitive at scale 50."
         },
-        "200": {
+        "scale200": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1288,7 +1288,7 @@
           "$type": "color",
           "$description": "Red color primitive at scale 200."
         },
-        "400": {
+        "scale400": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1301,7 +1301,7 @@
           "$type": "color",
           "$description": "Red color primitive at scale 400."
         },
-        "600": {
+        "scale600": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1314,7 +1314,7 @@
           "$type": "color",
           "$description": "Red color primitive at scale 600."
         },
-        "800": {
+        "scale800": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1329,7 +1329,7 @@
         }
       },
       "amber": {
-        "50": {
+        "scale50": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1342,7 +1342,7 @@
           "$type": "color",
           "$description": "Amber color primitive at scale 50."
         },
-        "200": {
+        "scale200": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1355,7 +1355,7 @@
           "$type": "color",
           "$description": "Amber color primitive at scale 200."
         },
-        "400": {
+        "scale400": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1368,7 +1368,7 @@
           "$type": "color",
           "$description": "Amber color primitive at scale 400."
         },
-        "600": {
+        "scale600": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1381,7 +1381,7 @@
           "$type": "color",
           "$description": "Amber color primitive at scale 600."
         },
-        "800": {
+        "scale800": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1396,7 +1396,7 @@
         }
       },
       "blue": {
-        "50": {
+        "scale50": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1409,7 +1409,7 @@
           "$type": "color",
           "$description": "Blue color primitive at scale 50."
         },
-        "200": {
+        "scale200": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1422,7 +1422,7 @@
           "$type": "color",
           "$description": "Blue color primitive at scale 200."
         },
-        "400": {
+        "scale400": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1435,7 +1435,7 @@
           "$type": "color",
           "$description": "Blue color primitive at scale 400."
         },
-        "600": {
+        "scale600": {
           "$value": {
             "colorSpace": "srgb",
             "components": [
@@ -1448,7 +1448,7 @@
           "$type": "color",
           "$description": "Blue color primitive at scale 600."
         },
-        "800": {
+        "scale800": {
           "$value": {
             "colorSpace": "srgb",
             "components": [

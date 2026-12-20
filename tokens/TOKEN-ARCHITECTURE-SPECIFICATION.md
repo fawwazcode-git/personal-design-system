@@ -7,7 +7,7 @@
 | Version | 0.1.0 |
 | Status | Draft |
 | Decision Status | Approved Draft |
-| Last Updated | 2026-12-18 |
+| Last Updated | 2026-12-20 |
 | Format | JSON |
 | Architecture | Platform-Agnostic |
 
@@ -264,6 +264,11 @@ Example:
 Rules:
 
 - Use camelCase for JSON property names.
+- Apply `camelCase` consistently across all token layers: Primitive, Semantic, Component, and Theme.
+- Token and group names must not begin with `$`.
+- Token and group names must not contain `{`, `}`, or `.`.
+- Token and group names must be unique within their respective group.
+- Logical namespace prefixes must not be duplicated inside token names.
 - Use descriptive names.
 - Avoid ambiguous abbreviations.
 - Avoid unnecessary duplication.
@@ -272,11 +277,28 @@ Rules:
 
 ## 6. Token Reference Strategy
 
-Token aliases use curly-brace references.
+Token references support both curly-brace syntax and JSON Pointer syntax through the `$ref` property, following the applicable DTCG specification.
+
+### Reference Mechanisms
+
+Two reference mechanisms are supported:
+
+1. **Curly-Brace References**
+   - Used for token-to-token aliases.
+   - Reference the complete logical token path.
+   - Example: `{primitive.color.gray900}`.
+
+2. **JSON Pointer References**
+   - Expressed through the `$ref` property.
+   - Follow JSON Pointer syntax and the applicable DTCG reference rules.
+   - Can reference document locations and individual properties where supported by the specification.
+   - Example: `#/primitive/color/gray900`.
+
+Both mechanisms must be supported by the reference resolution system.
 
 ### Reference Path Convention
 
-References must include the logical layer as the root path.
+Curly-brace references must include the logical layer as the root path.
 
 Examples:
 
@@ -285,6 +307,8 @@ Examples:
 - `{component.button.primary.background}`
 
 The layer prefix identifies the token namespace and prevents ambiguity across modular files.
+
+JSON Pointer references must follow the applicable document structure and JSON Pointer syntax.
 
 Reference resolution must map logical paths to the corresponding token definitions, regardless of their physical file locations.
 
@@ -315,13 +339,18 @@ Example:
 }
 ```
 
-Reference rules:
+### Reference Rules
 
-- Every reference must resolve to an existing token.
-- References must preserve compatible token types.
-- Circular references are prohibited.
-- Reference resolution must be deterministic.
-- Broken references must produce validation errors.
+- Every reference must resolve to exactly one valid target.
+- Curly-brace references must use the complete logical namespace path.
+- JSON Pointer references must follow the applicable JSON Pointer and DTCG rules.
+- Both reference mechanisms must preserve compatible token types where type compatibility applies.
+- Circular references and dependency cycles are prohibited.
+- Reference resolution must be deterministic and independent of physical file organization.
+- Broken, ambiguous, or unresolved references must produce validation errors.
+- Token references must not create dependencies that violate the Token Architecture dependency rules.
+- Both reference mechanisms must be included in reference resolution and validation.
+- Custom reference behavior must be explicitly documented and must not silently override standard DTCG behavior.
 
 ## 7. Token Metadata
 
@@ -334,6 +363,14 @@ Tokens use the following metadata conventions:
 | `$description` | Token description |
 | `$deprecated` | Deprecation indicator |
 | `$extensions` | Custom metadata namespace |
+
+Metadata rules:
+
+- Standard DTCG properties must retain their defined meanings and value structures.
+- `$type` may be declared at token or group level and inherited by descendant tokens according to DTCG rules.
+- Token-level `$type` declarations must not conflict with inherited group types.
+- `$extensions` must use documented, uniquely namespaced keys.
+- Custom metadata must not redefine or override standard DTCG properties.
 
 Example:
 
@@ -360,9 +397,11 @@ Custom metadata must use the `$extensions` namespace to avoid conflicts with sta
 
 Deprecation metadata:
 
-- `$deprecated` indicates that a token is deprecated.
+- `$deprecated` identifies a token or group that should no longer be used.
+- The value may be a boolean or a string containing the deprecation reason, according to the applicable DTCG specification.
 - Deprecated tokens may remain available for backward compatibility.
 - Deprecated tokens must not be used in new implementations.
+- Deprecation should include migration guidance when a replacement is available.
 - Removal of deprecated tokens must follow the versioning and migration policy.
 
 ## 8. Token File Organization
@@ -410,11 +449,20 @@ File responsibilities:
 - `themes/`: Theme-specific semantic mappings.
 - `tokens.json`: Generated consolidated token file that serves as the distribution entry point. It must not be manually maintained as an independent source of truth.
 
+Source and generation rules:
+
+- Modular token files are the authoritative source of truth.
+- The generated `tokens.json` must be produced from the modular source files through the defined build pipeline.
+- Generation must be deterministic: identical source inputs and build configuration must produce equivalent output.
+- Manual modifications to generated `tokens.json` are prohibited.
+- Changes to modular source files must be reflected in the next generated output.
+- Generated output must not be treated as an independent source of token definitions.
+
 Generated files must not become competing sources of truth.
 
 ## 9. Token Type System
 
-The architecture supports the following DTCG 2025.10 token types:
+The architecture supports the token types defined in the DTCG Design Tokens Format Module 2025.10:
 
 | Type | Purpose | Classification |
 |---|---|---|
@@ -447,11 +495,14 @@ Rules:
 
 Type rules:
 
-1. Values must match their declared type.
-2. Composite types must follow their defined structure.
-3. Custom types must be documented.
-4. Standard DTCG types and custom extensions must be distinguishable.
-5. Unsupported types must be rejected or explicitly handled by the build system.
+1. Every token must have a determinable type through an explicit declaration, group-level inheritance, or reference resolution.
+2. Values must conform to the complete structure and constraints defined for their declared type.
+3. Type validation must check required properties, allowed values, units, and numeric ranges where applicable.
+4. Composite types must validate their required sub-properties and nested value structures.
+5. Type compatibility must be preserved when resolving token references.
+6. Tools must not infer token types by inspecting values.
+7. Custom types must remain distinguishable from standard DTCG types.
+8. Unsupported types must be rejected or handled through explicitly documented transformation rules.
 
 ## 10. Validation Rules
 
@@ -464,16 +515,19 @@ Type rules:
 | VAL-005 | Circular token references are prohibited | Critical |
 | VAL-006 | Token paths and names must follow the defined naming convention | High |
 | VAL-007 | Token values must conform to the schema and constraints of their declared type | High |
-| VAL-008 | Deprecated tokens must not be used in new implementations | High |
-| VAL-009 | Duplicate token paths within the consolidated token namespace are prohibited | High |
+| VAL-008 | Deprecated tokens must not be referenced by new token definitions or implementations | High |
+| VAL-009 | Duplicate token paths and duplicate JSON object keys are prohibited | High |
 | VAL-010 | Theme overrides must preserve the semantic token names and compatible types they override | High |
+| VAL-011 | Token references must preserve compatible types between referenced and referencing tokens | High |
 
 Validation behavior:
 
-- Critical errors block the build.
-- High errors block approval.
-- Medium issues generate warnings.
+- Critical errors must block the build.
+- High errors must block approval.
+- Medium issues must generate warnings.
+- Validation results must identify the rule ID, affected file or token path, severity, and a descriptive error message.
 - All validation results must be reportable.
+- Validation must not silently ignore unsupported or malformed token definitions.
 
 ## 11. Versioning Strategy
 
@@ -489,49 +543,89 @@ Token releases follow Semantic Versioning:
 
 Additional rules:
 
-1. Deprecated tokens must be identified before removal.
-2. Changes must be recorded in the changelog.
-3. Breaking changes require migration guidance.
-4. Token version and Design System version must be traceable.
+1. MAJOR versions must be incremented when changes introduce breaking incompatibilities, including token removal, token renaming, incompatible type changes, or changes that alter established token semantics.
+2. MINOR versions must be incremented when new tokens, token groups, or backward-compatible capabilities are added.
+3. PATCH versions must be incremented for non-breaking corrections, documentation fixes, and metadata updates that do not alter established token behavior.
+4. Deprecated tokens must be identified and documented before removal.
+5. Token removal must follow the deprecation and migration policy.
+6. Breaking changes must include migration guidance and affected token references.
+7. All releases must be recorded in the changelog with their version, date, and relevant changes.
+8. Token version and Design System version must be independently identifiable and traceable.
+9. Version increments must follow the highest-impact change included in a release.
 
 ## 12. Platform Compatibility
 
 The core token architecture must remain platform-agnostic.
 
-Target platforms:
+### Technical Platforms
+
+Technical platforms represent implementation environments that consume generated design tokens.
 
 | Platform | Potential Output |
 |---|---|
 | Web UI | JSON, CSS Variables |
 | React | JSON, TypeScript |
 | Flutter | JSON, Dart |
+
+### Integration Targets
+
+Integration targets represent design contexts or AI-assisted workflows that consume the core token architecture through appropriate JSON-based representations or generated outputs.
+
+| Integration Target | Potential Output |
+|---|---|
 | Presentation | JSON |
 | Branding | JSON |
 | AI Integration | JSON |
 
-Rules:
+Integration requirements must preserve the established token structure, naming conventions, and semantic meaning.
 
-- JSON remains the source of truth.
-- Platform outputs are generated from source tokens.
-- Transformations must preserve token meaning.
-- Platform-specific adaptations must not violate Foundation rules.
+### Compatibility Rules
+
+- JSON source files remain the authoritative source of truth.
+- All platform outputs must be generated from the modular source tokens through the defined build pipeline.
+- Transformations must preserve token values, semantic meaning, relationships, and type compatibility.
+- Platform-specific adaptations must not violate Foundation rules or established token semantics.
+- Unsupported token types or features must be explicitly handled through documented transformation, fallback, or rejection rules.
+- Platform-specific outputs must not introduce conflicting definitions or become independent sources of truth.
+- Generated outputs must be validated against the compatibility requirements of their target platforms.
+- Platform-specific limitations and deviations must be documented.
+- New platform integrations must reuse the core token architecture rather than introducing conflicting architecture rules.
 
 ## 13. Build Pipeline
 
 The token build process follows this sequence:
 
-1. Source JSON loading.
+1. Source JSON loading and modular source merging.
 2. JSON syntax validation.
-3. Token validation.
+3. Pre-resolution structural validation.
 4. Reference resolution.
-5. Resolved token integrity validation.
+5. Post-resolution token integrity and type validation.
 6. Platform transformation.
 7. Output generation.
 8. Final validation.
 
-The pipeline must be modular and tool-agnostic.
+### Pipeline Stages
 
-Specific build tools will be selected during implementation.
+- **Source JSON Loading and Modular Source Merging:** Load authoritative modular token files and merge them into the consolidated logical token structure.
+- **JSON Syntax Validation:** Verify that all source files contain valid JSON syntax and structure.
+- **Pre-resolution Structural Validation:** Check token definitions, required properties, naming conventions, duplicate keys, and basic structural requirements before resolving references.
+- **Reference Resolution:** Resolve curly-brace references and JSON Pointer references according to the applicable DTCG rules.
+- **Post-resolution Token Integrity and Type Validation:** Verify reference integrity, circular dependencies, resolved token types, type compatibility, and theme override integrity.
+- **Platform Transformation:** Transform validated tokens into representations compatible with their target platforms.
+- **Output Generation:** Generate platform-specific outputs from validated token data.
+- **Final Validation:** Verify generated outputs against their target platform requirements and compatibility rules.
+
+### Pipeline Requirements
+
+- The pipeline must be modular and tool-agnostic.
+- Each pipeline stage must have clearly defined inputs, outputs, and validation responsibilities.
+- A failed validation stage must stop the build process.
+- Failed builds must not publish incomplete or invalid generated outputs.
+- Reference resolution and platform transformations must produce deterministic results.
+- Generated outputs must undergo final validation against their target platform requirements.
+- Build failures must provide descriptive diagnostic information, including the failed stage and affected token paths where applicable.
+- Build tools and platform-specific transformation configurations will be selected during implementation.
+- The pipeline must support reproducible builds using the same source files and configuration.
 
 ## 14. Token Governance
 
@@ -539,15 +633,40 @@ All token changes must follow governance rules.
 
 ### Ownership
 
-Every token must have a clear purpose and category.
+Every token must have:
+
+- A clearly defined purpose and category.
+- A descriptive and consistent name.
+- A designated maintenance responsibility.
+- Appropriate documentation describing its intended use.
+
+Token groups must maintain consistent ownership and organization.
 
 ### Change Control
 
-Changes must be reviewed before approval.
+All token changes must undergo review before approval.
+
+Change proposals must identify:
+
+- The reason and intended outcome of the change.
+- The affected tokens, references, and dependencies.
+- Potential impact on foundations, accessibility, and platform compatibility.
+- Backward compatibility and versioning implications.
+
+Changes must pass the applicable validation requirements before approval.
 
 ### Deprecation
 
-Deprecated tokens must be identified before removal.
+Deprecated tokens must be identified and documented before removal.
+
+Deprecation records should include:
+
+- The reason for deprecation.
+- A replacement token, when available.
+- Migration guidance for affected implementations.
+- The intended removal path according to the versioning policy.
+
+Deprecated tokens must follow the metadata and migration requirements defined in this architecture.
 
 ### Consistency
 
@@ -557,6 +676,8 @@ Token changes must be checked against:
 - Medium Specifications.
 - Accessibility requirements.
 - Existing token dependencies.
+- Token naming and reference conventions.
+- Token type compatibility and validation requirements.
 
 ### Conflict Resolution
 
@@ -587,13 +708,31 @@ Quality and accessibility take priority over visual preference.
 
 ## 15. Design Token Standards
 
-The architecture uses the Design Tokens Community Group (DTCG) specification as its interoperability reference.
+The architecture uses the Design Tokens Community Group (DTCG) specifications as its interoperability reference.
 
-Compatibility must be verified against the applicable specification version during implementation.
+### Specification Baseline
 
-Custom metadata and extensions must be documented.
+- The DTCG Design Tokens Format Module 2025.10 is the baseline for token file structure, properties, types, groups, references, and metadata.
+- The DTCG Resolver Module 2025.10 applies when resolver document features are implemented.
+- The architecture must distinguish DTCG requirements from internal Personal Design System conventions.
+- Internal conventions may impose stricter requirements but must not be presented as DTCG requirements.
+- Custom metadata, extensions, and implementation-specific behavior must be documented.
 
-This document does not claim full DTCG conformance until technical validation has been completed.
+### Compatibility Requirements
+
+- Token definitions must be validated against the applicable DTCG specification requirements.
+- Reference resolution and token type handling must follow the applicable DTCG rules.
+- Unsupported features must be explicitly documented and handled.
+- Platform transformations must preserve token meaning and compatible value structures.
+- Compatibility must be evaluated against the selected specification version and supported tooling.
+
+### Conformance Status
+
+This architecture uses DTCG as its interoperability baseline but does not claim full DTCG conformance until technical validation has been completed.
+
+Any deviations from the applicable DTCG specifications must be documented and evaluated for their impact on interoperability.
+
+The DTCG specifications are Community Group reports and must not be described as W3C Standards.
 
 ## 16. Implementation Boundaries
 
@@ -610,24 +749,50 @@ It does not yet establish:
 
 These will be developed in subsequent implementation stages.
 
+Implementation boundary rules:
+
+- This specification defines architectural requirements independently of specific implementation tools.
+- Implementation stages must follow the architecture, dependency rules, naming conventions, and validation requirements defined in this document.
+- Implementation decisions must not silently override approved architectural rules.
+- Any required architectural changes must undergo the established change control and conflict resolution processes.
+- Implementation progress does not imply DTCG conformance until the required technical validation has been completed.
+
 ## 17. Acceptance Criteria
 
-The architecture is ready for implementation when:
+The architecture is ready for implementation when the following requirements are satisfied.
 
-- All four logical layers are documented.
-- Dependency rules are defined.
-- Naming conventions are consistent.
-- Reference behavior is defined.
-- Metadata structure is documented.
-- Token types are identified.
-- Validation requirements are documented.
-- Versioning rules are established.
-- Platform compatibility is defined.
-- Governance rules are established.
-- Token references can be successfully resolved.
-- Validation results are reportable.
+### Architecture Readiness
 
-Technical conformance must still be verified through implementation and testing.
+- All four logical token layers are documented.
+- Token dependency rules are defined.
+- Naming conventions are consistent across all token layers.
+- Token reference conventions and resolution requirements are defined.
+- Metadata structure and usage rules are documented.
+- Supported token types and type constraints are identified.
+- Validation rules, severity levels, and expected behavior are documented.
+- Versioning and migration rules are established.
+- Platform compatibility requirements are defined.
+- Build pipeline stages and responsibilities are documented.
+- Governance, change control, and conflict resolution rules are established.
+- Implementation boundaries and DTCG compatibility requirements are documented.
+
+### Implementation Verification
+
+The following requirements must be verified after implementation:
+
+- All token references resolve successfully, including curly-brace and JSON Pointer references.
+- Circular references and dependency cycles are detected.
+- Reference type compatibility is verified.
+- Token definitions pass the applicable validation rules.
+- Duplicate token paths and duplicate JSON object keys are detected.
+- Deprecated token usage is checked according to the established validation rules.
+- Theme overrides preserve semantic token names and compatible types.
+- Validation results are reportable and identify affected tokens or files.
+- Generated outputs are deterministic and pass target platform validation.
+- DTCG compatibility is tested against the selected specification baseline.
+- Documented deviations and unsupported features are handled according to the architecture.
+
+Technical conformance must not be claimed until the required implementation and verification activities have been completed.
 
 ---
 
