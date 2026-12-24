@@ -1,92 +1,340 @@
 {
   "semantic": {
     "color": {
+      "text": {
+        "$type": "color",
+        "primary": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
+          "$description": "Primary text for headings and body content."
+        },
+        "secondary": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral700}",
+          "$description": "Secondary text for supporting information."
+        },
+        "tertiary": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral600}",
+          "$description": "Tertiary text for low-emphasis information."
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "$description": "Text displayed on dark surfaces."
+        },
+        "disabled": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+          "$description": "Text used for disabled controls and content."
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "canvas": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "$description": "Main application or document canvas."
+        },
+        "default": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "$description": "Default component surface."
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral50}",
+          "$description": "Subtle surface for grouped content."
+        },
+        "muted": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+          "$description": "Muted surface for secondary regions."
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
+          "$description": "Dark surface used for inverse content."
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral400}",
+          "$description": "Default boundary for controls and containers."
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+          "$description": "Low-emphasis boundary."
+        },
+        "strong": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+          "$description": "High-emphasis boundary."
+        },
+        "disabled": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+          "$description": "Boundary for disabled controls."
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "ring": {
+          "$value": "{primitive.color.blue.scale600}",
+          "$description": "Visible keyboard focus indicator."
+        },
+        "offset": {
+          "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "$description": "Color separating the focus ring from adjacent surfaces."
+        }
+      },
+      "action": {
+        "primary": {
+          "$type": "color",
+          "background": {
+            "default": {
+              "$value": "{primitive.color.blue.scale600}",
+              "$description": "Default primary action background."
+            },
+            "hover": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Hovered primary action background."
+            },
+            "active": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Pressed primary action background."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+              "$description": "Disabled primary action background."
+            }
+          },
+          "foreground": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+              "$description": "Text and icon color on the primary action."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Text and icon color on a disabled primary action."
+            }
+          },
+          "border": {
+            "default": {
+              "$value": "{primitive.color.blue.scale600}",
+              "$description": "Default primary action border."
+            },
+            "hover": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Hovered primary action border."
+            },
+            "active": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Pressed primary action border."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+              "$description": "Disabled primary action border."
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "background": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+              "$description": "Default secondary action background."
+            },
+            "hover": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral50}",
+              "$description": "Hovered secondary action background."
+            },
+            "active": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+              "$description": "Pressed secondary action background."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+              "$description": "Disabled secondary action background."
+            }
+          },
+          "foreground": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
+              "$description": "Text and icon color on the secondary action."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Text and icon color on a disabled secondary action."
+            }
+          },
+          "border": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral300}",
+              "$description": "Default secondary action border."
+            },
+            "hover": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Hovered secondary action border."
+            },
+            "active": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Pressed secondary action border."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+              "$description": "Disabled secondary action border."
+            }
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "background": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+              "$description": "Default tertiary action background."
+            },
+            "hover": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral50}",
+              "$description": "Hovered tertiary action background."
+            },
+            "active": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+              "$description": "Pressed tertiary action background."
+            }
+          },
+          "foreground": {
+            "default": {
+              "$value": "{primitive.color.blue.scale600}",
+              "$description": "Text and icon color for the tertiary action."
+            },
+            "hover": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Hovered tertiary action text and icon color."
+            },
+            "active": {
+              "$value": "{primitive.color.blue.scale800}",
+              "$description": "Pressed tertiary action text and icon color."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Disabled tertiary action text and icon color."
+            }
+          }
+        },
+        "destructive": {
+          "$type": "color",
+          "background": {
+            "default": {
+              "$value": "{primitive.color.red.scale600}",
+              "$description": "Default destructive action background."
+            },
+            "hover": {
+              "$value": "{primitive.color.red.scale800}",
+              "$description": "Hovered destructive action background."
+            },
+            "active": {
+              "$value": "{primitive.color.red.scale800}",
+              "$description": "Pressed destructive action background."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+              "$description": "Disabled destructive action background."
+            }
+          },
+          "foreground": {
+            "default": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.white}",
+              "$description": "Text and icon color on the destructive action."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "$description": "Text and icon color on a disabled destructive action."
+            }
+          },
+          "border": {
+            "default": {
+              "$value": "{primitive.color.red.scale600}",
+              "$description": "Default destructive action border."
+            },
+            "hover": {
+              "$value": "{primitive.color.red.scale800}",
+              "$description": "Hovered destructive action border."
+            },
+            "active": {
+              "$value": "{primitive.color.red.scale800}",
+              "$description": "Pressed destructive action border."
+            },
+            "disabled": {
+              "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+              "$description": "Disabled destructive action border."
+            }
+          }
+        }
+      },
       "success": {
+        "$type": "color",
         "default": {
           "$value": "{primitive.color.green.scale600}",
-          "$type": "color",
-          "$description": "Success semantic color for default."
+          "$description": "Default success indicator."
         },
         "background": {
           "$value": "{primitive.color.green.scale50}",
-          "$type": "color",
-          "$description": "Success semantic color for background."
+          "$description": "Subtle success background."
         },
         "foreground": {
           "$value": "{primitive.color.green.scale800}",
-          "$type": "color",
-          "$description": "Success semantic color for foreground."
+          "$description": "Readable success text and icon color."
         },
         "border": {
           "$value": "{primitive.color.green.scale400}",
-          "$type": "color",
-          "$description": "Success semantic color for border."
+          "$description": "Success boundary and outline."
         }
       },
       "error": {
+        "$type": "color",
         "default": {
           "$value": "{primitive.color.red.scale600}",
-          "$type": "color",
-          "$description": "Error semantic color for default."
+          "$description": "Default error indicator."
         },
         "background": {
           "$value": "{primitive.color.red.scale50}",
-          "$type": "color",
-          "$description": "Error semantic color for background."
+          "$description": "Subtle error background."
         },
         "foreground": {
           "$value": "{primitive.color.red.scale800}",
-          "$type": "color",
-          "$description": "Error semantic color for foreground."
+          "$description": "Readable error text and icon color."
         },
         "border": {
           "$value": "{primitive.color.red.scale400}",
-          "$type": "color",
-          "$description": "Error semantic color for border."
+          "$description": "Error boundary and outline."
         }
       },
       "warning": {
+        "$type": "color",
         "default": {
           "$value": "{primitive.color.amber.scale600}",
-          "$type": "color",
-          "$description": "Warning semantic color for default."
+          "$description": "Default warning indicator."
         },
         "background": {
           "$value": "{primitive.color.amber.scale50}",
-          "$type": "color",
-          "$description": "Warning semantic color for background."
+          "$description": "Subtle warning background."
         },
         "foreground": {
           "$value": "{primitive.color.amber.scale800}",
-          "$type": "color",
-          "$description": "Warning semantic color for foreground."
+          "$description": "Readable warning text and icon color."
         },
         "border": {
           "$value": "{primitive.color.amber.scale400}",
-          "$type": "color",
-          "$description": "Warning semantic color for border."
+          "$description": "Warning boundary and outline."
         }
       },
       "info": {
+        "$type": "color",
         "default": {
           "$value": "{primitive.color.blue.scale600}",
-          "$type": "color",
-          "$description": "Info semantic color for default."
+          "$description": "Default informational indicator."
         },
         "background": {
           "$value": "{primitive.color.blue.scale50}",
-          "$type": "color",
-          "$description": "Info semantic color for background."
+          "$description": "Subtle informational background."
         },
         "foreground": {
           "$value": "{primitive.color.blue.scale800}",
-          "$type": "color",
-          "$description": "Info semantic color for foreground."
+          "$description": "Readable informational text and icon color."
         },
         "border": {
           "$value": "{primitive.color.blue.scale400}",
-          "$type": "color",
-          "$description": "Info semantic color for border."
+          "$description": "Informational boundary and outline."
         }
       }
     }

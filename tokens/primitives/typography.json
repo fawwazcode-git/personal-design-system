@@ -1,0 +1,162 @@
+{
+  "primitive": {
+    "typography": {
+      "fontFamily": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": [
+            "Inter",
+            "Arial",
+            "sans-serif"
+          ],
+          "$description": "Primary sans-serif stack for interface and general content."
+        },
+        "serif": {
+          "$value": [
+            "Georgia",
+            "Times New Roman",
+            "serif"
+          ],
+          "$description": "Serif stack for editorial or expressive content."
+        },
+        "mono": {
+          "$value": [
+            "SFMono-Regular",
+            "Consolas",
+            "Liberation Mono",
+            "monospace"
+          ],
+          "$description": "Monospaced stack for code and technical data."
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400,
+          "$description": "Regular text weight."
+        },
+        "medium": {
+          "$value": 500,
+          "$description": "Medium emphasis."
+        },
+        "semibold": {
+          "$value": 600,
+          "$description": "Strong emphasis and compact headings."
+        },
+        "bold": {
+          "$value": 700,
+          "$description": "High emphasis and prominent headings."
+        }
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "xs": {
+          "$value": {
+            "value": 0.75,
+            "unit": "rem"
+          },
+          "$description": "Extra-small text."
+        },
+        "sm": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "$description": "Small supporting text."
+        },
+        "md": {
+          "$value": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "$description": "Default body text."
+        },
+        "lg": {
+          "$value": {
+            "value": 1.125,
+            "unit": "rem"
+          },
+          "$description": "Large body text."
+        },
+        "xl": {
+          "$value": {
+            "value": 1.25,
+            "unit": "rem"
+          },
+          "$description": "Small heading."
+        },
+        "xxl": {
+          "$value": {
+            "value": 1.5,
+            "unit": "rem"
+          },
+          "$description": "Medium heading."
+        },
+        "xxxl": {
+          "$value": {
+            "value": 1.875,
+            "unit": "rem"
+          },
+          "$description": "Large heading."
+        },
+        "xxxxl": {
+          "$value": {
+            "value": 2.25,
+            "unit": "rem"
+          },
+          "$description": "Display heading."
+        },
+        "xxxxxl": {
+          "$value": {
+            "value": 3,
+            "unit": "rem"
+          },
+          "$description": "Large display heading."
+        }
+      },
+      "lineHeight": {
+        "$type": "number",
+        "tight": {
+          "$value": 1.2,
+          "$description": "Compact heading line height."
+        },
+        "snug": {
+          "$value": 1.35,
+          "$description": "Moderately compact line height."
+        },
+        "normal": {
+          "$value": 1.5,
+          "$description": "Default readable line height."
+        },
+        "relaxed": {
+          "$value": 1.65,
+          "$description": "Relaxed reading line height."
+        }
+      },
+      "letterSpacing": {
+        "$type": "dimension",
+        "tight": {
+          "$value": {
+            "value": -0.025,
+            "unit": "rem"
+          },
+          "$description": "Slightly tightened tracking for large headings."
+        },
+        "normal": {
+          "$value": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "$description": "Default tracking."
+        },
+        "wide": {
+          "$value": {
+            "value": 0.025,
+            "unit": "rem"
+          },
+          "$description": "Slightly expanded tracking for labels."
+        }
+      }
+    }
+  }
+}

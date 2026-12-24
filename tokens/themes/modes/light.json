@@ -1,0 +1,44 @@
+{
+  "theme": {
+    "mode": {
+      "$value": "light"
+    },
+    "semantic": {
+      "color": {
+        "text": {
+          "primary": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
+          "secondary": "{primitive.color.neutralProfiles.pureNeutral.neutral700}",
+          "tertiary": "{primitive.color.neutralProfiles.pureNeutral.neutral600}",
+          "inverse": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}"
+        },
+        "surface": {
+          "canvas": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "default": "{primitive.color.neutralProfiles.pureNeutral.white}",
+          "subtle": "{primitive.color.neutralProfiles.pureNeutral.neutral50}",
+          "muted": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+          "inverse": "{primitive.color.neutralProfiles.pureNeutral.neutral900}"
+        },
+        "border": {
+          "default": "{primitive.color.neutralProfiles.pureNeutral.neutral400}",
+          "subtle": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+          "strong": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+          "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral200}"
+        },
+        "focus": {
+          "ring": "{primitive.color.blue.scale600}",
+          "offset": "{primitive.color.neutralProfiles.pureNeutral.white}"
+        },
+        "action": {
+          "secondary": {
+            "border": {
+              "default": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+              "hover": "{primitive.color.neutralProfiles.pureNeutral.neutral600}",
+              "active": "{primitive.color.neutralProfiles.pureNeutral.neutral600}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

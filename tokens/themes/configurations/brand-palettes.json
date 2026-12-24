@@ -1,0 +1,118 @@
+{
+  "theme": {
+    "brandPalettes": {
+      "technologyCorporate": {
+        "corporateBlue": {
+          "primary": "{primitive.color.brandPalettes.technologyCorporate.corporateBlue.primary}",
+          "secondary": "{primitive.color.brandPalettes.technologyCorporate.corporateBlue.secondary}",
+          "accent": "{primitive.color.brandPalettes.technologyCorporate.corporateBlue.accent}"
+        },
+        "cyberTech": {
+          "primary": "{primitive.color.brandPalettes.technologyCorporate.cyberTech.primary}",
+          "secondary": "{primitive.color.brandPalettes.technologyCorporate.cyberTech.secondary}",
+          "accent": "{primitive.color.brandPalettes.technologyCorporate.cyberTech.accent}"
+        },
+        "modernSaas": {
+          "primary": "{primitive.color.brandPalettes.technologyCorporate.modernSaas.primary}",
+          "secondary": "{primitive.color.brandPalettes.technologyCorporate.modernSaas.secondary}",
+          "accent": "{primitive.color.brandPalettes.technologyCorporate.modernSaas.accent}"
+        }
+      },
+      "natureSustainability": {
+        "forestGreen": {
+          "primary": "{primitive.color.brandPalettes.natureSustainability.forestGreen.primary}",
+          "secondary": "{primitive.color.brandPalettes.natureSustainability.forestGreen.secondary}",
+          "accent": "{primitive.color.brandPalettes.natureSustainability.forestGreen.accent}"
+        },
+        "freshOrganic": {
+          "primary": "{primitive.color.brandPalettes.natureSustainability.freshOrganic.primary}",
+          "secondary": "{primitive.color.brandPalettes.natureSustainability.freshOrganic.secondary}",
+          "accent": "{primitive.color.brandPalettes.natureSustainability.freshOrganic.accent}"
+        },
+        "earthyNatural": {
+          "primary": "{primitive.color.brandPalettes.natureSustainability.earthyNatural.primary}",
+          "secondary": "{primitive.color.brandPalettes.natureSustainability.earthyNatural.secondary}",
+          "accent": "{primitive.color.brandPalettes.natureSustainability.earthyNatural.accent}"
+        }
+      },
+      "luxuryPremium": {
+        "classicLuxury": {
+          "primary": "{primitive.color.brandPalettes.luxuryPremium.classicLuxury.primary}",
+          "secondary": "{primitive.color.brandPalettes.luxuryPremium.classicLuxury.secondary}",
+          "accent": "{primitive.color.brandPalettes.luxuryPremium.classicLuxury.accent}"
+        },
+        "modernLuxury": {
+          "primary": "{primitive.color.brandPalettes.luxuryPremium.modernLuxury.primary}",
+          "secondary": "{primitive.color.brandPalettes.luxuryPremium.modernLuxury.secondary}",
+          "accent": "{primitive.color.brandPalettes.luxuryPremium.modernLuxury.accent}"
+        },
+        "softLuxury": {
+          "primary": "{primitive.color.brandPalettes.luxuryPremium.softLuxury.primary}",
+          "secondary": "{primitive.color.brandPalettes.luxuryPremium.softLuxury.secondary}",
+          "accent": "{primitive.color.brandPalettes.luxuryPremium.softLuxury.accent}"
+        }
+      },
+      "foodBeverage": {
+        "coffeeWarm": {
+          "primary": "{primitive.color.brandPalettes.foodBeverage.coffeeWarm.primary}",
+          "secondary": "{primitive.color.brandPalettes.foodBeverage.coffeeWarm.secondary}",
+          "accent": "{primitive.color.brandPalettes.foodBeverage.coffeeWarm.accent}"
+        },
+        "freshNatural": {
+          "primary": "{primitive.color.brandPalettes.foodBeverage.freshNatural.primary}",
+          "secondary": "{primitive.color.brandPalettes.foodBeverage.freshNatural.secondary}",
+          "accent": "{primitive.color.brandPalettes.foodBeverage.freshNatural.accent}"
+        },
+        "modernPlayful": {
+          "primary": "{primitive.color.brandPalettes.foodBeverage.modernPlayful.primary}",
+          "secondary": "{primitive.color.brandPalettes.foodBeverage.modernPlayful.secondary}",
+          "accent": "{primitive.color.brandPalettes.foodBeverage.modernPlayful.accent}"
+        },
+        "artisanRustic": {
+          "primary": "{primitive.color.brandPalettes.foodBeverage.artisanRustic.primary}",
+          "secondary": "{primitive.color.brandPalettes.foodBeverage.artisanRustic.secondary}",
+          "accent": "{primitive.color.brandPalettes.foodBeverage.artisanRustic.accent}"
+        }
+      },
+      "creativeDigital": {
+        "digitalViolet": {
+          "primary": "{primitive.color.brandPalettes.creativeDigital.digitalViolet.primary}",
+          "secondary": "{primitive.color.brandPalettes.creativeDigital.digitalViolet.secondary}",
+          "accent": "{primitive.color.brandPalettes.creativeDigital.digitalViolet.accent}"
+        },
+        "vibrantCreative": {
+          "primary": "{primitive.color.brandPalettes.creativeDigital.vibrantCreative.primary}",
+          "secondary": "{primitive.color.brandPalettes.creativeDigital.vibrantCreative.secondary}",
+          "accent": "{primitive.color.brandPalettes.creativeDigital.vibrantCreative.accent}"
+        },
+        "modernGradient": {
+          "primary": "{primitive.color.brandPalettes.creativeDigital.modernGradient.primary}",
+          "secondary": "{primitive.color.brandPalettes.creativeDigital.modernGradient.secondary}",
+          "accent": "{primitive.color.brandPalettes.creativeDigital.modernGradient.accent}"
+        }
+      },
+      "minimalEditorial": {
+        "pureMinimal": {
+          "primary": "{primitive.color.brandPalettes.minimalEditorial.pureMinimal.primary}",
+          "secondary": "{primitive.color.brandPalettes.minimalEditorial.pureMinimal.secondary}",
+          "accent": "{primitive.color.brandPalettes.minimalEditorial.pureMinimal.accent}"
+        },
+        "editorialClassic": {
+          "primary": "{primitive.color.brandPalettes.minimalEditorial.editorialClassic.primary}",
+          "secondary": "{primitive.color.brandPalettes.minimalEditorial.editorialClassic.secondary}",
+          "accent": "{primitive.color.brandPalettes.minimalEditorial.editorialClassic.accent}"
+        },
+        "warmMinimal": {
+          "primary": "{primitive.color.brandPalettes.minimalEditorial.warmMinimal.primary}",
+          "secondary": "{primitive.color.brandPalettes.minimalEditorial.warmMinimal.secondary}",
+          "accent": "{primitive.color.brandPalettes.minimalEditorial.warmMinimal.accent}"
+        },
+        "monochrome": {
+          "primary": "{primitive.color.brandPalettes.minimalEditorial.monochrome.primary}",
+          "secondary": "{primitive.color.brandPalettes.minimalEditorial.monochrome.secondary}",
+          "accent": "{primitive.color.brandPalettes.minimalEditorial.monochrome.accent}"
+        }
+      }
+    }
+  }
+}

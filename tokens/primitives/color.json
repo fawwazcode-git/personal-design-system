@@ -863,6 +863,19 @@
             "$type": "color",
             "$description": "Pure Neutral 900."
           },
+          "neutral800": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.188235,
+                0.188235,
+                0.188235
+              ],
+              "hex": "#303030"
+            },
+            "$type": "color",
+            "$description": "Pure Neutral 800."
+          },
           "neutral700": {
             "$value": {
               "colorSpace": "srgb",
@@ -953,6 +966,32 @@
             },
             "$type": "color",
             "$description": "Pure Neutral white."
+          },
+          "neutral600": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3215686274509804,
+                0.3215686274509804,
+                0.3215686274509804
+              ],
+              "hex": "#525252"
+            },
+            "$type": "color",
+            "$description": "Neutral 600 color."
+          },
+          "neutral400": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5411764705882353,
+                0.5411764705882353,
+                0.5411764705882353
+              ],
+              "hex": "#8A8A8A"
+            },
+            "$type": "color",
+            "$description": "Neutral 400 color."
           }
         },
         "coolNeutral": {
@@ -981,6 +1020,19 @@
             },
             "$type": "color",
             "$description": "Cool Neutral 900."
+          },
+          "neutral800": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.149020,
+                0.196078,
+                0.266667
+              ],
+              "hex": "#263244"
+            },
+            "$type": "color",
+            "$description": "Cool Neutral 800."
           },
           "neutral700": {
             "$value": {
@@ -1072,6 +1124,32 @@
             },
             "$type": "color",
             "$description": "Cool Neutral white."
+          },
+          "neutral600": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.29411764705882354,
+                0.3333333333333333,
+                0.38823529411764707
+              ],
+              "hex": "#4B5563"
+            },
+            "$type": "color",
+            "$description": "Neutral 600 color."
+          },
+          "neutral400": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.48627450980392156,
+                0.5411764705882353,
+                0.6039215686274509
+              ],
+              "hex": "#7C8A9A"
+            },
+            "$type": "color",
+            "$description": "Neutral 400 color."
           }
         },
         "warmNeutral": {
@@ -1100,6 +1178,19 @@
             },
             "$type": "color",
             "$description": "Warm Neutral 900."
+          },
+          "neutral800": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.231373,
+                0.207843,
+                0.188235
+              ],
+              "hex": "#3B3530"
+            },
+            "$type": "color",
+            "$description": "Warm Neutral 800."
           },
           "neutral700": {
             "$value": {
@@ -1191,6 +1282,32 @@
             },
             "$type": "color",
             "$description": "Warm Neutral white."
+          },
+          "neutral600": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3843137254901961,
+                0.3568627450980392,
+                0.33725490196078434
+              ],
+              "hex": "#625B56"
+            },
+            "$type": "color",
+            "$description": "Neutral 600 color."
+          },
+          "neutral400": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5686274509803921,
+                0.5411764705882353,
+                0.5176470588235295
+              ],
+              "hex": "#918A84"
+            },
+            "$type": "color",
+            "$description": "Neutral 400 color."
           }
         }
       },
@@ -1360,7 +1477,7 @@
             "colorSpace": "srgb",
             "components": [
               0.713725,
-              0.474510,
+              0.47451,
               0.219608
             ],
             "hex": "#B67938"

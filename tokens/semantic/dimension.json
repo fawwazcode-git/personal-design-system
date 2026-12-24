@@ -1,0 +1,95 @@
+{
+  "semantic": {
+    "dimension": {
+      "spacing": {
+        "inline": {
+          "$type": "dimension",
+          "compact": {
+            "$value": "{primitive.spacing.xs}",
+            "$description": "Compact spacing between inline elements."
+          },
+          "default": {
+            "$value": "{primitive.spacing.sm}",
+            "$description": "Default spacing between inline elements."
+          },
+          "comfortable": {
+            "$value": "{primitive.spacing.md}",
+            "$description": "Comfortable spacing between inline elements."
+          }
+        },
+        "block": {
+          "$type": "dimension",
+          "compact": {
+            "$value": "{primitive.spacing.sm}",
+            "$description": "Compact spacing between stacked elements."
+          },
+          "default": {
+            "$value": "{primitive.spacing.md}",
+            "$description": "Default spacing between stacked elements."
+          },
+          "comfortable": {
+            "$value": "{primitive.spacing.lg}",
+            "$description": "Comfortable spacing between stacked elements."
+          }
+        },
+        "section": {
+          "$type": "dimension",
+          "compact": {
+            "$value": "{primitive.spacing.xl}",
+            "$description": "Compact separation between content sections."
+          },
+          "default": {
+            "$value": "{primitive.spacing.xxxl}",
+            "$description": "Default separation between content sections."
+          },
+          "spacious": {
+            "$value": "{primitive.spacing.xxxxl}",
+            "$description": "Large separation between content sections."
+          }
+        },
+        "layout": {
+          "$type": "dimension",
+          "pageGutter": {
+            "$value": "{primitive.spacing.xl}",
+            "$description": "Default horizontal page inset."
+          },
+          "contentGap": {
+            "$value": "{primitive.spacing.xxl}",
+            "$description": "Default gap between major layout regions."
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "none": {
+          "$value": "{primitive.radius.none}",
+          "$description": "No corner rounding."
+        },
+        "subtle": {
+          "$value": "{primitive.radius.xs}",
+          "$description": "Subtle corner rounding."
+        },
+        "small": {
+          "$value": "{primitive.radius.sm}",
+          "$description": "Small corner rounding."
+        },
+        "medium": {
+          "$value": "{primitive.radius.md}",
+          "$description": "Medium corner rounding."
+        },
+        "large": {
+          "$value": "{primitive.radius.lg}",
+          "$description": "Large corner rounding."
+        },
+        "extraLarge": {
+          "$value": "{primitive.radius.xl}",
+          "$description": "Extra-large corner rounding."
+        },
+        "full": {
+          "$value": "{primitive.radius.full}",
+          "$description": "Fully rounded shapes, such as pills."
+        }
+      }
+    }
+  }
+}

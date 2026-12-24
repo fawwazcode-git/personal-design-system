@@ -1,0 +1,1020 @@
+{
+  "theme": {
+    "registry": {
+      "supportedModes": [
+        "light",
+        "dark"
+      ],
+      "brandPalettes": {
+        "technologyCorporate": [
+          "corporateBlue",
+          "cyberTech",
+          "modernSaas"
+        ],
+        "natureSustainability": [
+          "forestGreen",
+          "freshOrganic",
+          "earthyNatural"
+        ],
+        "luxuryPremium": [
+          "classicLuxury",
+          "modernLuxury",
+          "softLuxury"
+        ],
+        "foodBeverage": [
+          "coffeeWarm",
+          "freshNatural",
+          "modernPlayful",
+          "artisanRustic"
+        ],
+        "creativeDigital": [
+          "digitalViolet",
+          "vibrantCreative",
+          "modernGradient"
+        ],
+        "minimalEditorial": [
+          "pureMinimal",
+          "editorialClassic",
+          "warmMinimal",
+          "monochrome"
+        ]
+      },
+      "neutralProfiles": [
+        "pureNeutral",
+        "coolNeutral",
+        "warmNeutral"
+      ],
+      "default": {
+        "mode": "light",
+        "brandPalette": {
+          "category": "technologyCorporate",
+          "id": "corporateBlue"
+        },
+        "neutralProfile": "pureNeutral"
+      },
+      "supportedCombinationCount": 120,
+      "supportedCombinations": [
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "light",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "corporateBlue"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "cyberTech"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "technologyCorporate",
+            "id": "modernSaas"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "forestGreen"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "freshOrganic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "natureSustainability",
+            "id": "earthyNatural"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "classicLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "modernLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "luxuryPremium",
+            "id": "softLuxury"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "coffeeWarm"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "freshNatural"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "modernPlayful"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "foodBeverage",
+            "id": "artisanRustic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "digitalViolet"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "vibrantCreative"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "creativeDigital",
+            "id": "modernGradient"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "pureMinimal"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "editorialClassic"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "warmMinimal"
+          },
+          "neutralProfile": "warmNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "pureNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "coolNeutral"
+        },
+        {
+          "mode": "dark",
+          "brandPalette": {
+            "category": "minimalEditorial",
+            "id": "monochrome"
+          },
+          "neutralProfile": "warmNeutral"
+        }
+      ]
+    }
+  }
+}

@@ -128,14 +128,14 @@ Logical Primitive namespace:
 
 `primitive.color`
 
-The current Primitive Color implementation contains 107 tokens:
+The current Primitive Color implementation contains 116 tokens:
 
 | Group | Structure | Token Count |
 |---|---|---:|
 | Brand palettes | `brandPalettes` | 60 |
-| Neutral profiles | `neutralProfiles` | 27 |
+| Neutral profiles | `neutralProfiles` | 36 |
 | Status color families | `green`, `red`, `amber`, `blue` | 20 |
-| **Total** | | **107** |
+| **Total** | | **116** |
 
 Status color families use five scales:
 
@@ -158,10 +158,17 @@ Logical Semantic namespace:
 
 `semantic.color`
 
-The current Semantic Color implementation contains 16 tokens:
+The current Semantic Color implementation contains 69 tokens:
 
-- Four categories: Success, Error, Warning, and Info.
-- Four roles per category: Default, Background, Foreground, and Border.
+| Group | Structure | Token Count |
+|---|---|---:|
+| Text | `text` | 5 |
+| Surface | `surface` | 5 |
+| Border | `border` | 4 |
+| Focus | `focus` | 2 |
+| Action | `action` | 37 |
+| Status | `success`, `error`, `warning`, `info` | 16 |
+| **Total** | | **69** |
 
 Example logical paths:
 
@@ -205,17 +212,83 @@ Example:
 
 ### 3.4 Theme Tokens
 
-Themes provide alternative semantic value mappings.
+Themes provide alternative semantic value mappings while preserving the semantic token contract.
 
-Initial themes:
-- Light.
-- Dark.
+The theme architecture uses three independent configuration dimensions:
 
-Themes must preserve semantic token names wherever possible.
+1. **Mode:** Defines the visual mode, initially Light and Dark.
+2. **Brand Palette:** Defines the brand identity using an available primitive color palette.
+3. **Neutral Profile:** Defines the neutral color system using an available primitive neutral profile.
 
-A theme changes the value assigned to a semantic role, not the meaning of that role.
+These dimensions must remain independently configurable and composable.
 
-Component tokens continue referencing semantic tokens. They do not need separate definitions for every theme unless a genuine component-specific exception exists.
+#### Theme Architecture Principles
+
+- Semantic tokens define the stable contract consumed by components.
+- Mode configurations provide mode-specific semantic mappings.
+- Brand palette configurations select brand-related primitive values.
+- Neutral profile configurations select neutral primitive values.
+- Theme configurations must not redefine the meaning of semantic tokens.
+- All composed themes must preserve semantic token paths and compatible types.
+- Theme combinations must be generated deterministically through the build pipeline.
+
+#### Theme Composition
+
+The build pipeline combines the selected mode, brand palette, and neutral profile into a resolved theme.
+
+The composition process must:
+
+1. Load the authoritative semantic token definitions.
+2. Load the selected mode configuration.
+3. Load the selected brand palette configuration.
+4. Load the selected neutral profile configuration.
+5. Apply mappings according to the defined token ownership and conflict-resolution rules.
+6. Resolve references and validate the resulting theme.
+7. Generate the final theme output.
+
+The resolved theme is generated output, not an independently maintained source of truth.
+
+#### Token Ownership and Conflict Resolution
+
+Each theme configuration dimension has a distinct responsibility within theme composition.
+
+- **Mode:** Owns mode-specific semantic mappings for surfaces, text, borders, focus indicators, and mode-dependent interactive states.
+- **Brand Palette:** Supplies primitive brand color selections for semantic brand roles, including primary, secondary, and accent.
+- **Neutral Profile:** Supplies primitive neutral color selections used by mode-specific semantic mappings for text, surfaces, borders, and other neutral roles.
+
+Ownership rules:
+
+1. Each semantic token path must have exactly one authoritative owner within a resolved theme.
+2. Mode configurations own semantic token mappings for mode-dependent roles.
+3. Brand Palette configurations must only select primitive brand values and must not directly override semantic token paths.
+4. Neutral Profile configurations must only select primitive neutral values and must not directly override semantic token paths.
+5. Mode mappings may consume values from the selected Brand Palette and Neutral Profile.
+6. Configuration dimensions must not create overlapping ownership of semantic token paths.
+7. The semantic foundation provides default values when no applicable theme mapping exists.
+8. Theme composition must fail when ownership conflicts or unresolved assignments occur.
+9. No configuration dimension may silently override another dimension outside its assigned responsibility.
+
+#### Theme Combination Support
+
+The architecture must support:
+
+- 2 initial modes.
+- 20 initial brand palettes.
+- 3 initial neutral profiles.
+
+The expected initial configuration space is 120 combinations (2 modes × 20 brand palettes × 3 neutral profiles).
+
+The architecture must not require manually maintained files for every possible combination.
+
+#### Accessibility Requirements
+
+Every supported theme combination must undergo applicable accessibility validation.
+
+Color contrast validation must include text, interactive states, borders, focus indicators, and other applicable semantic color roles.
+
+A theme combination that fails a required accessibility threshold must not be approved for release.
+
+Component tokens continue referencing semantic tokens and must not require separate definitions for each theme unless a genuine component-specific exception exists.
 
 ## 4. Dependency Rules
 
@@ -225,19 +298,25 @@ Primitive → Semantic → Component
 
 Theme provides alternative mappings for Semantic tokens.
 
-
 Rules:
 
 1. Primitive tokens must not reference semantic, component, or theme tokens.
 2. Semantic tokens may reference primitive tokens.
-3. Component tokens may reference semantic tokens.
-4. Theme configurations may override semantic token values using valid primitive values or references.
-5. Theme configurations must preserve the semantic token names and types they override.
-6. Theme configurations must not reference component tokens or other themes.
-7. Circular references are prohibited.
-8. Missing references must fail validation.
-9. Cross-layer references must follow the defined dependency rules.
-
+3. Component tokens may reference semantic tokens only.
+4. Component tokens must not reference primitive tokens directly.
+5. Component tokens must not reference other component tokens.
+6. Mode configurations may define alternative semantic token mappings using valid primitive values or references.
+7. Mode configurations must preserve the semantic token paths and compatible types defined by the semantic foundation.
+8. Brand palette configurations must select existing primitive brand palette values and must not directly override semantic token paths.
+9. Neutral profile configurations must select existing primitive neutral profile values and must not directly override semantic token paths.
+10. Theme configurations must not reference component tokens or other themes.
+11. Mode, brand palette, and neutral profile configurations must remain independently configurable.
+12. Theme composition must follow explicitly defined token ownership and conflict-resolution rules.
+13. Theme configuration references must resolve to existing and compatible primitive tokens.
+14. Circular references and dependency cycles are prohibited.
+15. Missing or ambiguous references must fail validation.
+16. Theme combinations must be generated deterministically.
+17. Cross-layer references must follow the defined dependency rules.
 
 ## 5. Naming Convention
 
@@ -418,12 +497,16 @@ tokens/
 ├── semantic/
 │   ├── color.json
 │   ├── typography.json
-│   └── spacing.json
+│   └── dimension.json
 ├── components/
-├── themes/
-│   ├── light.json
-│   └── dark.json
-└── tokens.json
+└── themes/
+    ├── modes/
+    │   ├── light.json
+    │   └── dark.json
+    ├── configurations/
+    │   ├── brand-palettes.json
+    │   └── neutral-profiles.json
+    └── themes.json
 ```
 
 Logical Namespace Mapping:
@@ -444,21 +527,33 @@ Token references must always use logical namespace paths, regardless of their ph
 File responsibilities:
 
 - `primitives/`: Raw design values.
-- `semantic/`: Purpose-based design values.
-- `components/`: Component-specific tokens.
-- `themes/`: Theme-specific semantic mappings.
-- `tokens.json`: Generated consolidated token file that serves as the distribution entry point. It must not be manually maintained as an independent source of truth.
+- `semantic/`: Purpose-based design values and the stable semantic token contract.
+- `components/`: Component-specific tokens that reference semantic tokens.
+- `themes/modes/`: Mode-specific semantic mappings for Light and Dark.
+- `themes/configurations/brand-palettes.json`: Available brand palette identifiers and their references to primitive brand palette values.
+- `themes/configurations/neutral-profiles.json`: Available neutral profile identifiers and their references to primitive neutral values.
+- `themes/themes.json`: Theme registry containing available configuration identifiers, supported combinations, and the sole authoritative default configuration (`theme.registry.default`).
+- `tokens.json`: Generated consolidated token file that serves as the distribution entry point.
+
+Theme configuration files are authoritative configuration inputs, not independent semantic token definitions.
+
+Mode files own mode-specific semantic mappings. Brand palette and neutral profile files only select existing primitive values.
+
+The theme registry must identify available modes, brand palettes, and neutral profiles.
+
+The default configuration (`theme.registry.default` in `themes/themes.json`) is the sole authoritative default selection and must reference valid existing mode, brand palette, and neutral profile identifiers.
+
+The build pipeline must generate resolved theme outputs from these configuration inputs.
+
+Resolved theme outputs must not become competing sources of truth.
 
 Source and generation rules:
 
 - Modular token files are the authoritative source of truth.
-- The generated `tokens.json` must be produced from the modular source files through the defined build pipeline.
-- Generation must be deterministic: identical source inputs and build configuration must produce equivalent output.
-- Manual modifications to generated `tokens.json` are prohibited.
+- Generated outputs must be produced through the defined build pipeline.
+- Generation must be deterministic.
+- Manual modifications to generated outputs are prohibited.
 - Changes to modular source files must be reflected in the next generated output.
-- Generated output must not be treated as an independent source of token definitions.
-
-Generated files must not become competing sources of truth.
 
 ## 9. Token Type System
 
@@ -598,23 +693,31 @@ The token build process follows this sequence:
 1. Source JSON loading and modular source merging.
 2. JSON syntax validation.
 3. Pre-resolution structural validation.
-4. Reference resolution.
-5. Post-resolution token integrity and type validation.
-6. Platform transformation.
-7. Output generation.
-8. Final validation.
+4. Theme configuration loading.
+5. Theme composition.
+6. Reference resolution.
+7. Post-resolution token integrity and type validation.
+8. Theme contract validation.
+9. Theme accessibility validation.
+10. Platform transformation.
+11. Output generation.
+12. Final validation.
 
 ### Pipeline Stages
 
 - **Source JSON Loading and Modular Source Merging:** Load authoritative modular token files and merge them into the consolidated logical token structure.
 - **JSON Syntax Validation:** Verify that all source files contain valid JSON syntax and structure.
 - **Pre-resolution Structural Validation:** Check token definitions, required properties, naming conventions, duplicate keys, and basic structural requirements before resolving references.
+- **Theme Configuration Loading:** Load and validate the selected mode, brand palette, and neutral profile configurations.
+- **Theme Composition:** Combine the selected configurations using the defined token ownership and conflict-resolution rules.
 - **Reference Resolution:** Resolve curly-brace references and JSON Pointer references according to the applicable DTCG rules.
 - **Post-resolution Token Integrity and Type Validation:** Verify reference integrity, circular dependencies, resolved token types, type compatibility, and theme override integrity.
+- **Theme Contract Validation:** Verify that the resolved theme preserves the required semantic token paths and compatible token types.
+- **Theme Accessibility Validation:** Validate applicable color contrast requirements for every supported theme combination.
+- **Resolved Theme Generation:** Generate deterministic resolved theme outputs for supported configurations.
 - **Platform Transformation:** Transform validated tokens into representations compatible with their target platforms.
 - **Output Generation:** Generate platform-specific outputs from validated token data.
 - **Final Validation:** Verify generated outputs against their target platform requirements and compatibility rules.
-
 ### Pipeline Requirements
 
 - The pipeline must be modular and tool-agnostic.
@@ -626,6 +729,11 @@ The token build process follows this sequence:
 - Build failures must provide descriptive diagnostic information, including the failed stage and affected token paths where applicable.
 - Build tools and platform-specific transformation configurations will be selected during implementation.
 - The pipeline must support reproducible builds using the same source files and configuration.
+- Theme composition must be deterministic and reproducible.
+- Invalid or conflicting theme configurations must fail the build.
+- Theme composition must not silently discard semantic token definitions.
+- All supported theme combinations must pass the required accessibility validation before release.
+- The build pipeline must report the selected configuration and any validation failures.
 
 ## 14. Token Governance
 

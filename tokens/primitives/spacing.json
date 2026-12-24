@@ -1,0 +1,157 @@
+{
+  "primitive": {
+    "spacing": {
+      "$type": "dimension",
+      "none": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "No spacing."
+      },
+      "xxs": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Very tight spacing."
+      },
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Extra-small spacing."
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Small spacing."
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Default compact spacing."
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Default spacing unit."
+      },
+      "xl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Large spacing."
+      },
+      "xxl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Extra-large spacing."
+      },
+      "xxxl": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Section spacing."
+      },
+      "xxxxl": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Large section spacing."
+      },
+      "xxxxxl": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Page-level spacing."
+      },
+      "xxxxxxl": {
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
+        "$description": "Extra page-level spacing."
+      },
+      "xxxxxxxl": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "Maximum spacing step in the base scale."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "Square corners."
+      },
+      "xs": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Subtle corner rounding."
+      },
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Small corner rounding."
+      },
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Default corner rounding."
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Large corner rounding."
+      },
+      "xl": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Extra-large corner rounding."
+      },
+      "xxl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Prominent corner rounding."
+      },
+      "full": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "Pill-shaped or fully rounded corners."
+      }
+    }
+  }
+}

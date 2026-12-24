@@ -1,0 +1,109 @@
+{
+  "semantic": {
+    "typography": {
+      "fontFamily": {
+        "$type": "fontFamily",
+        "body": {
+          "$value": "{primitive.typography.fontFamily.sans}",
+          "$description": "Font family for body content."
+        },
+        "heading": {
+          "$value": "{primitive.typography.fontFamily.sans}",
+          "$description": "Font family for headings."
+        },
+        "code": {
+          "$value": "{primitive.typography.fontFamily.mono}",
+          "$description": "Font family for code and technical values."
+        }
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "caption": {
+          "$value": "{primitive.typography.fontSize.xs}",
+          "$description": "Small supporting labels and captions."
+        },
+        "bodySmall": {
+          "$value": "{primitive.typography.fontSize.sm}",
+          "$description": "Secondary and compact body text."
+        },
+        "body": {
+          "$value": "{primitive.typography.fontSize.md}",
+          "$description": "Default body text."
+        },
+        "bodyLarge": {
+          "$value": "{primitive.typography.fontSize.lg}",
+          "$description": "Emphasized or introductory body text."
+        },
+        "headingSmall": {
+          "$value": "{primitive.typography.fontSize.xl}",
+          "$description": "Small section headings."
+        },
+        "headingMedium": {
+          "$value": "{primitive.typography.fontSize.xxl}",
+          "$description": "Medium section headings."
+        },
+        "headingLarge": {
+          "$value": "{primitive.typography.fontSize.xxxl}",
+          "$description": "Large section headings."
+        },
+        "display": {
+          "$value": "{primitive.typography.fontSize.xxxxl}",
+          "$description": "Display-level headings."
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": "{primitive.typography.fontWeight.regular}",
+          "$description": "Default text weight."
+        },
+        "medium": {
+          "$value": "{primitive.typography.fontWeight.medium}",
+          "$description": "Medium emphasis."
+        },
+        "semibold": {
+          "$value": "{primitive.typography.fontWeight.semibold}",
+          "$description": "Strong emphasis and headings."
+        },
+        "bold": {
+          "$value": "{primitive.typography.fontWeight.bold}",
+          "$description": "Highest standard emphasis."
+        }
+      },
+      "lineHeight": {
+        "$type": "number",
+        "compact": {
+          "$value": "{primitive.typography.lineHeight.tight}",
+          "$description": "Compact line spacing for short headings."
+        },
+        "heading": {
+          "$value": "{primitive.typography.lineHeight.snug}",
+          "$description": "Line spacing for headings."
+        },
+        "body": {
+          "$value": "{primitive.typography.lineHeight.normal}",
+          "$description": "Default line spacing for body text."
+        },
+        "relaxed": {
+          "$value": "{primitive.typography.lineHeight.relaxed}",
+          "$description": "Relaxed line spacing for long-form content."
+        }
+      },
+      "letterSpacing": {
+        "$type": "dimension",
+        "tight": {
+          "$value": "{primitive.typography.letterSpacing.tight}",
+          "$description": "Tighter tracking for large headings."
+        },
+        "normal": {
+          "$value": "{primitive.typography.letterSpacing.normal}",
+          "$description": "Default tracking."
+        },
+        "wide": {
+          "$value": "{primitive.typography.letterSpacing.wide}",
+          "$description": "Wider tracking for compact labels."
+        }
+      }
+    }
+  }
+}

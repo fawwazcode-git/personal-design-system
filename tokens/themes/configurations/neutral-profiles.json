@@ -1,0 +1,48 @@
+{
+  "theme": {
+    "neutralProfiles": {
+      "pureNeutral": {
+        "neutral950": "{primitive.color.neutralProfiles.pureNeutral.neutral950}",
+        "neutral900": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
+        "neutral800": "{primitive.color.neutralProfiles.pureNeutral.neutral800}",
+        "neutral700": "{primitive.color.neutralProfiles.pureNeutral.neutral700}",
+        "neutral600": "{primitive.color.neutralProfiles.pureNeutral.neutral600}",
+        "neutral500": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+        "neutral400": "{primitive.color.neutralProfiles.pureNeutral.neutral400}",
+        "neutral300": "{primitive.color.neutralProfiles.pureNeutral.neutral300}",
+        "neutral200": "{primitive.color.neutralProfiles.pureNeutral.neutral200}",
+        "neutral100": "{primitive.color.neutralProfiles.pureNeutral.neutral100}",
+        "neutral50": "{primitive.color.neutralProfiles.pureNeutral.neutral50}",
+        "white": "{primitive.color.neutralProfiles.pureNeutral.white}"
+      },
+      "coolNeutral": {
+        "neutral950": "{primitive.color.neutralProfiles.coolNeutral.neutral950}",
+        "neutral900": "{primitive.color.neutralProfiles.coolNeutral.neutral900}",
+        "neutral800": "{primitive.color.neutralProfiles.coolNeutral.neutral800}",
+        "neutral700": "{primitive.color.neutralProfiles.coolNeutral.neutral700}",
+        "neutral600": "{primitive.color.neutralProfiles.coolNeutral.neutral600}",
+        "neutral500": "{primitive.color.neutralProfiles.coolNeutral.neutral500}",
+        "neutral400": "{primitive.color.neutralProfiles.coolNeutral.neutral400}",
+        "neutral300": "{primitive.color.neutralProfiles.coolNeutral.neutral300}",
+        "neutral200": "{primitive.color.neutralProfiles.coolNeutral.neutral200}",
+        "neutral100": "{primitive.color.neutralProfiles.coolNeutral.neutral100}",
+        "neutral50": "{primitive.color.neutralProfiles.coolNeutral.neutral50}",
+        "white": "{primitive.color.neutralProfiles.coolNeutral.white}"
+      },
+      "warmNeutral": {
+        "neutral950": "{primitive.color.neutralProfiles.warmNeutral.neutral950}",
+        "neutral900": "{primitive.color.neutralProfiles.warmNeutral.neutral900}",
+        "neutral800": "{primitive.color.neutralProfiles.warmNeutral.neutral800}",
+        "neutral700": "{primitive.color.neutralProfiles.warmNeutral.neutral700}",
+        "neutral600": "{primitive.color.neutralProfiles.warmNeutral.neutral600}",
+        "neutral500": "{primitive.color.neutralProfiles.warmNeutral.neutral500}",
+        "neutral400": "{primitive.color.neutralProfiles.warmNeutral.neutral400}",
+        "neutral300": "{primitive.color.neutralProfiles.warmNeutral.neutral300}",
+        "neutral200": "{primitive.color.neutralProfiles.warmNeutral.neutral200}",
+        "neutral100": "{primitive.color.neutralProfiles.warmNeutral.neutral100}",
+        "neutral50": "{primitive.color.neutralProfiles.warmNeutral.neutral50}",
+        "white": "{primitive.color.neutralProfiles.warmNeutral.white}"
+      }
+    }
+  }
+}
