@@ -255,7 +255,7 @@ Example:
 
 #### 3.3.1 Current Component Token Implementation
 
-The Component Token layer currently implements **Button v1** (`41` tokens), **Input v1** (`24` tokens), and **Select v1** (`27` tokens), totaling **92 Component tokens**.
+The Component Token layer currently implements **Button v1** (`41` tokens), **Input v1** (`24` tokens), **Select v1** (`27` tokens), and **Textarea v1** (`24` tokens), totaling **116 Component tokens** across **4 components**.
 
 ##### Button v1
 
@@ -374,14 +374,62 @@ Select v1 scope boundaries and consumer UI contract:
 - **Consumer UI precedence:** Border precedence follows `disabled > error > success > hover > default`, while `state.focus.{ring, offset}` is additive (visible during `error` and `success`, suppressed when `disabled`).
 - **Boundary note:** Dropdown open/close behavior, keyboard navigation, option selection, and runtime state precedence are the responsibility of UI consumers and are not executed or runtime-tested by the token builder.
 
+##### Textarea v1 (Multiline Text Input)
+
+Physical file organization:
+
+- `tokens/components/textarea.json`
+
+Logical Component namespace:
+
+`component.textarea`
+
+The current Textarea v1 implementation contains 24 tokens across three top-level groups (`base`, `state`, and `validation`):
+
+| Group | Structure | Token Count |
+|---|---|---:|
+| Shared base | `component.textarea.base` (`radius`, `borderWidth`, `padding.{horizontal, vertical}`, `focusRingWidth`, `focusRingOffset`, `typography.{fontFamily, fontSize, fontWeight, lineHeight, letterSpacing}`) | 11 |
+| Interaction states | `component.textarea.state` (`$type: "color"`: `default.{background, text, placeholder, border}`, sparse `hover.{border}`, additive `focus.{ring, offset}`, `disabled.{background, text, placeholder, border}`) | 11 |
+| Validation states | `component.textarea.validation` (`$type: "color"`: sparse `error.{border}`, `success.{border}`) | 2 |
+| **Total** | | **24** |
+
+Semantic references used by `component.textarea`:
+
+- **Base (`11` tokens):**
+  - `base.radius` → `{semantic.dimension.radius.medium}`
+  - `base.borderWidth` → `{semantic.dimension.borderWidth.default}`
+  - `base.padding.horizontal` → `{semantic.dimension.inset.comfortable}`
+  - `base.padding.vertical` → `{semantic.dimension.inset.comfortable}` *(comfortable vertical inset for multiline text ergonomics)*
+  - `base.focusRingWidth` → `{semantic.dimension.focus.ringWidth}`
+  - `base.focusRingOffset` → `{semantic.dimension.focus.ringOffset}`
+  - `base.typography.fontFamily` → `{semantic.typography.fontFamily.body}`
+  - `base.typography.fontSize` → `{semantic.typography.fontSize.body}`
+  - `base.typography.fontWeight` → `{semantic.typography.fontWeight.regular}`
+  - `base.typography.lineHeight` → `{semantic.typography.lineHeight.body}`
+  - `base.typography.letterSpacing` → `{semantic.typography.letterSpacing.normal}`
+- **Interaction states (`11` tokens):**
+  - `state.default.{background, text, placeholder, border}` → `{semantic.color.surface.default}`, `{semantic.color.text.primary}`, `{semantic.color.text.tertiary}`, `{semantic.color.border.default}`
+  - `state.hover.border` → `{semantic.color.border.strong}` *(sparse override: hover modifies border only)*
+  - `state.focus.{ring, offset}` → `{semantic.color.focus.ring}`, `{semantic.color.focus.offset}` *(additive focus indicator)*
+  - `state.disabled.{background, text, placeholder, border}` → `{semantic.color.surface.muted}`, `{semantic.color.text.disabled}`, `{semantic.color.text.disabled}`, `{semantic.color.border.disabled}` *(disabled placeholder explicitly uses `semantic.color.text.disabled`)*
+- **Validation states (`2` tokens):**
+  - `validation.error.border` → `{semantic.color.error.border}` *(sparse override: border only; does not change text or background)*
+  - `validation.success.border` → `{semantic.color.success.border}` *(sparse override: border only; does not change text or background)*
+
+Textarea v1 scope boundaries and consumer UI contract:
+
+- **Scope:** Multiline text input with placeholder, interaction states (`default`, `hover`, `focus`, `disabled`), and validation states (`error`, `success`). Each component token references `{semantic.*}` directly (no Component-to-Component references to `component.input`).
+- **Consumer UI precedence:** Border precedence follows `disabled > error > success > hover > default`, while `state.focus.{ring, offset}` is additive (visible during `error` and `success`, suppressed when `disabled`).
+- **Boundary note:** Component token JSON definitions are declarative visual contracts; runtime behaviors such as resize handle control, row count and auto-grow sizing, overflow/scrolling, character counting, keyboard handling, and runtime state precedence evaluation are the responsibility of UI consumers and are not executed or runtime-tested by the token builder.
+
 ##### Shared Component Validation and Build Resolution Rules
 
-Component → Semantic dependency and resolution rules enforced by the current implementation (`scripts/validate_components.py` and `scripts/build_theme.py`) across all implemented components (`button.json`, `input.json`, and `select.json`, `92` tokens total):
+Component → Semantic dependency and resolution rules enforced by the current implementation (`scripts/validate_components.py` and `scripts/build_theme.py`) across all implemented components (`button.json`, `input.json`, `select.json`, and `textarea.json`, `116` tokens total):
 
 - Every component token `$value` must be a single curly-brace `{semantic.*}` reference; direct `{primitive.*}`, `{component.*}` (including self-references), `{theme.*}`, and raw literal values are rejected.
 - States use sparse overrides: `default` defines baseline properties, while interaction and validation states define only properties that change.
 - Component validation enforces strict JSON parsing (duplicate key detection), `camelCase` naming, group-level `$type` inheritance, semantic target existence, circular reference detection, and `$type` compatibility (`VAL-001`–`VAL-011`).
-- During theme composition (`scripts/build_theme.py`), after each theme combination's `theme.semantic` tree is composed and resolved, component tokens are validated against the semantic contract and resolved read-only against that theme's composed `theme.semantic` output into `theme.component` (`theme.component.button`, `theme.component.input`, and `theme.component.select`) without modifying `theme.semantic`.
+- During theme composition (`scripts/build_theme.py`), after each theme combination's `theme.semantic` tree is composed and resolved, component tokens are validated against the semantic contract and resolved read-only against that theme's composed `theme.semantic` output into `theme.component` (`theme.component.button`, `theme.component.input`, `theme.component.select`, and `theme.component.textarea`) without modifying `theme.semantic`.
 - Resolution runs deterministically across all 120 theme combinations with zero unresolved references; any component validation error halts the build atomically before publishing outputs.
 
 ### 3.4 Theme Tokens
@@ -675,7 +723,8 @@ tokens/
 ├── components/
 │   ├── button.json
 │   ├── input.json
-│   └── select.json
+│   ├── select.json
+│   └── textarea.json
 └── themes/
     ├── modes/
     │   ├── light.json
@@ -705,7 +754,7 @@ File responsibilities:
 
 - `primitives/`: Raw design values.
 - `semantic/`: Purpose-based design values and the stable semantic token contract.
-- `components/`: Component-specific tokens that reference semantic tokens (currently `components/button.json` for `component.button`, `components/input.json` for `component.input`, and `components/select.json` for `component.select`).
+- `components/`: Component-specific tokens that reference semantic tokens (currently `components/button.json` for `component.button`, `components/input.json` for `component.input`, `components/select.json` for `component.select`, and `components/textarea.json` for `component.textarea`).
 - `themes/modes/`: Mode-specific semantic mappings for Light and Dark.
 - `themes/configurations/brand-palettes.json`: Available brand palette identifiers and their references to primitive brand palette values.
 - `themes/configurations/neutral-profiles.json`: Available neutral profile identifiers and their references to primitive neutral values.
