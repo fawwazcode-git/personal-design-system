@@ -9,9 +9,17 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 ## [Unreleased]
 
-**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Five Component Token Sets).
+**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Layered CSS Custom Properties Distribution, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Five Component Token Sets).
 
 ### Added — Token & Theme Implementation
+
+#### 2026-12-26 — CSS Custom Properties Distribution (Working Tree, Uncommitted)
+- **CSS Distribution Builder (`scripts/build_css.py`):** Added [scripts/build_css.py](scripts/build_css.py) (Python 3 standard library only) generating a deterministic, contrast-preserving layered CSS Custom Properties distribution into `build/css/` (`38` files: `manifest.json`, `layers.css`, `base.css`, opt-in internal `primitives.css`, `index.css`, `all-themes.css`, `6` `modes/*.css`, `20` `brands/*.css`, `components/index.css`, and `5` `components/*.css`).
+  - Uses five ordered CSS Cascade Layers (`@layer pds.primitives, pds.base, pds.mode, pds.brand, pds.components;`), deterministic `--pds-{semantic,component,internal-primitive}-*` naming, and HTML data-attribute theme selection (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral` co-located on the theme root element, with graceful default-attribute fallbacks and scoped `:root` / `body` / nested container component alias re-evaluation).
+  - Preserves all four three-way `(mode, brandPalette, neutralProfile)` contrast-adjusted semantic tokens (`action.secondary.foreground.default`, `action.tertiary.foreground.{default,hover,active}`) without splitting their dependencies.
+  - Builds all `120` themes freshly from authoritative DTCG JSON sources, validates `themeSchemaVersion == "1.0.0"`, records `cssSchemaVersion == "1.0.0"` in `manifest.json`, and reuses Phase 9A's hardened `--output-dir` safety, atomic publication, and POSIX `0644`/`0755` permissions.
+- **CSS Distribution Validator (`scripts/validate_css.py`):** Added [scripts/validate_css.py](scripts/validate_css.py) validating constrained CSS syntax, `@layer` order, duplicate declarations, unresolved `var()` / `{...}` references, manifest schema compatibility, `160/160` primitive parity, `30,480/30,480` full 120-theme parity (`14,160` semantic + `16,320` component), `68` omitted-default-attribute cases, and `3` multi-level scoped-container cases.
+- **Documentation Sync:** Updated `README.md`, `CHANGELOG.md`, `docs/USAGE-AND-THEME-GUIDE.md`, `docs/AI-AGENT-USAGE.md`, `docs/TOKEN-REFERENCE.md`, `docs/MASTER-SPECIFICATION.md`, `docs/DECISION-REGISTER.md` (`DEC-082`, `DEC-096`, `DEC-098`), and `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md`.
 
 #### 2026-12-26 — Theme Output Contract & Output Directory Safety (Working Tree, Uncommitted)
 - **Theme output contract:** Generated `build/themes/*.json` files now carry a top-level `"schemaVersion": "1.0.0"` alongside `"theme"`, and mode overrides / brand binding update only the `"$value"` of existing token objects, so all `118` `theme.semantic` leaves keep the DTCG `{"$value", "$description"}` structure (previously, mode-overridden and brand-bound semantic color leaves were emitted as bare color objects). Source token JSON is unchanged.
@@ -64,7 +72,8 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 | 120-combination deterministic JSON theme builder (`scripts/build_theme.py`) | **Implemented** |
 | Automated primitive & component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) | **Implemented** |
 | Automated strict WCAG 2.2 AA contrast audit across `120` themes (`scripts/audit_theme_accessibility.py --strict`) | **Implemented** |
-| CSS Custom Properties & multi-platform generators (`CSS`, `TypeScript`, `Dart`) | **Planned / Not Implemented** |
+| Layered CSS Custom Properties distribution & 120-theme parity validator (`scripts/build_css.py`, `scripts/validate_css.py` → `build/css/`) | **Implemented** |
+| Additional platform token generators (`TypeScript`, `Dart`) | **Planned / Not Implemented** |
 | Consolidated distribution bundle (`tokens.json`) | **Planned / Not Implemented** |
 | JSON Pointer (`$ref`) resolution & DTCG Resolver Module 2025.10 standard resolver document | **Planned / Not Implemented** |
 | Shadow, elevation, opacity, overlay, blur, motion, layout, and breakpoint JSON token packages | **Planned / Not Implemented** |

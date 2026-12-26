@@ -1156,7 +1156,7 @@ It does not automatically mean:
 Current repository source-of-truth structure:
 - The GitHub repository (`main`) is the authoritative source of truth.
 - Modular DTCG JSON files under `tokens/` (`414` source tokens across Primitive, Semantic, and Component layers plus `tokens/themes/themes.json`) are authoritative for implemented token values.
-- Generated per-theme JSON files live in `build/themes/*.json` (produced deterministically by `scripts/build_theme.py`; gitignored).
+- Generated per-theme JSON files live in `build/themes/*.json` (produced deterministically by `scripts/build_theme.py`; gitignored), and generated layered CSS Custom Properties live in `build/css/` (produced deterministically by `scripts/build_css.py` and verified by `scripts/validate_css.py`; gitignored).
 - Markdown documents explain rules, architecture, and operational workflows.
 - Operational AI agent guidance currently lives in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md) (`SKILL.md` is **Planned / Not Implemented**).
 - Consumer UI implementations remain separate from this token specification repository.
@@ -1175,5 +1175,5 @@ Current repository source-of-truth structure:
 
 **Active Conceptual Specification (MVP Token & Theme Layer Implemented).**
 
-- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `136` Component tokens (Button, Checkbox, Input, Select, Textarea v1), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
-- **Planned / Not Implemented:** CSS Custom Properties and multi-platform transformers, consolidated `tokens.json`, JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, `SKILL.md`, and real-project UI/assistive-technology testing.
+- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `136` Component tokens (Button, Checkbox, Input, Select, Textarea v1), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), contrast-preserving layered CSS Custom Properties generator and 120-theme parity validator (`scripts/build_css.py`, `scripts/validate_css.py` → `build/css/`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
+- **Planned / Not Implemented:** Additional platform transformers (`TypeScript`, `Dart`), consolidated `tokens.json`, JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, `SKILL.md`, and real-project UI/assistive-technology testing.

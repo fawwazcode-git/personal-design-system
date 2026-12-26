@@ -16,7 +16,7 @@ Core principles:
 
 ## Current Implementation & Token Inventory
 
-The repository currently implements **414 source tokens** across three token layers plus a **120-combination** deterministic theme builder and automated WCAG 2.2 contrast auditor:
+The repository currently implements **414 source tokens** across three token layers, a **120-combination** deterministic JSON theme builder, a contrast-preserving **CSS Custom Properties** distribution pipeline (`38` generated files under `build/css/`), and an automated WCAG 2.2 contrast auditor:
 
 | Layer | Files | Token Count |
 |---|---|---:|
@@ -71,6 +71,8 @@ personal-design-system/
 │   ├── validate_primitives.py
 │   ├── validate_components.py
 │   ├── build_theme.py
+│   ├── build_css.py
+│   ├── validate_css.py
 │   └── audit_theme_accessibility.py
 ├── tokens/                                    # Authoritative modular DTCG JSON sources
 │   ├── TOKEN-ARCHITECTURE-SPECIFICATION.md    # Authoritative token architecture specification
@@ -78,7 +80,7 @@ personal-design-system/
 │   ├── semantic/                              # color.json, dimension.json, typography.json
 │   ├── components/                            # button.json, checkbox.json, input.json, select.json, textarea.json
 │   └── themes/                                # themes.json, modes/, configurations/
-└── build/                                     # Generated outputs (gitignored): themes/*.json, reports/*
+└── build/                                     # Generated outputs (gitignored): themes/*.json, css/*, reports/*
 ```
 
 ## Quick Start
@@ -97,6 +99,10 @@ python3 scripts/build_theme.py --all
 
 # 4. Run strict WCAG 2.2 AA contrast audit across all 120 themes
 python3 scripts/audit_theme_accessibility.py --strict
+
+# 5. Build & validate layered CSS Custom Properties into build/css/ (38 files, all 120 themes)
+python3 scripts/build_css.py
+python3 scripts/validate_css.py
 ```
 
 To build only the default theme (`light-technologyCorporate-corporateBlue-pureNeutral.json`):
@@ -120,13 +126,13 @@ For full CLI options, theme selection, output JSON consumption, component state 
 
 ## Project Status & MVP Boundaries
 
-**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), automated WCAG 2.2 AA contrast auditing, and five Component token sets (`button`, `checkbox`, `input`, `select`, `textarea`) are implemented and validated.
+**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), layered CSS Custom Properties distribution (`build/css/`), automated WCAG 2.2 AA contrast auditing, and five Component token sets (`button`, `checkbox`, `input`, `select`, `textarea`) are implemented and validated.
 
 ### Planned / Not Implemented
 
 The following capabilities are **not** yet implemented in this repository:
 
-- CSS Custom Properties / platform token transformers (`CSS`, `TypeScript`, `Dart`) — **Planned / Not Implemented**.
+- Additional platform token transformers (`TypeScript`, `Dart`) — **Planned / Not Implemented** (layered CSS Custom Properties are implemented in `scripts/build_css.py` → `build/css/`).
 - Consolidated distribution bundle (`tokens.json`) — **Planned / Not Implemented** (current build outputs per-theme JSON files in `build/themes/`).
 - DTCG Resolver Module 2025.10 standard resolver document and JSON Pointer (`$ref`) resolution — **Planned / Not Implemented** (current builder resolves curly-brace `{...}` references using `tokens/themes/themes.json`).
 - Ready-made UI framework components (HTML/CSS/React/Flutter runtime widgets) — **Planned / Not Implemented**.

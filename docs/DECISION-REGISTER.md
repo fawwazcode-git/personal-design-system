@@ -176,7 +176,7 @@
 | DEC-079 | Token Source | JSON DTCG (Format Module 2025.10 baseline) | Implemented (Automated Validated) *(Curly-brace aliases active; `$ref` & Resolver doc Planned via DEC-096)* |
 | DEC-080 | Documentation Format | Markdown | Implemented |
 | DEC-081 | AI Instruction Entry Point | `SKILL.md` | Approved Draft *(Planned / Not Implemented; interim guide in `docs/AI-AGENT-USAGE.md`)* |
-| DEC-082 | CSS Implementation | Generated CSS Custom Properties | Approved Draft *(Planned / Not Implemented via DEC-096)* |
+| DEC-082 | CSS Implementation | Generated CSS Custom Properties | Implemented (Automated Validated) *(via DEC-098; `scripts/build_css.py` + `scripts/validate_css.py` → `build/css/`)* |
 | DEC-083 | Repository Source of Truth | GitHub repository after publication | Implemented *(Active on `main`)* |
 | DEC-084 | AI Integration | Core + Skill + Integration Adapter | Approved Draft *(Planned / Not Implemented)* |
 | DEC-085 | Real-World Testing | Four initial test projects | Approved Draft *(Pending)* |
@@ -184,7 +184,7 @@
 
 ---
 
-## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-097`)
+## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-098`)
 
 These records document actual implementation decisions verified in repository Git history and automated validation suites.
 
@@ -199,16 +199,17 @@ These records document actual implementation decisions verified in repository Gi
 | DEC-093 | Button v1 Component Token Scope | Implement `component.button` (`41` tokens) with `base` and `variant.{primary,secondary,tertiary}` (borderless `tertiary`); retain `semantic.color.action.destructive.*` at semantic layer; defer `Ghost` and component-level destructive button tokens | Scopes `DEC-035` (for v1 JSON) | `0b0b1f5`, `tokens/components/button.json` | Implemented (Automated Validated) |
 | DEC-094 | Component Token Architecture & `{semantic.*}`-Only Rule | Enforce `{semantic.*}`-only references in all component token files via `scripts/validate_components.py` (`VAL-001`–`VAL-011`); implement `button` (`41`), `checkbox` (`20`, via `DEC-097`), `input` (`24`), `select` (`27`), `textarea` (`24`) = `136` tokens using sparse state overrides, explicit consumer precedence, and additive focus rings | Refines `DEC-033`, `DEC-036`, `DEC-078` | `0b0b1f5`, `6c11515`, `48f2b08`, `3634e66`, `tokens/components/checkbox.json`, `scripts/validate_components.py` | Implemented (Automated Validated) |
 | DEC-095 | Automated Strict WCAG 2.2 AA Contrast Gate | Audit all `120` built themes with `scripts/audit_theme_accessibility.py --strict` (`14,880` total pairs, `10,920` required pairs, `0` failures); clearly distinguish automated token contrast checks from manual browser/assistive-technology audits | Refines `DEC-017`, `DEC-069` | `8491dd9`, `99443f3`, `scripts/audit_theme_accessibility.py` | Implemented (Automated Validated) |
-| DEC-096 | Declarative JSON Output & Standards Boundary | Keep current build outputs as resolved per-theme JSON (`build/themes/*.json`) using DTCG Format Module 2025.10 curly-brace aliases; explicitly track CSS Custom Properties, `tokens.json`, JSON Pointer (`$ref`), DTCG Resolver Module 2025.10 standard documents, UI runtime libraries, and `SKILL.md` as Planned / Not Implemented | Clarifies `DEC-079`, `DEC-081`, `DEC-082` | `scripts/build_theme.py`, `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md` | Implemented |
-| DEC-097 | Checkbox v1 Component Token Scope | Implement `component.checkbox` (`20` tokens in `tokens/components/checkbox.json`: `base` 4 [`radius.small` `4px`, `borderWidth.default` `2px`, focus ring dimensions], `state` 15 [`unchecked` 5, `checked` 8 via `action.primary.*`, shared additive `focus` 2], `validation` 1 [`error.border`]) for a single binary checkbox control using existing semantic tokens only; defer checkbox groups, `indeterminate`, size variants, and `validation.success` | Refines `DEC-033`, `DEC-036`, `DEC-094` | Working tree (`tokens/components/checkbox.json`), `validate_components.py` (`136/136`), `build_theme.py --all` (`120/120`) | Implemented (Automated Validated) |
+| DEC-096 | Declarative JSON Output & Standards Boundary | Keep resolved per-theme JSON (`build/themes/*.json`, `schemaVersion: "1.0.0"`) using DTCG Format Module 2025.10 curly-brace aliases alongside layered CSS Custom Properties (`build/css/`, via `DEC-098`); explicitly track `TypeScript`/`Dart` transformers, `tokens.json`, JSON Pointer (`$ref`), DTCG Resolver Module 2025.10 standard documents, UI runtime libraries, and `SKILL.md` as Planned / Not Implemented | Clarifies `DEC-079`, `DEC-081`, `DEC-082` | `scripts/build_theme.py`, `scripts/build_css.py`, `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md` | Implemented |
+| DEC-097 | Checkbox v1 Component Token Scope | Implement `component.checkbox` (`20` tokens in `tokens/components/checkbox.json`: `base` 4 [`radius.small` `4px`, `borderWidth.default` `2px`, focus ring dimensions], `state` 15 [`unchecked` 5, `checked` 8 via `action.primary.*`, shared additive `focus` 2], `validation` 1 [`error.border`]) for a single binary checkbox control using existing semantic tokens only; defer checkbox groups, `indeterminate`, size variants, and `validation.success` | Refines `DEC-033`, `DEC-036`, `DEC-094` | `c5e5d99` (`tokens/components/checkbox.json`), `validate_components.py` (`136/136`), `build_theme.py --all` (`120/120`) | Implemented (Automated Validated) |
+| DEC-098 | Contrast-Preserving Layered CSS Custom Properties Distribution | Generate `38` deterministic CSS distribution files under `build/css/` (`cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`) using five CSS Cascade Layers (`pds.primitives`, `pds.base`, `pds.mode`, `pds.brand`, `pds.components`), `--pds-{semantic,component,internal-primitive}-*` naming, co-located `data-pds-{mode,brand,neutral}` theme-root selection with default-attribute fallbacks and scoped component alias re-evaluation, and explicit 3-way `(mode, brand, neutral)` handling for the four WCAG-coupled action foreground tokens; validate all `120` themes (`30,480/30,480` parity) and `160/160` primitives via Python stdlib | Implements `DEC-082`; refines `DEC-096` | Working tree (`scripts/build_css.py`, `scripts/validate_css.py`), `30,480/30,480` parity PASS, SHA-256 deterministic | Implemented (Automated Validated) |
 
 ---
 
 ## 13. Decision ID & Change Policy
 
 - `DEC-001` through `DEC-086` were assigned during initial documentation consolidation (`879ad78`) and are preserved intact.
-- `DEC-087` through `DEC-097` record verified MVP implementation decisions and explicit supersessions.
-- Future decisions must receive sequential unique IDs (`DEC-098+`). Existing IDs must never be silently reused, deleted, or renumbered.
+- `DEC-087` through `DEC-098` record verified MVP implementation decisions and explicit supersessions.
+- Future decisions must receive sequential unique IDs (`DEC-099+`). Existing IDs must never be silently reused, deleted, or renumbered.
 - Every meaningful change must record: Decision ID, previous decision, proposed change, reason, impact analysis, approval status, version, date, and related documents. AI agents must not silently alter approved decisions.
 
 ---
@@ -217,10 +218,10 @@ These records document actual implementation decisions verified in repository Gi
 
 | Metric | Count |
 |---|---:|
-| **Total Decision Records (`DEC-001` – `DEC-097`)** | **97** |
-| Implemented / Implemented (Automated Validated) | 29 |
+| **Total Decision Records (`DEC-001` – `DEC-098`)** | **98** |
+| Implemented / Implemented (Automated Validated) | 28 |
 | Partially Implemented | 12 |
-| Approved Draft *(Conceptual / Planned / Pending Implementation)* | 48 |
+| Approved Draft *(Conceptual / Planned / Pending Implementation)* | 50 |
 | Superseded / Scoped *(Preserved Historical Records linked to `DEC-087`–`DEC-093`)* | 8 |
 | Rejected | 0 |
 

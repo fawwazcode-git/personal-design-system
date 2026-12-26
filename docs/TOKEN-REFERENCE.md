@@ -18,7 +18,7 @@
 This document is the human-readable reference for all tokens currently implemented in the modular JSON source files under `tokens/`.
 
 - **Authoritative Source of Truth:** The modular JSON files under `tokens/primitives/`, `tokens/semantic/`, `tokens/components/`, and `tokens/themes/` are authoritative. When verifying exact sRGB components or full brand palette definitions, inspect the JSON source files directly.
-- **Declarative Boundary:** Token definitions are platform-agnostic visual contracts. They are **not** production UI components and do not currently generate CSS Custom Properties or a consolidated `tokens.json` bundle.
+- **Declarative Boundary:** Token definitions are platform-agnostic visual contracts. They are **not** production UI components. Resolved per-theme JSON (`build/themes/*.json`) and layered CSS Custom Properties (`build/css/`) are generated from these sources; a consolidated `tokens.json` bundle and `TypeScript`/`Dart` transformers remain **Planned / Not Implemented**.
 - **Lifecycle Status:**
 
 | Status | Meaning |
@@ -223,7 +223,8 @@ For complete per-token component mappings and consumer UI state precedence contr
 - **Validators:**
   - [scripts/validate_primitives.py](../scripts/validate_primitives.py) validates all `160` Primitive tokens.
   - [scripts/validate_components.py](../scripts/validate_components.py) validates all `136` Component tokens.
-- **Theme Builder:** [scripts/build_theme.py](../scripts/build_theme.py) composes themes deterministically and resolves implemented component tokens read-only into `build/themes/<mode>-<category>-<palette>-<neutral>.json`.
+- **Theme Builder:** [scripts/build_theme.py](../scripts/build_theme.py) composes themes deterministically and resolves implemented component tokens read-only into `build/themes/<mode>-<category>-<palette>-<neutral>.json` (`schemaVersion: "1.0.0"`).
+- **CSS Distribution Builder & Validator:** [scripts/build_css.py](../scripts/build_css.py) generates `38` layered CSS files (`build/css/`, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`) covering all `120` themes; [scripts/validate_css.py](../scripts/validate_css.py) verifies syntax, `@layer` order, `160/160` primitive parity, and `30,480/30,480` theme parity.
 - **Accessibility Auditor:** [scripts/audit_theme_accessibility.py](../scripts/audit_theme_accessibility.py) (`--strict`) audits WCAG 2.2 AA contrast across all `120` themes (`14,880` total pairs; `10,920` required pairs) and writes reports to `build/reports/accessibility-audit.{json,md}`.
 
 ---
@@ -233,7 +234,8 @@ For complete per-token component mappings and consumer UI state precedence contr
 - **JSON Property Naming:** Strict `camelCase` across all layers (`primitive`, `semantic`, `component`, `theme`), enforced by automated validators (`VAL-006`).
 - **Reference Syntax (Implemented):** Curly-brace logical-path aliases such as `{primitive.color.green.scale600}` and `{semantic.color.text.primary}`.
 - **JSON Pointer (`$ref`) Syntax:** **Planned / Not Implemented** in current scripts.
-- **Platform Output Naming (e.g., CSS Custom Properties `--text-primary`):** **Planned / Not Implemented** (no CSS transformer currently exists).
+- **CSS Custom Property Output Naming (Implemented via `scripts/build_css.py`):** Deterministic `camelCase` → `kebab-case` mapping with explicit layer prefixes: `--pds-semantic-<kebab-path>` (public semantic), `--pds-component-<kebab-path>` (public component `var()` alias), and `--pds-internal-primitive-<kebab-path>` (opt-in internal `primitives.css`).
+- **Additional Platform Output Naming (`TypeScript`, `Dart`):** **Planned / Not Implemented**.
 
 ---
 
@@ -248,7 +250,8 @@ For complete per-token component mappings and consumer UI state precedence contr
 | Automated WCAG 2.2 AA Contrast Audit (`120` themes) | **Active** | `scripts/audit_theme_accessibility.py --strict` |
 | Shadow, Elevation, Opacity, Overlay, Blur, Motion JSON Tokens | **Planned / Not Implemented** | Conceptual guidelines in `foundations/visual-effects/` |
 | Layout, Container, Grid, Breakpoint, Icon Size JSON Tokens | **Planned / Not Implemented** | Conceptual guidelines in `foundations/layout-grid/` and `foundations/responsive/` |
-| CSS Custom Properties & Platform Transformers (`CSS`, `TS`, `Dart`) | **Planned / Not Implemented** | Current output is resolved JSON only |
+| Layered CSS Custom Properties Distribution (`build/css/`, `38` files, `120` themes) | **Active** | `scripts/build_css.py` + `scripts/validate_css.py` (`30,480/30,480` parity PASS) |
+| Additional Platform Transformers (`TypeScript`, `Dart`) | **Planned / Not Implemented** | Current generated outputs are resolved JSON and layered CSS |
 | Consolidated `tokens.json` Bundle | **Planned / Not Implemented** | Current outputs are per-theme JSON files in `build/themes/` |
 | JSON Pointer (`$ref`) & DTCG Resolver Module 2025.10 Document | **Planned / Not Implemented** | Current builder uses curly-brace aliases and `tokens/themes/themes.json` |
 | Production UI Framework Components & Manual Assistive-Tech Audit | **Planned / Not Implemented** | Responsibility of consumer applications / future UI packages |

@@ -7,9 +7,9 @@ Operational guide for validating tokens, building resolved themes, running stric
 ## 1. Prerequisites & Setup
 
 - **Python:** Python **3.10+** (`python3`).
-- **Dependencies:** None. All four CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
+- **Dependencies:** None. All six CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
 - **Working Directory:** Run commands from the repository root (`personal-design-system/`).
-- **Generated Directory:** Build outputs and audit reports are written to `build/` (`build/themes/` and `build/reports/`), which is gitignored and regenerated deterministically from `tokens/`.
+- **Generated Directory:** Build outputs and audit reports are written to `build/` (`build/themes/`, `build/css/`, and `build/reports/`), which is gitignored and regenerated deterministically from `tokens/`.
 
 Verify your Python environment:
 
@@ -28,6 +28,8 @@ python3 scripts/validate_primitives.py
 python3 scripts/validate_components.py
 python3 scripts/build_theme.py --all
 python3 scripts/audit_theme_accessibility.py --strict
+python3 scripts/build_css.py
+python3 scripts/validate_css.py
 ```
 
 Expected results on a clean baseline:
@@ -36,6 +38,8 @@ Expected results on a clean baseline:
 - Component validation: `5` files (`button`, `checkbox`, `input`, `select`, `textarea`), `136` tokens PASS, `0` FAIL.
 - Theme build: `120 / 120` combinations PASS, written to `build/themes/*.json`.
 - Accessibility audit (`--strict`): `120 / 120` themes PASS, `10,920 / 10,920` required contrast pairs PASS, `0` FAIL.
+- CSS build: `38` files (`37` CSS + `manifest.json`) written to `build/css/`, covering all `120` themes.
+- CSS validation: `160 / 160` primitive parity, `30,480 / 30,480` theme parity (`14,160` semantic + `16,320` component), `0` errors PASS.
 
 ---
 
@@ -149,7 +153,7 @@ Behavior:
 - Validates and resolves all implemented component token files (`tokens/components/*.json`) read-only against each theme's composed `theme.semantic` tree without modifying `theme.semantic`.
 - Publishes outputs atomically from a temporary staging directory into `build/themes/` (or the directory given by `--output-dir`, see §5.4) only if all `120 / 120` combinations succeed. Any failure aborts the build with a non-zero exit code without publishing partial outputs.
 
-> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files (default `build/themes/`). CSS Custom Property generation and a consolidated `tokens.json` bundle are **Planned / Not Implemented**.
+> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files (default `build/themes/`). For web CSS Custom Properties distribution (`build/css/`), use `scripts/build_css.py` (see §5.5). Additional platform transformers (`TypeScript`, `Dart`) and a consolidated `tokens.json` bundle remain **Planned / Not Implemented**.
 
 ### 5.4 Choose the Output Directory (`--output-dir`)
 
@@ -181,6 +185,44 @@ Notes:
 - A single-theme build writes only one file and leaves other files in the directory untouched.
 - **Permissions (POSIX):** each generated JSON file is set to `0644`. With `--all`, the published directory is set to `0755`. A failed `chmod` aborts the build with an error; on Windows, permission changes are skipped.
 - `scripts/audit_theme_accessibility.py` reads only `build/themes/`. To audit themes, build them into the default directory.
+
+### 5.5 Build & Consume Layered CSS Custom Properties (`build/css/`)
+
+The CSS distribution builder is [scripts/build_css.py](../scripts/build_css.py) and its validator is [scripts/validate_css.py](../scripts/validate_css.py):
+
+```bash
+python3 scripts/build_css.py                             # writes build/css/ (38 files)
+python3 scripts/build_css.py --output-dir /tmp/pds-css   # custom output dir (same safety rules as §5.4 --all)
+python3 scripts/validate_css.py                          # verifies syntax, @layer order, 30,480/30,480 parity
+```
+
+`build_css.py` builds all `120` resolved themes freshly from authoritative `tokens/` sources (preventing stale `build/themes/*.json` consumption), validates `themeSchemaVersion == "1.0.0"`, and emits `38` deterministic files (`0644` files, `0755` directories, atomic swap):
+
+- `manifest.json` (`cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`, token counts, file index)
+- `layers.css`: `@layer pds.primitives, pds.base, pds.mode, pds.brand, pds.components;` — **must always be loaded first** when selectively importing individual CSS files so the five cascade layers stay in deterministic priority order regardless of import order.
+- `base.css`: all `118` semantic tokens for `theme.registry.default` (`light` / `corporateBlue` / `pureNeutral`) + `color-scheme: light`, bound to `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]` so nested theme roots cleanly reset omitted attributes to defaults.
+- `modes/*.css` (`6` files): `2` modes × `3` neutral profiles (`42` mode/neutral tokens + `4` default-brand 3-way fallbacks + `color-scheme`)
+- `brands/*.css` (`20` files): `4` brand-only tokens + `4` three-way `(mode, brandPalette, neutralProfile)` WCAG contrast-adjusted foreground tokens with default-attribute fallback selectors
+- `components/index.css` and `components/{button,checkbox,input,select,textarea}.css` (`6` files): pure `var(--pds-semantic-...)` aliases for all `136` component tokens, bound to `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`
+- `primitives.css` (opt-in only, **not** imported by `index.css` or `all-themes.css`): `160` internal `--pds-internal-primitive-*` tokens
+- Entry points: `index.css` (default theme + all `5` components) and `all-themes.css` (all `120` theme combinations)
+
+**Naming contract:** `semantic.<path>` → `--pds-semantic-<kebab-path>`, `component.<path>` → `--pds-component-<kebab-path>`, `primitive.<path>` → `--pds-internal-primitive-<kebab-path>` (strict `camelCase` → `kebab-case`, e.g., `--pds-semantic-color-text-primary`, `--pds-component-button-base-focus-ring-width`).
+
+**Theme selection (zero JavaScript required for static themes):**
+
+```html
+<!-- Default theme (no attributes needed): light / corporateBlue / pureNeutral -->
+<html>
+
+<!-- Partial override: omitted attributes fall back to registry defaults -->
+<html data-pds-mode="dark" data-pds-brand="digitalViolet">
+
+<!-- Explicit combination or nested scoped container -->
+<section data-pds-mode="dark" data-pds-brand="digitalViolet" data-pds-neutral="warmNeutral">
+```
+
+> **Scoping & Import Order Rules:** Always **co-locate** `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **same theme root element** (`<html>`, `<body>`, or a self-contained nested container). Because `base.css` resets semantic defaults and `components/*.css` re-evaluates component `var()` aliases on `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`, nested partial theme roots (such as `<section data-pds-brand="forestGreen">` or `<section data-pds-mode="light">` inside a dark parent) safely fall back to `theme.registry.default` for omitted attributes without leaking parent colors. When selectively importing individual files (instead of `index.css` or `all-themes.css`), always load `layers.css` **first**. Requires browsers supporting CSS `@layer` (Chrome 99+, Firefox 97+, Safari 15.4+, Edge 99+).
 
 ---
 
