@@ -1,0 +1,118 @@
+{
+  "component": {
+    "checkbox": {
+      "base": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.radius.small}",
+          "$description": "Default corner radius for Checkbox v1 control box."
+        },
+        "borderWidth": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.borderWidth.default}",
+          "$description": "Default border thickness for Checkbox v1 control box."
+        },
+        "focusRingWidth": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringWidth}",
+          "$description": "Thickness of the visible keyboard focus indicator ring for Checkbox v1."
+        },
+        "focusRingOffset": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringOffset}",
+          "$description": "Separation distance between Checkbox v1 and its focus indicator ring."
+        }
+      },
+      "state": {
+        "$type": "color",
+        "unchecked": {
+          "default": {
+            "background": {
+              "$value": "{semantic.color.surface.default}",
+              "$description": "Default background color for unchecked Checkbox v1."
+            },
+            "border": {
+              "$value": "{semantic.color.border.default}",
+              "$description": "Default border color for unchecked Checkbox v1."
+            }
+          },
+          "hover": {
+            "border": {
+              "$value": "{semantic.color.border.strong}",
+              "$description": "Hovered border color for unchecked Checkbox v1."
+            }
+          },
+          "disabled": {
+            "background": {
+              "$value": "{semantic.color.surface.muted}",
+              "$description": "Disabled background color for unchecked Checkbox v1."
+            },
+            "border": {
+              "$value": "{semantic.color.border.disabled}",
+              "$description": "Disabled border color for unchecked Checkbox v1."
+            }
+          }
+        },
+        "checked": {
+          "default": {
+            "background": {
+              "$value": "{semantic.color.action.primary.background.default}",
+              "$description": "Default fill color for checked Checkbox v1."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.default}",
+              "$description": "Default border color for checked Checkbox v1."
+            },
+            "checkmark": {
+              "$value": "{semantic.color.action.primary.foreground.default}",
+              "$description": "Checkmark indicator color for checked Checkbox v1."
+            }
+          },
+          "hover": {
+            "background": {
+              "$value": "{semantic.color.action.primary.background.hover}",
+              "$description": "Hovered fill color for checked Checkbox v1."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.hover}",
+              "$description": "Hovered border color for checked Checkbox v1."
+            }
+          },
+          "disabled": {
+            "background": {
+              "$value": "{semantic.color.action.primary.background.disabled}",
+              "$description": "Disabled fill color for checked Checkbox v1."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.disabled}",
+              "$description": "Disabled border color for checked Checkbox v1."
+            },
+            "checkmark": {
+              "$value": "{semantic.color.action.primary.foreground.disabled}",
+              "$description": "Disabled checkmark indicator color for checked Checkbox v1."
+            }
+          }
+        },
+        "focus": {
+          "ring": {
+            "$value": "{semantic.color.focus.ring}",
+            "$description": "Visible keyboard focus ring color for Checkbox v1."
+          },
+          "offset": {
+            "$value": "{semantic.color.focus.offset}",
+            "$description": "Focus ring offset color separating the ring from Checkbox v1."
+          }
+        }
+      },
+      "validation": {
+        "$type": "color",
+        "error": {
+          "border": {
+            "$value": "{semantic.color.error.border}",
+            "$description": "Error validation border color for Checkbox v1."
+          }
+        }
+      }
+    }
+  }
+}

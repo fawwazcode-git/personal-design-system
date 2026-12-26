@@ -33,7 +33,7 @@ python3 scripts/audit_theme_accessibility.py --strict
 Expected results on a clean baseline:
 
 - Primitive validation: `3` files, `160` tokens PASS, `0` FAIL.
-- Component validation: `4` files (`button`, `input`, `select`, `textarea`), `116` tokens PASS, `0` FAIL.
+- Component validation: `5` files (`button`, `checkbox`, `input`, `select`, `textarea`), `136` tokens PASS, `0` FAIL.
 - Theme build: `120 / 120` combinations PASS, written to `build/themes/*.json`.
 - Accessibility audit (`--strict`): `120 / 120` themes PASS, `10,920 / 10,920` required contrast pairs PASS, `0` FAIL.
 
@@ -248,7 +248,7 @@ Top-level JSON schema:
     },
     "neutralProfile": "pureNeutral",
     "semantic": { "color": {}, "dimension": {}, "typography": {} },
-    "component": { "button": {}, "input": {}, "select": {}, "textarea": {} }
+    "component": { "button": {}, "checkbox": {}, "input": {}, "select": {}, "textarea": {} }
   }
 }
 ```
@@ -295,13 +295,17 @@ const bodyTextHex = unwrapToken(theme.semantic.color.text.primary).hex;
 
 > **Usage Note:** For error messages rendered directly on neutral surfaces (`surface.canvas`, `surface.default`, `surface.subtle`, `surface.muted`), use `theme.semantic.color.text.error`. Reserve `theme.semantic.color.error.foreground` for text rendered on `theme.semantic.color.error.background`.
 
-### 9.2 `theme.component.*` (`116` tokens across `4` components)
+### 9.2 `theme.component.*` (`136` tokens across `5` components)
 
 Prefer consuming `theme.component.<name>.*` for implemented components, and fall back to `theme.semantic.*` for layouts or custom components not yet represented in `tokens/components/`.
 
 - **`theme.component.button`** (`41` tokens):
   - `base`: `radius`, `padding.{horizontal,vertical}`, `focusRingWidth`, `focusRingOffset`, `typography.*`, `state.focus.{ring,offset}`
   - `variant.{primary,secondary,tertiary}`: `borderWidth` (`primary` and `secondary` only; `tertiary` is borderless) + `default`, `hover`, `active`, `disabled`
+- **`theme.component.checkbox`** (`20` tokens):
+  - `base`: `radius` (`radius.small`, `4px`), `borderWidth`, `focusRingWidth`, `focusRingOffset`
+  - `state`: `unchecked.{default.{background,border}, hover.border, disabled.{background,border}}`, `checked.{default.{background,border,checkmark}, hover.{background,border}, disabled.{background,border,checkmark}}`, shared additive `focus.{ring,offset}`
+  - `validation`: `error.border`
 - **`theme.component.input`** (`24` tokens):
   - `base`: `radius`, `borderWidth`, `padding.{horizontal,vertical}`, `focusRingWidth`, `focusRingOffset`, `typography.*`
   - `state`: `default.{background,text,placeholder,border}`, `hover.border`, `focus.{ring,offset}`, `disabled.{background,text,placeholder,border}`
@@ -334,6 +338,16 @@ Component tokens use **sparse overrides**: `default` defines the baseline proper
   `disabled > active > hover > default`
 - **Additive focus ring:**
   - `base.state.focus.{ring,offset}` (with `base.focusRingWidth` and `base.focusRingOffset`) is additive across all variants and suppressed when `disabled`.
+
+### Checkbox (`checkbox`)
+
+- **State precedence (within active selection branch `unchecked` or `checked`, highest to lowest):**
+  `disabled > error (border only) > hover > default`
+  - `disabled` overrides all interaction and validation states (for both `unchecked` and `checked`, including `checked.disabled.checkmark`).
+  - `validation.error.border` overrides `border` only; never modifies `background` or `checkmark`.
+  - Checked checkboxes must always render `base.borderWidth` (`2px`) with `state.checked.*.border` to maintain visible boundaries across dark brand palettes.
+- **Additive focus ring:**
+  - `state.focus.{ring,offset}` (with `base.focusRingWidth` and `base.focusRingOffset`) is additive across `unchecked`, `checked`, `hover`, and `error`, and suppressed only when `disabled`.
 
 ---
 

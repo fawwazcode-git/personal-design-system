@@ -9,9 +9,13 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 ## [Unreleased]
 
-**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Four Component Token Sets).
+**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Five Component Token Sets).
 
 ### Added — Token & Theme Implementation
+
+#### 2026-12-26 — Checkbox Component v1 (Working Tree, Uncommitted)
+- **Checkbox Component v1:** Added [tokens/components/checkbox.json](tokens/components/checkbox.json) (`component.checkbox`, `20` tokens: `base` 4, `state` 15 [`unchecked` 5, `checked` 8, `focus` 2], `validation` 1 [`error.border`]) for a single binary checkbox control using existing semantic tokens only (no Primitive, Semantic, or script changes). Component layer reached **`136` tokens** across **5 components** (`414` total source tokens); validated across all `120/120` themes (`2,400/2,400` resolutions, `0` regressions, `0` required contrast failures).
+- **Checkbox v1 Release Documentation Sync:** Synchronized component counts (`5` components, `136` Component tokens, `414` total source tokens) and Checkbox v1 specifications across `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md`, `README.md`, `docs/TOKEN-REFERENCE.md`, `docs/USAGE-AND-THEME-GUIDE.md`, `docs/AI-AGENT-USAGE.md`, `CHANGELOG.md`, `docs/MASTER-SPECIFICATION.md`, and `docs/DECISION-REGISTER.md`.
 
 #### 2026-12-26 — Component Token Layer v1 & Semantic Error Text
 - **Textarea Component v1 (`3634e66`):** Added [tokens/components/textarea.json](tokens/components/textarea.json) (`component.textarea`, `24` tokens: `base` 11, `state` 11, `validation` 2) with comfortable vertical inset (`inset.comfortable`), `lineHeight.body`, sparse overrides, additive focus ring, and `disabled.placeholder` mapped to `semantic.color.text.disabled`. Component layer reached **`116` tokens** across **4 components** (`394` total source tokens).
@@ -41,7 +45,7 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 - **Semantic Border Contrast Fix (`713027c`, 2026-12-19):** Introduced WCAG 3:1 compliant `scale400` status border primitives (`#4B9467`, `#C56666`, `#B67938`, `#6180D0`).
 - **Initial Primitive & Semantic Color Tokens (`678322f`, 2026-12-18):** Created initial DTCG JSON files for `tokens/primitives/color.json` and `tokens/semantic/color.json`.
 
-### Changed — Documentation Synchronization (Working Tree, Uncommitted, 2026-12-26)
+### Changed — Documentation Suite Finalization (`0be2714`, 2026-12-26)
 - **Phase 1 — Entry & Usage Documentation:** Rewrote [README.md](README.md) to reflect actual structure, inventory (`394` tokens), and Quick Start; created [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md).
 - **Phase 2 — Reference & Architecture Synchronization:** Synchronized [docs/TOKEN-REFERENCE.md](docs/TOKEN-REFERENCE.md) and [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) with actual JSON counts, HEX values, `camelCase` naming, curly-brace vs `$ref` boundaries, and DTCG Format vs Resolver boundaries.
 - **Phase 3 — AI Agent Readiness:** Created [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md) with mandatory workflow, token selection rules, anti-patterns, validation matrix, and prompt-ready instructions.
@@ -51,7 +55,7 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 | Category | Status |
 |---|---|
-| Primitive (`160`), Semantic (`118`), Component (`116`: Button, Input, Select, Textarea) JSON tokens | **Implemented** |
+| Primitive (`160`), Semantic (`118`), Component (`136`: Button, Checkbox, Input, Select, Textarea) JSON tokens | **Implemented** |
 | 120-combination deterministic JSON theme builder (`scripts/build_theme.py`) | **Implemented** |
 | Automated primitive & component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) | **Implemented** |
 | Automated strict WCAG 2.2 AA contrast audit across `120` themes (`scripts/audit_theme_accessibility.py --strict`) | **Implemented** |

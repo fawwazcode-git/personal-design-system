@@ -29,7 +29,7 @@ This document is the human-readable reference for all tokens currently implement
 
 ---
 
-## 2. Current Implementation Inventory (`394` Source Tokens)
+## 2. Current Implementation Inventory (`414` Source Tokens)
 
 | Layer | File | Logical Namespace | Token Count | Status |
 |---|---|---|---:|---|
@@ -42,11 +42,12 @@ This document is the human-readable reference for all tokens currently implement
 | **Semantic** | [tokens/semantic/typography.json](../tokens/semantic/typography.json) | `semantic.typography` | 22 | Active |
 | **Semantic Subtotal** | **3 files** | | **118** | |
 | **Component** | [tokens/components/button.json](../tokens/components/button.json) | `component.button` | 41 | Active |
+| **Component** | [tokens/components/checkbox.json](../tokens/components/checkbox.json) | `component.checkbox` | 20 | Active |
 | **Component** | [tokens/components/input.json](../tokens/components/input.json) | `component.input` | 24 | Active |
 | **Component** | [tokens/components/select.json](../tokens/components/select.json) | `component.select` | 27 | Active |
 | **Component** | [tokens/components/textarea.json](../tokens/components/textarea.json) | `component.textarea` | 24 | Active |
-| **Component Subtotal** | **4 files** | | **116** | |
-| **Total Source Tokens** | **10 modular JSON files** | | **394** | **Active** |
+| **Component Subtotal** | **5 files** | | **136** | |
+| **Total Source Tokens** | **11 modular JSON files** | | **414** | **Active** |
 
 Theme composition adds `2` modes × `20` brand palettes × `3` neutral profiles = **`120` supported theme combinations**, registered in [tokens/themes/themes.json](../tokens/themes/themes.json).
 
@@ -200,13 +201,14 @@ Source: [tokens/semantic/typography.json](../tokens/semantic/typography.json).
 
 ---
 
-## 9. Component Tokens (`component.*` — `116` Tokens across `4` Components)
+## 9. Component Tokens (`component.*` — `136` Tokens across `5` Components)
 
 Every component token `$value` must be a single `{semantic.*}` curly-brace reference (`{primitive.*}`, `{component.*}`, `{theme.*}`, and raw literals are rejected by [scripts/validate_components.py](../scripts/validate_components.py)).
 
 | Namespace | File | Tokens | Group Breakdown | Highlights |
 |---|---|---:|---|---|
 | `component.button` | [tokens/components/button.json](../tokens/components/button.json) | 41 | `base` (12), `variant.primary` (11), `variant.secondary` (11), `variant.tertiary` (7) | Sparse interaction states (`default`, `hover`, `active`, `disabled`); additive `base.state.focus`; borderless `tertiary` |
+| `component.checkbox` | [tokens/components/checkbox.json](../tokens/components/checkbox.json) | 20 | `base` (4), `state` (15: `unchecked` 5, `checked` 8, `focus` 2), `validation` (1) | Single binary checkbox control (`radius.small` `4px`); brand-aware `checked` via `action.primary.*`; sparse `hover` & `error.border`; additive `focus` |
 | `component.input` | [tokens/components/input.json](../tokens/components/input.json) | 24 | `base` (11), `state` (11), `validation` (2) | Single-line text input (`padding.vertical` → `inset.default`); sparse `hover`/`error`/`success` border overrides; additive `focus`; `disabled.placeholder` → `text.disabled` |
 | `component.select` | [tokens/components/select.json](../tokens/components/select.json) | 27 | `base` (12), `state` (13), `validation` (2) | Trigger-focused single-select; adds `base.indicatorGap`, `state.default.indicator`, and `state.disabled.indicator` (`text.disabled`) |
 | `component.textarea` | [tokens/components/textarea.json](../tokens/components/textarea.json) | 24 | `base` (11), `state` (11), `validation` (2) | Multiline text input (`padding.vertical` → `inset.comfortable`, `lineHeight` → `lineHeight.body`); independent `{semantic.*}` references |
@@ -220,7 +222,7 @@ For complete per-token component mappings and consumer UI state precedence contr
 - **Registry & Default:** [tokens/themes/themes.json](../tokens/themes/themes.json) registers all `120` combinations (`2` modes × `20` brand palettes × `3` neutral profiles) and holds the sole default configuration (`theme.registry.default`: `light` / `technologyCorporate.corporateBlue` / `pureNeutral`).
 - **Validators:**
   - [scripts/validate_primitives.py](../scripts/validate_primitives.py) validates all `160` Primitive tokens.
-  - [scripts/validate_components.py](../scripts/validate_components.py) validates all `116` Component tokens.
+  - [scripts/validate_components.py](../scripts/validate_components.py) validates all `136` Component tokens.
 - **Theme Builder:** [scripts/build_theme.py](../scripts/build_theme.py) composes themes deterministically and resolves implemented component tokens read-only into `build/themes/<mode>-<category>-<palette>-<neutral>.json`.
 - **Accessibility Auditor:** [scripts/audit_theme_accessibility.py](../scripts/audit_theme_accessibility.py) (`--strict`) audits WCAG 2.2 AA contrast across all `120` themes (`14,880` total pairs; `10,920` required pairs) and writes reports to `build/reports/accessibility-audit.{json,md}`.
 
@@ -241,7 +243,7 @@ For complete per-token component mappings and consumer UI state precedence contr
 |---|---|---|
 | Primitive Color (`116`), Spacing/Radius (`21`), Typography (`23`) | **Active** | Validated by `scripts/validate_primitives.py` |
 | Semantic Color (`70`), Dimension (`26`), Typography (`22`) | **Active** | Verified during theme build and component validation |
-| Component Tokens: Button (`41`), Input (`24`), Select (`27`), Textarea (`24`) | **Active** | Validated by `scripts/validate_components.py` and resolved across `120` themes |
+| Component Tokens: Button (`41`), Checkbox (`20`), Input (`24`), Select (`27`), Textarea (`24`) | **Active** | Validated by `scripts/validate_components.py` and resolved across `120` themes |
 | 120-Combination JSON Theme Builder (`build/themes/*.json`) | **Active** | Deterministic atomic build via `scripts/build_theme.py` |
 | Automated WCAG 2.2 AA Contrast Audit (`120` themes) | **Active** | `scripts/audit_theme_accessibility.py --strict` |
 | Shadow, Elevation, Opacity, Overlay, Blur, Motion JSON Tokens | **Planned / Not Implemented** | Conceptual guidelines in `foundations/visual-effects/` |

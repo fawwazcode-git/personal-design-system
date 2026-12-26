@@ -267,7 +267,7 @@ Current Semantic Token layer inventory totals **118 tokens**:
 | `semantic.typography` | `tokens/semantic/typography.json` | 22 |
 | **Total Semantic Tokens** | | **118** |
 
-Across all three source layers, the current repository implements **394 source tokens** (`160` Primitive + `118` Semantic + `116` Component).
+Across all three source layers, the current repository implements **414 source tokens** (`160` Primitive + `118` Semantic + `136` Component).
 
 ### 3.3 Component Tokens
 
@@ -302,7 +302,7 @@ Example:
 
 #### 3.3.1 Current Component Token Implementation
 
-The Component Token layer currently implements **Button v1** (`41` tokens), **Input v1** (`24` tokens), **Select v1** (`27` tokens), and **Textarea v1** (`24` tokens), totaling **116 Component tokens** across **4 components**. These JSON token definitions are declarative visual contracts and are **not** production UI components (runtime rendering, DOM semantics, and interactive behavior remain the responsibility of consumer applications).
+The Component Token layer currently implements **Button v1** (`41` tokens), **Checkbox v1** (`20` tokens), **Input v1** (`24` tokens), **Select v1** (`27` tokens), and **Textarea v1** (`24` tokens), totaling **136 Component tokens** across **5 components**. These JSON token definitions are declarative visual contracts and are **not** production UI components (runtime rendering, DOM semantics, and interactive behavior remain the responsibility of consumer applications).
 
 ##### Button v1
 
@@ -469,14 +469,57 @@ Textarea v1 scope boundaries and consumer UI contract:
 - **Consumer UI precedence:** Border precedence follows `disabled > error > success > hover > default`, while `state.focus.{ring, offset}` is additive (visible during `error` and `success`, suppressed when `disabled`).
 - **Boundary note:** Component token JSON definitions are declarative visual contracts; runtime behaviors such as resize handle control, row count and auto-grow sizing, overflow/scrolling, character counting, keyboard handling, and runtime state precedence evaluation are the responsibility of UI consumers and are not executed or runtime-tested by the token builder.
 
+##### Checkbox v1 (Single Binary Checkbox Control)
+
+Physical file organization:
+
+- `tokens/components/checkbox.json`
+
+Logical Component namespace:
+
+`component.checkbox`
+
+The current Checkbox v1 implementation contains 20 tokens across three top-level groups (`base`, `state`, and `validation`):
+
+| Group | Structure | Token Count |
+|---|---|---:|
+| Shared base | `component.checkbox.base` (`radius`, `borderWidth`, `focusRingWidth`, `focusRingOffset`) | 4 |
+| Interaction & selection states | `component.checkbox.state` (`$type: "color"`: `unchecked.{default, hover, disabled}` [`5`], `checked.{default, hover, disabled}` [`8`], shared additive `focus.{ring, offset}` [`2`]) | 15 |
+| Validation state | `component.checkbox.validation` (`$type: "color"`: sparse `error.border`) | 1 |
+| **Total** | | **20** |
+
+Semantic references used by `component.checkbox`:
+
+- **Base (`4` tokens):**
+  - `base.radius` → `{semantic.dimension.radius.small}` (`4px` square-box corner rounding)
+  - `base.borderWidth` → `{semantic.dimension.borderWidth.default}` (`2px` border thickness)
+  - `base.focusRingWidth` → `{semantic.dimension.focus.ringWidth}`
+  - `base.focusRingOffset` → `{semantic.dimension.focus.ringOffset}`
+- **Interaction & selection states (`15` tokens):**
+  - `state.unchecked.default.{background, border}` → `{semantic.color.surface.default}`, `{semantic.color.border.default}`
+  - `state.unchecked.hover.border` → `{semantic.color.border.strong}` *(sparse override: border only)*
+  - `state.unchecked.disabled.{background, border}` → `{semantic.color.surface.muted}`, `{semantic.color.border.disabled}`
+  - `state.checked.default.{background, border, checkmark}` → `{semantic.color.action.primary.background.default}`, `{semantic.color.action.primary.border.default}`, `{semantic.color.action.primary.foreground.default}`
+  - `state.checked.hover.{background, border}` → `{semantic.color.action.primary.background.hover}`, `{semantic.color.action.primary.border.hover}` *(sparse override: checkmark unchanged)*
+  - `state.checked.disabled.{background, border, checkmark}` → `{semantic.color.action.primary.background.disabled}`, `{semantic.color.action.primary.border.disabled}`, `{semantic.color.action.primary.foreground.disabled}`
+  - `state.focus.{ring, offset}` → `{semantic.color.focus.ring}`, `{semantic.color.focus.offset}` *(shared additive focus indicator)*
+- **Validation state (`1` token):**
+  - `validation.error.border` → `{semantic.color.error.border}` *(sparse override: border only; `validation.success` is intentionally omitted for binary Checkbox v1)*
+
+Checkbox v1 scope boundaries and consumer UI contract:
+
+- **Scope:** Single binary checkbox control (`unchecked`, `checked`, `hover`, `focus`, `disabled`, `checkmark`, and `validation.error.border`). Checkbox groups, tri-state `indeterminate`, radio buttons, toggle switches, sizing variants, external label typography, and custom animations are out of scope for v1.
+- **Consumer UI precedence:** Within the active selection state (`unchecked` or `checked`), precedence follows `disabled > error (border only) > hover > default`, while `state.focus.{ring, offset}` is additive and suppressed only when `disabled`. Checked checkboxes must always render `base.borderWidth` (`2px`) with `state.checked.*.border` to preserve boundary visibility across dark brand palettes.
+- **Boundary note:** Boolean selection state, `<input type="checkbox">` / `<label>` semantics, `Space` keyboard toggling, WCAG 2.2 SC 2.5.8 hit-target sizing (`≥24 × 24 CSS px`), checkmark glyph rendering, and non-color error text (`semantic.color.text.error`) are the responsibility of UI consumers and are not executed by the token builder.
+
 ##### Shared Component Validation and Build Resolution Rules
 
-Component → Semantic dependency and resolution rules enforced by the current implementation (`scripts/validate_components.py` and `scripts/build_theme.py`) across all implemented components (`button.json`, `input.json`, `select.json`, and `textarea.json`, `116` tokens total):
+Component → Semantic dependency and resolution rules enforced by the current implementation (`scripts/validate_components.py` and `scripts/build_theme.py`) across all implemented components (`button.json`, `checkbox.json`, `input.json`, `select.json`, and `textarea.json`, `136` tokens total):
 
 - Every component token `$value` must be a single curly-brace `{semantic.*}` reference; direct `{primitive.*}`, `{component.*}` (including self-references), `{theme.*}`, and raw literal values are rejected.
 - States use sparse overrides: `default` defines baseline properties, while interaction and validation states define only properties that change.
 - Component validation enforces strict JSON parsing (duplicate key detection), `camelCase` naming, group-level `$type` inheritance, semantic target existence, circular reference detection, and `$type` compatibility (`VAL-001`–`VAL-011`).
-- During theme composition (`scripts/build_theme.py`), after each theme combination's `theme.semantic` tree is composed and resolved, component tokens are validated against the semantic contract and resolved read-only against that theme's composed `theme.semantic` output into `theme.component` (`theme.component.button`, `theme.component.input`, `theme.component.select`, and `theme.component.textarea`) without modifying `theme.semantic`.
+- During theme composition (`scripts/build_theme.py`), after each theme combination's `theme.semantic` tree is composed and resolved, component tokens are validated against the semantic contract and resolved read-only against that theme's composed `theme.semantic` output into `theme.component` (`theme.component.button`, `theme.component.checkbox`, `theme.component.input`, `theme.component.select`, and `theme.component.textarea`) without modifying `theme.semantic`.
 - Resolution runs deterministically across all 120 theme combinations with zero unresolved references; any component validation error halts the build atomically before publishing outputs.
 
 ### 3.4 Theme Tokens
@@ -764,6 +807,7 @@ tokens/
 │   └── dimension.json
 ├── components/
 │   ├── button.json
+│   ├── checkbox.json
 │   ├── input.json
 │   ├── select.json
 │   └── textarea.json
@@ -796,7 +840,7 @@ File responsibilities:
 
 - `primitives/`: Raw design values.
 - `semantic/`: Purpose-based design values and the stable semantic token contract.
-- `components/`: Component-specific tokens that reference semantic tokens (currently `components/button.json` for `component.button`, `components/input.json` for `component.input`, `components/select.json` for `component.select`, and `components/textarea.json` for `component.textarea`).
+- `components/`: Component-specific tokens that reference semantic tokens (currently `components/button.json` for `component.button`, `components/checkbox.json` for `component.checkbox`, `components/input.json` for `component.input`, `components/select.json` for `component.select`, and `components/textarea.json` for `component.textarea`).
 - `themes/modes/`: Mode-specific semantic mappings for Light and Dark.
 - `themes/configurations/brand-palettes.json`: Available brand palette identifiers and their references to primitive brand palette values.
 - `themes/configurations/neutral-profiles.json`: Available neutral profile identifiers and their references to primitive neutral values.
@@ -1121,7 +1165,7 @@ This specification defines token architecture rules and tracks the current imple
 
 - `160` Primitive tokens (`tokens/primitives/{color,spacing,typography}.json`).
 - `118` Semantic tokens (`tokens/semantic/{color,dimension,typography}.json`).
-- `116` Component tokens across `4` declarative component sets (`tokens/components/{button,input,select,textarea}.json`).
+- `136` Component tokens across `5` declarative component sets (`tokens/components/{button,checkbox,input,select,textarea}.json`).
 - `120`-combination theme registry and deterministic JSON theme builder (`tokens/themes/` + `scripts/build_theme.py` → `build/themes/*.json`).
 - Automated validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) and strict WCAG 2.2 AA contrast auditor (`scripts/audit_theme_accessibility.py --strict`).
 
@@ -1131,7 +1175,7 @@ This specification defines token architecture rules and tracks the current imple
 - Consolidated distribution bundle (`tokens.json`).
 - JSON Pointer (`$ref`) resolution and standard DTCG Resolver Module 2025.10 resolver documents.
 - Composite DTCG token types (`shadow`, `border`, `typography`, `transition`, `gradient`) and shadow/elevation/opacity/motion/layout/breakpoint token packages.
-- Additional component token sets beyond Button, Input, Select, and Textarea.
+- Additional component token sets beyond Button, Checkbox, Input, Select, and Textarea.
 - Production UI framework components (token definitions are declarative visual contracts, not executable UI widgets).
 
 Implementation boundary rules:

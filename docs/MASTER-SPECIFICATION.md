@@ -65,8 +65,8 @@ It is designed to help human creators and AI agents build:
 The conceptual system spans eight layers (with current MVP implementation status noted):
 
 1. Core Foundations *(conceptual specifications under `foundations/`, partially tokenized)*.
-2. Design Tokens *(**Implemented MVP:** 394 source tokens + 120-combination JSON theme builder)*.
-3. Component System *(**Partially Implemented:** 4 declarative component token sets — Button, Input, Select, Textarea; runtime UI libraries are Planned / Not Implemented)*.
+2. Design Tokens *(**Implemented MVP:** 414 source tokens + 120-combination JSON theme builder)*.
+3. Component System *(**Partially Implemented:** 5 declarative component token sets — Button, Checkbox, Input, Select, Textarea; runtime UI libraries are Planned / Not Implemented)*.
 4. Design Profiles *(conceptual guidance in Part 4)*.
 5. Medium-Specific Architecture *(conceptual guidance in Part 5)*.
 6. Governance & AI Rules *(conceptual rules in Part 6 + operational agent guide in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
@@ -366,7 +366,7 @@ Component metadata includes purpose, variants, states, properties, behavior, and
 
 ## 3.2 Component Variants
 
-> **Current v1 Token Implementation:** Four declarative component token sets are implemented under `tokens/components/` (`116` tokens total): `component.button` (`41` tokens: `primary`, `secondary`, borderless `tertiary`), `component.input` (`24`), `component.select` (`27`), and `component.textarea` (`24`). Semantic `action.destructive.*` tokens also exist, while `Ghost` buttons and executable UI component libraries remain **Planned / Not Implemented**.
+> **Current v1 Token Implementation:** Five declarative component token sets are implemented under `tokens/components/` (`136` tokens total): `component.button` (`41` tokens: `primary`, `secondary`, borderless `tertiary`), `component.checkbox` (`20`: single binary checkbox control), `component.input` (`24`), `component.select` (`27`), and `component.textarea` (`24`). Semantic `action.destructive.*` tokens also exist, while `Ghost` buttons and executable UI component libraries remain **Planned / Not Implemented**.
 
 Conceptual Button variants:
 - Primary.
@@ -1155,7 +1155,7 @@ It does not automatically mean:
 
 Current repository source-of-truth structure:
 - The GitHub repository (`main`) is the authoritative source of truth.
-- Modular DTCG JSON files under `tokens/` (`394` source tokens across Primitive, Semantic, and Component layers plus `tokens/themes/themes.json`) are authoritative for implemented token values.
+- Modular DTCG JSON files under `tokens/` (`414` source tokens across Primitive, Semantic, and Component layers plus `tokens/themes/themes.json`) are authoritative for implemented token values.
 - Generated per-theme JSON files live in `build/themes/*.json` (produced deterministically by `scripts/build_theme.py`; gitignored).
 - Markdown documents explain rules, architecture, and operational workflows.
 - Operational AI agent guidance currently lives in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md) (`SKILL.md` is **Planned / Not Implemented**).
@@ -1175,5 +1175,5 @@ Current repository source-of-truth structure:
 
 **Active Conceptual Specification (MVP Token & Theme Layer Implemented).**
 
-- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `116` Component tokens (Button, Input, Select, Textarea v1), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
+- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `136` Component tokens (Button, Checkbox, Input, Select, Textarea v1), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
 - **Planned / Not Implemented:** CSS Custom Properties and multi-platform transformers, consolidated `tokens.json`, JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, `SKILL.md`, and real-project UI/assistive-technology testing.

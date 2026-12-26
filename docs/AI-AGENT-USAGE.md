@@ -23,7 +23,7 @@ Core operating principles:
 - **Balanced neutral and accent colors:** Build surfaces, text, and boundaries on the selected neutral profile; use brand colors selectively for identity and primary actions; keep status colors semantically independent.
 - **Accessibility by design:** Treat WCAG 2.2 Level AA as a hard constraint, never an optional polish pass.
 - **Layered token architecture (`Primitive → Semantic → Component`):** Themes compose alternative semantic mappings without altering semantic contracts.
-- **Declarative visual contracts, not UI components:** The repository's `394` source tokens (`160` Primitive, `118` Semantic, `116` Component) and `120` built theme JSON files define visual values only. They are **not** ready-made React, Vue, HTML, CSS, or Flutter components.
+- **Declarative visual contracts, not UI components:** The repository's `414` source tokens (`160` Primitive, `118` Semantic, `136` Component) and `120` built theme JSON files define visual values only. They are **not** ready-made React, Vue, HTML, CSS, or Flutter components.
 
 > **Implementation Boundary:** CSS Custom Property generators, consolidated `tokens.json`, JSON Pointer (`$ref`), standard DTCG Resolver Module 2025.10 documents, production UI component libraries, and `SKILL.md` automated AI skill packages are **Planned / Not Implemented**.
 
@@ -38,7 +38,7 @@ Follow these nine steps in order on every UI implementation or token task:
 3. **Read relevant Design System documentation:** Load only the documents needed for the current task using the Context-Efficient Reading Strategy below.
 4. **Identify theme configuration:** Select `mode`, `brandPalette` (`category` + `id`), and `neutralProfile` from [tokens/themes/themes.json](../tokens/themes/themes.json), or use `theme.registry.default` when no custom theme is specified.
 5. **Select semantic tokens first:** Map page canvas, surfaces, text hierarchy, borders, spacing, radii, and typography to `theme.semantic.*`.
-6. **Apply component tokens where appropriate:** For Button, Input, Select, and Textarea controls, consume `theme.component.{button,input,select,textarea}.*` rather than recreating mappings manually.
+6. **Apply component tokens where appropriate:** For Button, Checkbox, Input, Select, and Textarea controls, consume `theme.component.{button,checkbox,input,select,textarea}.*` rather than recreating mappings manually.
 7. **Implement responsive and accessible behavior:** Build semantic HTML, keyboard interactions, visible focus indicators, form label/error bindings, and adaptive layouts in the consuming application.
 8. **Validate the result:** Run the repository's automated scripts for any token/theme changes and perform required UI/browser verification for consumer code.
 9. **Explain important design decisions:** Report chosen theme configuration, tokens applied, validation evidence, known testing boundaries, and any justified deviations.
@@ -62,7 +62,7 @@ Do **not** read every token JSON file or all 120 generated `build/themes/*.json`
 2. **Prefer Semantic tokens (`theme.semantic.*`) for general UI:** Use `semantic.color.{text,surface,border,focus,action,success,error,warning,info}`, `semantic.dimension.{spacing,radius,inset,borderWidth,focus}`, and `semantic.typography.*`.
    - Use `semantic.color.text.error` for error text displayed on neutral surfaces (`surface.{canvas,default,subtle,muted}`).
    - Reserve `semantic.color.error.foreground` for text rendered on `semantic.color.error.background`.
-3. **Use Component tokens (`theme.component.*`) for matching controls:** Use `component.button`, `component.input`, `component.select`, and `component.textarea` when implementing those four components.
+3. **Use Component tokens (`theme.component.*`) for matching controls:** Use `component.button`, `component.checkbox`, `component.input`, `component.select`, and `component.textarea` when implementing those five components.
 4. **Never reference another component namespace:** Component-to-component references (e.g., `component.textarea` referencing `{component.input.*}`) and cross-component token mixing (e.g., applying `component.button.*` colors to an `<input>`) are prohibited.
 5. **Never invent token names:** Only use token paths verified in [docs/TOKEN-REFERENCE.md](TOKEN-REFERENCE.md), `tokens/**/*.json`, or `build/themes/*.json`. Do not fabricate paths such as `semantic.color.text.link`, `semantic.color.border.error`, `component.card.*`, or `component.badge.*`.
 6. **Avoid arbitrary hardcoded values when an implemented token applies:** Do not hardcode `#171717`, `12px`, `8px`, or `1.5` when `semantic.color.text.primary`, `semantic.dimension.inset.comfortable`, `semantic.dimension.radius.medium`, or `semantic.typography.lineHeight.body` already exists.
@@ -87,7 +87,7 @@ Generated theme files live at `build/themes/<mode>-<category>-<palette>-<neutral
 Understand the structural difference between the two resolved subtrees:
 
 - **`theme.semantic.*` (`118` tokens):** Contains `color`, `dimension`, and `typography`. Tokens preserved from the semantic foundation wrap their value in `{"$value": ..., "$description": ...}`, whereas mode-overridden or brand-bound tokens under `theme.semantic.color.*` (such as `text.primary` or `surface.default`) resolve directly to the color object `{"colorSpace": "srgb", "components": [...], "hex": "..."}`.
-- **`theme.component.*` (`116` tokens):** Contains `button`, `input`, `select`, and `textarea` resolved read-only against that theme's composed `theme.semantic` tree. Every leaf token is a DTCG object containing `"$value"` (plus `"$description"` and optional `"$type"`).
+- **`theme.component.*` (`136` tokens):** Contains `button`, `checkbox`, `input`, `select`, and `textarea` resolved read-only against that theme's composed `theme.semantic` tree. Every leaf token is a DTCG object containing `"$value"` (plus `"$description"` and optional `"$type"`).
 
 Always unwrap resolved values defensively when mapping JSON into a consuming app:
 
@@ -112,11 +112,12 @@ const cssVars = {
 
 ## E. Component Implementation Rules
 
-Only four component namespaces exist in `tokens/components/` (`116` tokens total):
+Only five component namespaces exist in `tokens/components/` (`136` tokens total):
 
 | Component | Namespace | Source File | Tokens | Implemented Groups |
 |---|---|---|---:|---|
 | **Button v1** | `component.button` | [tokens/components/button.json](../tokens/components/button.json) | 41 | `base`, `variant.{primary,secondary,tertiary}` |
+| **Checkbox v1** | `component.checkbox` | [tokens/components/checkbox.json](../tokens/components/checkbox.json) | 20 | `base` (`radius.small` `4px`), `state.{unchecked,checked,focus}`, `validation.error` |
 | **Input v1** | `component.input` | [tokens/components/input.json](../tokens/components/input.json) | 24 | `base`, `state`, `validation` |
 | **Select v1** | `component.select` | [tokens/components/select.json](../tokens/components/select.json) | 27 | `base` (+ `indicatorGap`), `state` (+ `default.indicator`, `disabled.indicator`), `validation` |
 | **Textarea v1** | `component.textarea` | [tokens/components/textarea.json](../tokens/components/textarea.json) | 24 | `base` (`padding.vertical` → `inset.comfortable`), `state`, `validation` |
@@ -129,6 +130,9 @@ Component tokens define sparse overrides (`default` holds baseline values; other
 
 - **Button (`component.button`):** `disabled > active > hover > default`
   - `variant.tertiary` is intentionally borderless (`borderWidth` is defined only on `primary` and `secondary`).
+- **Checkbox (`component.checkbox`):** Within the active selection branch (`unchecked` or `checked`), `disabled > error (border only) > hover > default`
+  - Single binary checkbox control only (no checkbox groups, `indeterminate` state, radio behavior, toggle behavior, or size variants in v1).
+  - Always render `base.borderWidth` (`2px`) with `state.checked.*.border` on checked checkboxes to maintain boundary visibility across dark brand palettes; pair `validation.error.border` with non-color error text (`semantic.color.text.error`).
 - **Form Controls (`component.input`, `component.select`, `component.textarea`):** `disabled > error > success > hover > default`
   - `hover`, `error`, and `success` modify `border` only; they do not change `background` or `text`.
   - `disabled` overrides all interaction and validation states, including `placeholder` (and Select's trailing `indicator`), mapped to `semantic.color.text.disabled`.
@@ -264,9 +268,9 @@ Required reading (context-efficient):
 
 Non-negotiable rules:
 1. Respect `Primitive → Semantic → Component`. Never consume `primitive.*` directly in UI when a semantic or component token applies.
-2. Never invent token names, component namespaces, or CLI flags. Only four component namespaces exist: `component.button` (41), `component.input` (24), `component.select` (27), and `component.textarea` (24).
+2. Never invent token names, component namespaces, or CLI flags. Only five component namespaces exist: `component.button` (41), `component.checkbox` (20), `component.input` (24), `component.select` (27), and `component.textarea` (24).
 3. Treat token JSON files as declarative visual contracts, not ready-made UI components. Map resolved JSON values to your target framework (CSS variables are not generated by this repository).
-4. Enforce state precedence (`disabled > active > hover > default` for Button; `disabled > error > success > hover > default` for Input/Select/Textarea) with additive focus rings suppressed only when disabled.
+4. Enforce state precedence (`disabled > active > hover > default` for Button; `disabled > error > hover > default` per selection branch for Checkbox; `disabled > error > success > hover > default` for Input/Select/Textarea) with additive focus rings suppressed only when disabled.
 5. Implement semantic HTML, keyboard navigation, visible focus, accessible labels/error associations (`semantic.color.text.error` on neutral surfaces), responsive layouts, and Light/Dark theme compatibility.
 6. After token or theme edits, run:
    - `python3 scripts/validate_primitives.py`

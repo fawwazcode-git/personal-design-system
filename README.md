@@ -16,14 +16,14 @@ Core principles:
 
 ## Current Implementation & Token Inventory
 
-The repository currently implements **394 source tokens** across three token layers plus a **120-combination** deterministic theme builder and automated WCAG 2.2 contrast auditor:
+The repository currently implements **414 source tokens** across three token layers plus a **120-combination** deterministic theme builder and automated WCAG 2.2 contrast auditor:
 
 | Layer | Files | Token Count |
 |---|---|---:|
 | **Primitive** | `tokens/primitives/{color,spacing,typography}.json` (`116` color, `21` spacing/radius, `23` typography) | **160** |
 | **Semantic** | `tokens/semantic/{color,dimension,typography}.json` (`70` color, `26` dimension, `22` typography) | **118** |
-| **Component** | `tokens/components/{button,input,select,textarea}.json` (`4` components) | **116** |
-| **Total Source Tokens** | **10 modular token source files** | **394** |
+| **Component** | `tokens/components/{button,checkbox,input,select,textarea}.json` (`5` components) | **136** |
+| **Total Source Tokens** | **11 modular token source files** | **414** |
 
 ### Implemented Component Token Sets
 
@@ -32,6 +32,7 @@ Component token files define declarative visual contracts referencing `{semantic
 | Component | Namespace | Source File | Tokens | Scope (v1) |
 |---|---|---|---:|---|
 | **Button v1** | `component.button` | [tokens/components/button.json](tokens/components/button.json) | 41 | `base` + `primary`, `secondary`, `tertiary` variants (`default`, `hover`, `active`, `disabled`, additive `focus`) |
+| **Checkbox v1** | `component.checkbox` | [tokens/components/checkbox.json](tokens/components/checkbox.json) | 20 | Single binary checkbox control (`base`, `state.{unchecked,checked,focus}`, `validation.error`) |
 | **Input v1** | `component.input` | [tokens/components/input.json](tokens/components/input.json) | 24 | Single-line text input (`base`, `state`, `validation`) |
 | **Select v1** | `component.select` | [tokens/components/select.json](tokens/components/select.json) | 27 | Trigger-focused single-selection control with trailing indicator (`base`, `state`, `validation`) |
 | **Textarea v1** | `component.textarea` | [tokens/components/textarea.json](tokens/components/textarea.json) | 24 | Multiline text input (`base`, `state`, `validation`) |
@@ -75,7 +76,7 @@ personal-design-system/
 │   ├── TOKEN-ARCHITECTURE-SPECIFICATION.md    # Authoritative token architecture specification
 │   ├── primitives/                            # color.json, spacing.json, typography.json
 │   ├── semantic/                              # color.json, dimension.json, typography.json
-│   ├── components/                            # button.json, input.json, select.json, textarea.json
+│   ├── components/                            # button.json, checkbox.json, input.json, select.json, textarea.json
 │   └── themes/                                # themes.json, modes/, configurations/
 └── build/                                     # Generated outputs (gitignored): themes/*.json, reports/*
 ```
@@ -88,7 +89,7 @@ Requires **Python 3.10+** (standard library only; no external package installati
 # 1. Validate Primitive tokens (160 tokens)
 python3 scripts/validate_primitives.py
 
-# 2. Validate Component tokens (116 tokens across 4 components)
+# 2. Validate Component tokens (136 tokens across 5 components)
 python3 scripts/validate_components.py
 
 # 3. Build all 120 resolved theme JSON files into build/themes/
@@ -119,7 +120,7 @@ For full CLI options, theme selection, output JSON consumption, component state 
 
 ## Project Status & MVP Boundaries
 
-**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), automated WCAG 2.2 AA contrast auditing, and four Component token sets (`button`, `input`, `select`, `textarea`) are implemented and validated.
+**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), automated WCAG 2.2 AA contrast auditing, and five Component token sets (`button`, `checkbox`, `input`, `select`, `textarea`) are implemented and validated.
 
 ### Planned / Not Implemented
 
@@ -129,7 +130,7 @@ The following capabilities are **not** yet implemented in this repository:
 - Consolidated distribution bundle (`tokens.json`) — **Planned / Not Implemented** (current build outputs per-theme JSON files in `build/themes/`).
 - DTCG Resolver Module 2025.10 standard resolver document and JSON Pointer (`$ref`) resolution — **Planned / Not Implemented** (current builder resolves curly-brace `{...}` references using `tokens/themes/themes.json`).
 - Ready-made UI framework components (HTML/CSS/React/Flutter runtime widgets) — **Planned / Not Implemented**.
-- Additional component token sets beyond Button, Input, Select, and Textarea — **Planned / Not Implemented**.
+- Additional component token sets beyond Button, Checkbox, Input, Select, and Textarea — **Planned / Not Implemented**.
 - Shadow, elevation, opacity, overlay, blur, motion, layout, and breakpoint JSON token packages — **Planned / Not Implemented**.
 - Dedicated AI skill package (`SKILL.md`) — **Planned / Not Implemented** (interim operational rules live in [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md)).
 

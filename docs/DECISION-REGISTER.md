@@ -92,7 +92,7 @@
 
 | ID | Decision | Standard | Status |
 |---|---|---|---|
-| DEC-033 | Component Architecture | Primitive, Composite, Section | Approved Draft *(Conceptual; v1 token layer covers 4 primitive form/action controls via DEC-094)* |
+| DEC-033 | Component Architecture | Primitive, Composite, Section | Approved Draft *(Conceptual; v1 token layer covers 5 primitive form/action controls via DEC-094 & DEC-097)* |
 | DEC-034 | Component Naming | English, PascalCase for UI components (`camelCase` in JSON namespaces) | Partially Implemented *(`camelCase` enforced in JSON via `VAL-006`; UI components Planned)* |
 | DEC-035 | Button Variants | Primary, Secondary, Tertiary, Destructive, Ghost | **Scoped for v1 JSON by DEC-093** *(`button.json` implements `primary`, `secondary`, `tertiary`; semantic `action.destructive` exists; `Ghost` Planned)* |
 | DEC-036 | Component States | Default, Hover, Focus, Active, Disabled, Loading, and feedback states | Partially Implemented *(`default`, `hover`, `focus`, `active`, `disabled`, `error`, `success` tokenized via DEC-094; `loading` Planned)* |
@@ -184,7 +184,7 @@
 
 ---
 
-## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-096`)
+## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-097`)
 
 These records document actual implementation decisions verified in repository Git history and automated validation suites.
 
@@ -197,17 +197,18 @@ These records document actual implementation decisions verified in repository Gi
 | DEC-091 | v1 Typography JSON Token Baseline | Implement `23` primitive and `22` semantic typography tokens using `sans`/`serif`/`mono` stacks, weights `400`–`700`, `rem` font sizes (`0.75rem`–`3rem`), line heights (`1.2`, `1.35`, `1.5`, `1.65`), and `rem` letter spacing; defer weight `800` and extended conceptual font families | Refines `DEC-018`; supersedes `DEC-020`, `DEC-021` (for v1 JSON) | `8491dd9`, `tokens/primitives/typography.json`, `tokens/semantic/typography.json` | Implemented (Automated Validated) |
 | DEC-092 | v1 Spacing, Radius & Semantic Dimension JSON Baseline | Implement `21` primitive dimension tokens (`primitive.spacing` `none`–`xxxxxxxl` [`0px`–`96px`] + `primitive.radius` `none`–`full` [`0px`, `2px`, `4px`, `8px`, `12px`, `16px`, `24px`, `9999px`]) and `26` `semantic.dimension` tokens (`spacing`, `radius`, `inset`, `borderWidth` [`none=0px`, `default=2px`], `focus`) | Supersedes `DEC-025` (for v1 JSON); refines `DEC-026` | `8491dd9`, `0b0b1f5`, `tokens/primitives/spacing.json`, `tokens/semantic/dimension.json` | Implemented (Automated Validated) |
 | DEC-093 | Button v1 Component Token Scope | Implement `component.button` (`41` tokens) with `base` and `variant.{primary,secondary,tertiary}` (borderless `tertiary`); retain `semantic.color.action.destructive.*` at semantic layer; defer `Ghost` and component-level destructive button tokens | Scopes `DEC-035` (for v1 JSON) | `0b0b1f5`, `tokens/components/button.json` | Implemented (Automated Validated) |
-| DEC-094 | Component Token Architecture & `{semantic.*}`-Only Rule | Enforce `{semantic.*}`-only references in all component token files via `scripts/validate_components.py` (`VAL-001`–`VAL-011`); implement `button` (`41`), `input` (`24`), `select` (`27`), `textarea` (`24`) = `116` tokens using sparse state overrides, consumer precedence (`disabled > error > success > hover > default`), and additive focus rings | Refines `DEC-033`, `DEC-036`, `DEC-078` | `0b0b1f5`, `6c11515`, `48f2b08`, `3634e66`, `scripts/validate_components.py` | Implemented (Automated Validated) |
+| DEC-094 | Component Token Architecture & `{semantic.*}`-Only Rule | Enforce `{semantic.*}`-only references in all component token files via `scripts/validate_components.py` (`VAL-001`–`VAL-011`); implement `button` (`41`), `checkbox` (`20`, via `DEC-097`), `input` (`24`), `select` (`27`), `textarea` (`24`) = `136` tokens using sparse state overrides, explicit consumer precedence, and additive focus rings | Refines `DEC-033`, `DEC-036`, `DEC-078` | `0b0b1f5`, `6c11515`, `48f2b08`, `3634e66`, `tokens/components/checkbox.json`, `scripts/validate_components.py` | Implemented (Automated Validated) |
 | DEC-095 | Automated Strict WCAG 2.2 AA Contrast Gate | Audit all `120` built themes with `scripts/audit_theme_accessibility.py --strict` (`14,880` total pairs, `10,920` required pairs, `0` failures); clearly distinguish automated token contrast checks from manual browser/assistive-technology audits | Refines `DEC-017`, `DEC-069` | `8491dd9`, `99443f3`, `scripts/audit_theme_accessibility.py` | Implemented (Automated Validated) |
 | DEC-096 | Declarative JSON Output & Standards Boundary | Keep current build outputs as resolved per-theme JSON (`build/themes/*.json`) using DTCG Format Module 2025.10 curly-brace aliases; explicitly track CSS Custom Properties, `tokens.json`, JSON Pointer (`$ref`), DTCG Resolver Module 2025.10 standard documents, UI runtime libraries, and `SKILL.md` as Planned / Not Implemented | Clarifies `DEC-079`, `DEC-081`, `DEC-082` | `scripts/build_theme.py`, `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md` | Implemented |
+| DEC-097 | Checkbox v1 Component Token Scope | Implement `component.checkbox` (`20` tokens in `tokens/components/checkbox.json`: `base` 4 [`radius.small` `4px`, `borderWidth.default` `2px`, focus ring dimensions], `state` 15 [`unchecked` 5, `checked` 8 via `action.primary.*`, shared additive `focus` 2], `validation` 1 [`error.border`]) for a single binary checkbox control using existing semantic tokens only; defer checkbox groups, `indeterminate`, size variants, and `validation.success` | Refines `DEC-033`, `DEC-036`, `DEC-094` | Working tree (`tokens/components/checkbox.json`), `validate_components.py` (`136/136`), `build_theme.py --all` (`120/120`) | Implemented (Automated Validated) |
 
 ---
 
 ## 13. Decision ID & Change Policy
 
 - `DEC-001` through `DEC-086` were assigned during initial documentation consolidation (`879ad78`) and are preserved intact.
-- `DEC-087` through `DEC-096` record verified MVP implementation decisions and explicit supersessions.
-- Future decisions must receive sequential unique IDs (`DEC-097+`). Existing IDs must never be silently reused, deleted, or renumbered.
+- `DEC-087` through `DEC-097` record verified MVP implementation decisions and explicit supersessions.
+- Future decisions must receive sequential unique IDs (`DEC-098+`). Existing IDs must never be silently reused, deleted, or renumbered.
 - Every meaningful change must record: Decision ID, previous decision, proposed change, reason, impact analysis, approval status, version, date, and related documents. AI agents must not silently alter approved decisions.
 
 ---
@@ -216,8 +217,8 @@ These records document actual implementation decisions verified in repository Gi
 
 | Metric | Count |
 |---|---:|
-| **Total Decision Records (`DEC-001` – `DEC-096`)** | **96** |
-| Implemented / Implemented (Automated Validated) | 28 |
+| **Total Decision Records (`DEC-001` – `DEC-097`)** | **97** |
+| Implemented / Implemented (Automated Validated) | 29 |
 | Partially Implemented | 12 |
 | Approved Draft *(Conceptual / Planned / Pending Implementation)* | 48 |
 | Superseded / Scoped *(Preserved Historical Records linked to `DEC-087`–`DEC-093`)* | 8 |
