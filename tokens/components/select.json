@@ -1,0 +1,149 @@
+{
+  "component": {
+    "select": {
+      "base": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.radius.medium}",
+          "$description": "Default corner radius for single-selection Select v1."
+        },
+        "borderWidth": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.borderWidth.default}",
+          "$description": "Default border thickness for single-selection Select v1."
+        },
+        "padding": {
+          "$type": "dimension",
+          "horizontal": {
+            "$value": "{semantic.dimension.inset.comfortable}",
+            "$description": "Horizontal internal padding for single-selection Select v1."
+          },
+          "vertical": {
+            "$value": "{semantic.dimension.inset.default}",
+            "$description": "Vertical internal padding for single-selection Select v1."
+          }
+        },
+        "indicatorGap": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.spacing.inline.default}",
+          "$description": "Horizontal spacing between the selected value or placeholder and the trailing dropdown indicator."
+        },
+        "focusRingWidth": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringWidth}",
+          "$description": "Thickness of the visible keyboard focus indicator ring for Select v1."
+        },
+        "focusRingOffset": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringOffset}",
+          "$description": "Separation distance between Select v1 and its focus indicator ring."
+        },
+        "typography": {
+          "fontFamily": {
+            "$type": "fontFamily",
+            "$value": "{semantic.typography.fontFamily.body}",
+            "$description": "Font family for Select v1 selected value and placeholder."
+          },
+          "fontSize": {
+            "$type": "dimension",
+            "$value": "{semantic.typography.fontSize.body}",
+            "$description": "Font size for Select v1 selected value and placeholder."
+          },
+          "fontWeight": {
+            "$type": "fontWeight",
+            "$value": "{semantic.typography.fontWeight.regular}",
+            "$description": "Font weight for Select v1 selected value and placeholder."
+          },
+          "lineHeight": {
+            "$type": "number",
+            "$value": "{semantic.typography.lineHeight.body}",
+            "$description": "Line height for single-line Select v1 text."
+          },
+          "letterSpacing": {
+            "$type": "dimension",
+            "$value": "{semantic.typography.letterSpacing.normal}",
+            "$description": "Letter spacing for Select v1 text."
+          }
+        }
+      },
+      "state": {
+        "$type": "color",
+        "default": {
+          "background": {
+            "$value": "{semantic.color.surface.default}",
+            "$description": "Default background color for Select v1."
+          },
+          "text": {
+            "$value": "{semantic.color.text.primary}",
+            "$description": "Default selected value text color for Select v1."
+          },
+          "placeholder": {
+            "$value": "{semantic.color.text.tertiary}",
+            "$description": "Default placeholder text color for Select v1."
+          },
+          "border": {
+            "$value": "{semantic.color.border.default}",
+            "$description": "Default border color for Select v1."
+          },
+          "indicator": {
+            "$value": "{semantic.color.text.secondary}",
+            "$description": "Default trailing dropdown indicator color for Select v1."
+          }
+        },
+        "hover": {
+          "border": {
+            "$value": "{semantic.color.border.strong}",
+            "$description": "Hovered border color for Select v1."
+          }
+        },
+        "focus": {
+          "ring": {
+            "$value": "{semantic.color.focus.ring}",
+            "$description": "Visible keyboard focus ring color for Select v1."
+          },
+          "offset": {
+            "$value": "{semantic.color.focus.offset}",
+            "$description": "Focus ring offset color separating the ring from Select v1."
+          }
+        },
+        "disabled": {
+          "background": {
+            "$value": "{semantic.color.surface.muted}",
+            "$description": "Disabled background color for Select v1."
+          },
+          "text": {
+            "$value": "{semantic.color.text.disabled}",
+            "$description": "Disabled selected value text color for Select v1."
+          },
+          "placeholder": {
+            "$value": "{semantic.color.text.disabled}",
+            "$description": "Disabled placeholder text color for Select v1."
+          },
+          "border": {
+            "$value": "{semantic.color.border.disabled}",
+            "$description": "Disabled border color for Select v1."
+          },
+          "indicator": {
+            "$value": "{semantic.color.text.disabled}",
+            "$description": "Disabled trailing dropdown indicator color for Select v1."
+          }
+        }
+      },
+      "validation": {
+        "$type": "color",
+        "error": {
+          "border": {
+            "$value": "{semantic.color.error.border}",
+            "$description": "Error validation border color for Select v1."
+          }
+        },
+        "success": {
+          "border": {
+            "$value": "{semantic.color.success.border}",
+            "$description": "Success validation border color for Select v1."
+          }
+        }
+      }
+    }
+  }
+}
