@@ -22,6 +22,10 @@
         "disabled": {
           "$value": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
           "$description": "Text used for disabled controls and content."
+        },
+        "error": {
+          "$value": "{primitive.color.red.scale800}",
+          "$description": "Error text displayed on neutral surfaces."
         }
       },
       "surface": {

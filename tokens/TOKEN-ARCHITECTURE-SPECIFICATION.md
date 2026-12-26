@@ -158,24 +158,33 @@ Logical Semantic namespace:
 
 `semantic.color`
 
-The current Semantic Color implementation contains 69 tokens:
+The current Semantic Color implementation contains 70 tokens:
 
 | Group | Structure | Token Count |
 |---|---|---:|
-| Text | `text` | 5 |
+| Text | `text` | 6 |
 | Surface | `surface` | 5 |
 | Border | `border` | 4 |
 | Focus | `focus` | 2 |
 | Action | `action` | 37 |
 | Status | `success`, `error`, `warning`, `info` | 16 |
-| **Total** | | **69** |
+| **Total** | | **70** |
 
 Example logical paths:
 
+- `semantic.color.text.error`
 - `semantic.color.success.default`
 - `semantic.color.error.default`
 - `semantic.color.warning.default`
 - `semantic.color.info.default`
+
+Error text on neutral surfaces (`semantic.color.text.error`):
+
+- **Purpose:** Mode-aware error text displayed directly on neutral surfaces (`surface.canvas`, `surface.default`, `surface.subtle`, and `surface.muted`).
+- **Light mode mapping (`tokens/semantic/color.json` and `tokens/themes/modes/light.json`):** `{primitive.color.red.scale800}`.
+- **Dark mode override (`tokens/themes/modes/dark.json`):** `{primitive.color.red.scale200}`.
+- **Role separation:** `semantic.color.error.foreground` remains unchanged and is reserved for readable error text paired with `semantic.color.error.background`; `semantic.color.text.error` is dedicated to error text displayed on neutral surfaces.
+- **Accessibility validation:** `semantic.color.text.error` is audited against `surface.canvas`, `surface.default`, `surface.subtle`, and `surface.muted` using the WCAG 2.2 SC 1.4.3 normal text minimum threshold (`4.5:1`), passing `480/480` contrast pairs across all `120/120` theme combinations without altering `semantic.color.error.foreground`.
 
 Semantic tokens reference Primitive tokens through aliases. Status color families are independent Primitive values and must not depend on brand palette selections.
 
@@ -203,6 +212,15 @@ The current Semantic Dimension implementation contains 26 tokens:
 | **Total** | | **26** |
 
 All Semantic Dimension tokens reference Primitive dimension tokens in `tokens/primitives/spacing.json` through `{primitive.*}` aliases and inherit group-level `$type: "dimension"`.
+
+Current Semantic Token layer inventory totals **118 tokens**:
+
+| Semantic Namespace | Physical File | Token Count |
+|---|---|---:|
+| `semantic.color` | `tokens/semantic/color.json` | 70 |
+| `semantic.dimension` | `tokens/semantic/dimension.json` | 26 |
+| `semantic.typography` | `tokens/semantic/typography.json` | 22 |
+| **Total Semantic Tokens** | | **118** |
 
 ### 3.3 Component Tokens
 

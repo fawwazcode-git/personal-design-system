@@ -494,7 +494,7 @@ def audit_theme(theme_path):
     standard_surfaces = ["canvas", "default", "subtle", "muted"]
 
     # 1. Text
-    for role in ["primary", "secondary", "tertiary"]:
+    for role in ["primary", "secondary", "tertiary", "error"]:
         for surface in standard_surfaces:
             add_pair_if_present(
                 checks,

@@ -10,7 +10,8 @@
           "secondary": "{primitive.color.neutralProfiles.pureNeutral.neutral700}",
           "tertiary": "{primitive.color.neutralProfiles.pureNeutral.neutral600}",
           "inverse": "{primitive.color.neutralProfiles.pureNeutral.white}",
-          "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}"
+          "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
+          "error": "{primitive.color.red.scale800}"
         },
         "surface": {
           "canvas": "{primitive.color.neutralProfiles.pureNeutral.white}",
