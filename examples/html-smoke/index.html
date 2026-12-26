@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Design System — Plain HTML CSS Smoke Test</title>
+
+  <!--
+    Primary all-120-themes entry point (run `python3 scripts/build_css.py` first).
+    For selective imports instead of all-themes.css, ALWAYS load layers.css first:
+      <link rel="stylesheet" href="../../build/css/layers.css" />
+      <link rel="stylesheet" href="../../build/css/base.css" />
+      <link rel="stylesheet" href="../../build/css/modes/dark-warmNeutral.css" />
+      <link rel="stylesheet" href="../../build/css/brands/digitalViolet.css" />
+      <link rel="stylesheet" href="../../build/css/brands/forestGreen.css" />
+      <link rel="stylesheet" href="../../build/css/components/index.css" />
+  -->
+  <link rel="stylesheet" href="../../build/css/all-themes.css" />
+
+  <!-- Example-only presentation CSS (separate from the design system token distribution). -->
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--pds-semantic-dimension-spacing-layout-page-gutter);
+      background: var(--pds-semantic-color-surface-canvas);
+      color: var(--pds-semantic-color-text-primary);
+      font-family: var(--pds-semantic-typography-font-family-body);
+      font-size: var(--pds-semantic-typography-font-size-body);
+      line-height: var(--pds-semantic-typography-line-height-body);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--pds-semantic-dimension-spacing-section-compact);
+    }
+
+    .demo-panel {
+      background: var(--pds-semantic-color-surface-default);
+      color: var(--pds-semantic-color-text-primary);
+      border: var(--pds-semantic-dimension-border-width-default) solid var(--pds-semantic-color-border-subtle);
+      border-radius: var(--pds-semantic-dimension-radius-large);
+      padding: var(--pds-semantic-dimension-spacing-section-compact);
+      display: grid;
+      gap: var(--pds-semantic-dimension-spacing-block-comfortable);
+    }
+
+    .demo-nested {
+      background: var(--pds-semantic-color-surface-subtle);
+      color: var(--pds-semantic-color-text-primary);
+      border: var(--pds-semantic-dimension-border-width-default) solid var(--pds-semantic-color-border-default);
+      border-radius: var(--pds-semantic-dimension-radius-medium);
+      padding: var(--pds-semantic-dimension-inset-spacious);
+      display: grid;
+      gap: var(--pds-semantic-dimension-spacing-block-default);
+    }
+
+    .demo-heading {
+      margin: 0;
+      font-family: var(--pds-semantic-typography-font-family-heading);
+      font-size: var(--pds-semantic-typography-font-size-heading-small);
+      font-weight: var(--pds-semantic-typography-font-weight-semibold);
+      line-height: var(--pds-semantic-typography-line-height-heading);
+    }
+
+    .demo-subtitle {
+      margin: 0;
+      color: var(--pds-semantic-color-text-secondary);
+      font-size: var(--pds-semantic-typography-font-size-body-small);
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--pds-semantic-dimension-spacing-inline-comfortable);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--pds-semantic-dimension-spacing-block-comfortable);
+    }
+
+    .demo-field {
+      display: grid;
+      gap: var(--pds-semantic-dimension-spacing-inline-compact);
+    }
+
+    .demo-label {
+      font-size: var(--pds-semantic-typography-font-size-body-small);
+      font-weight: var(--pds-semantic-typography-font-weight-medium);
+      color: var(--pds-semantic-color-text-primary);
+    }
+
+    .demo-error-text {
+      margin: 0;
+      font-size: var(--pds-semantic-typography-font-size-caption);
+      color: var(--pds-semantic-color-text-error);
+    }
+
+    /* 1. Button (component.button.*) */
+    .demo-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--pds-component-button-base-radius);
+      padding: var(--pds-component-button-base-padding-vertical) var(--pds-component-button-base-padding-horizontal);
+      font-family: var(--pds-component-button-base-typography-font-family);
+      font-size: var(--pds-component-button-base-typography-font-size);
+      font-weight: var(--pds-component-button-base-typography-font-weight);
+      line-height: var(--pds-component-button-base-typography-line-height);
+      letter-spacing: var(--pds-component-button-base-typography-letter-spacing);
+    }
+
+    .demo-btn:focus-visible {
+      outline: var(--pds-component-button-base-focus-ring-width) solid var(--pds-component-button-base-state-focus-ring);
+      outline-offset: var(--pds-component-button-base-focus-ring-offset);
+    }
+
+    .demo-btn--primary {
+      background: var(--pds-component-button-variant-primary-default-background);
+      color: var(--pds-component-button-variant-primary-default-text);
+      border: var(--pds-component-button-variant-primary-border-width) solid var(--pds-component-button-variant-primary-default-border);
+    }
+    .demo-btn--primary:hover:not(:disabled) {
+      background: var(--pds-component-button-variant-primary-hover-background);
+      border-color: var(--pds-component-button-variant-primary-hover-border);
+    }
+    .demo-btn--primary:active:not(:disabled) {
+      background: var(--pds-component-button-variant-primary-active-background);
+      border-color: var(--pds-component-button-variant-primary-active-border);
+    }
+    .demo-btn--primary:disabled {
+      cursor: not-allowed;
+      background: var(--pds-component-button-variant-primary-disabled-background);
+      color: var(--pds-component-button-variant-primary-disabled-text);
+      border-color: var(--pds-component-button-variant-primary-disabled-border);
+    }
+
+    .demo-btn--secondary {
+      background: var(--pds-component-button-variant-secondary-default-background);
+      color: var(--pds-component-button-variant-secondary-default-text);
+      border: var(--pds-component-button-variant-secondary-border-width) solid var(--pds-component-button-variant-secondary-default-border);
+    }
+    .demo-btn--secondary:hover:not(:disabled) {
+      background: var(--pds-component-button-variant-secondary-hover-background);
+      border-color: var(--pds-component-button-variant-secondary-hover-border);
+    }
+    .demo-btn--secondary:active:not(:disabled) {
+      background: var(--pds-component-button-variant-secondary-active-background);
+      border-color: var(--pds-component-button-variant-secondary-active-border);
+    }
+    .demo-btn--secondary:disabled {
+      cursor: not-allowed;
+      background: var(--pds-component-button-variant-secondary-disabled-background);
+      color: var(--pds-component-button-variant-secondary-disabled-text);
+      border-color: var(--pds-component-button-variant-secondary-disabled-border);
+    }
+
+    .demo-btn--tertiary {
+      background: var(--pds-component-button-variant-tertiary-default-background);
+      color: var(--pds-component-button-variant-tertiary-default-text);
+      border: none;
+    }
+    .demo-btn--tertiary:hover:not(:disabled) {
+      background: var(--pds-component-button-variant-tertiary-hover-background);
+      color: var(--pds-component-button-variant-tertiary-hover-text);
+    }
+    .demo-btn--tertiary:active:not(:disabled) {
+      background: var(--pds-component-button-variant-tertiary-active-background);
+      color: var(--pds-component-button-variant-tertiary-active-text);
+    }
+    .demo-btn--tertiary:disabled {
+      cursor: not-allowed;
+      color: var(--pds-component-button-variant-tertiary-disabled-text);
+    }
+
+    /* 2. Checkbox (component.checkbox.*) */
+    .demo-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pds-semantic-dimension-spacing-inline-default);
+      font-size: var(--pds-semantic-typography-font-size-body-small);
+    }
+
+    .demo-checkbox {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      display: grid;
+      place-content: center;
+      border-radius: var(--pds-component-checkbox-base-radius);
+      border: var(--pds-component-checkbox-base-border-width) solid var(--pds-component-checkbox-state-unchecked-default-border);
+      background: var(--pds-component-checkbox-state-unchecked-default-background);
+    }
+    .demo-checkbox:hover:not(:disabled) {
+      border-color: var(--pds-component-checkbox-state-unchecked-hover-border);
+    }
+    .demo-checkbox:checked {
+      background: var(--pds-component-checkbox-state-checked-default-background);
+      border-color: var(--pds-component-checkbox-state-checked-default-border);
+    }
+    .demo-checkbox:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--pds-component-checkbox-state-checked-default-checkmark);
+      border-bottom: 2px solid var(--pds-component-checkbox-state-checked-default-checkmark);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+    .demo-checkbox:checked:hover:not(:disabled) {
+      background: var(--pds-component-checkbox-state-checked-hover-background);
+      border-color: var(--pds-component-checkbox-state-checked-hover-border);
+    }
+    .demo-checkbox:focus-visible {
+      outline: var(--pds-component-checkbox-base-focus-ring-width) solid var(--pds-component-checkbox-state-focus-ring);
+      outline-offset: var(--pds-component-checkbox-base-focus-ring-offset);
+    }
+    .demo-checkbox[aria-invalid="true"] {
+      border-color: var(--pds-component-checkbox-validation-error-border);
+    }
+    .demo-checkbox:disabled {
+      cursor: not-allowed;
+      background: var(--pds-component-checkbox-state-unchecked-disabled-background);
+      border-color: var(--pds-component-checkbox-state-unchecked-disabled-border);
+    }
+    .demo-checkbox:checked:disabled {
+      background: var(--pds-component-checkbox-state-checked-disabled-background);
+      border-color: var(--pds-component-checkbox-state-checked-disabled-border);
+    }
+    .demo-checkbox:checked:disabled::after {
+      border-color: var(--pds-component-checkbox-state-checked-disabled-checkmark);
+    }
+
+    /* 3. Input (component.input.*) */
+    .demo-input {
+      width: 100%;
+      border-radius: var(--pds-component-input-base-radius);
+      border: var(--pds-component-input-base-border-width) solid var(--pds-component-input-state-default-border);
+      padding: var(--pds-component-input-base-padding-vertical) var(--pds-component-input-base-padding-horizontal);
+      background: var(--pds-component-input-state-default-background);
+      color: var(--pds-component-input-state-default-text);
+      font-family: var(--pds-component-input-base-typography-font-family);
+      font-size: var(--pds-component-input-base-typography-font-size);
+      font-weight: var(--pds-component-input-base-typography-font-weight);
+      line-height: var(--pds-component-input-base-typography-line-height);
+      letter-spacing: var(--pds-component-input-base-typography-letter-spacing);
+    }
+    .demo-input::placeholder { color: var(--pds-component-input-state-default-placeholder); }
+    .demo-input:hover:not(:disabled) { border-color: var(--pds-component-input-state-hover-border); }
+    .demo-input:focus-visible {
+      outline: var(--pds-component-input-base-focus-ring-width) solid var(--pds-component-input-state-focus-ring);
+      outline-offset: var(--pds-component-input-base-focus-ring-offset);
+    }
+    .demo-input--success { border-color: var(--pds-component-input-validation-success-border); }
+    .demo-input[aria-invalid="true"] { border-color: var(--pds-component-input-validation-error-border); }
+    .demo-input:disabled {
+      background: var(--pds-component-input-state-disabled-background);
+      border-color: var(--pds-component-input-state-disabled-border);
+      color: var(--pds-component-input-state-disabled-text);
+    }
+    .demo-input:disabled::placeholder { color: var(--pds-component-input-state-disabled-placeholder); }
+
+    /* 4. Select (component.select.*) */
+    .demo-select {
+      width: 100%;
+      border-radius: var(--pds-component-select-base-radius);
+      border: var(--pds-component-select-base-border-width) solid var(--pds-component-select-state-default-border);
+      padding: var(--pds-component-select-base-padding-vertical) var(--pds-component-select-base-padding-horizontal);
+      background: var(--pds-component-select-state-default-background);
+      color: var(--pds-component-select-state-default-text);
+      font-family: var(--pds-component-select-base-typography-font-family);
+      font-size: var(--pds-component-select-base-typography-font-size);
+      font-weight: var(--pds-component-select-base-typography-font-weight);
+      line-height: var(--pds-component-select-base-typography-line-height);
+      letter-spacing: var(--pds-component-select-base-typography-letter-spacing);
+    }
+    .demo-select:hover:not(:disabled) { border-color: var(--pds-component-select-state-hover-border); }
+    .demo-select:focus-visible {
+      outline: var(--pds-component-select-base-focus-ring-width) solid var(--pds-component-select-state-focus-ring);
+      outline-offset: var(--pds-component-select-base-focus-ring-offset);
+    }
+    .demo-select--success { border-color: var(--pds-component-select-validation-success-border); }
+    .demo-select[aria-invalid="true"] { border-color: var(--pds-component-select-validation-error-border); }
+    .demo-select:disabled {
+      background: var(--pds-component-select-state-disabled-background);
+      border-color: var(--pds-component-select-state-disabled-border);
+      color: var(--pds-component-select-state-disabled-text);
+    }
+
+    /* 5. Textarea (component.textarea.*) */
+    .demo-textarea {
+      width: 100%;
+      min-height: 84px;
+      border-radius: var(--pds-component-textarea-base-radius);
+      border: var(--pds-component-textarea-base-border-width) solid var(--pds-component-textarea-state-default-border);
+      padding: var(--pds-component-textarea-base-padding-vertical) var(--pds-component-textarea-base-padding-horizontal);
+      background: var(--pds-component-textarea-state-default-background);
+      color: var(--pds-component-textarea-state-default-text);
+      font-family: var(--pds-component-textarea-base-typography-font-family);
+      font-size: var(--pds-component-textarea-base-typography-font-size);
+      font-weight: var(--pds-component-textarea-base-typography-font-weight);
+      line-height: var(--pds-component-textarea-base-typography-line-height);
+      letter-spacing: var(--pds-component-textarea-base-typography-letter-spacing);
+    }
+    .demo-textarea::placeholder { color: var(--pds-component-textarea-state-default-placeholder); }
+    .demo-textarea:hover:not(:disabled) { border-color: var(--pds-component-textarea-state-hover-border); }
+    .demo-textarea:focus-visible {
+      outline: var(--pds-component-textarea-base-focus-ring-width) solid var(--pds-component-textarea-state-focus-ring);
+      outline-offset: var(--pds-component-textarea-base-focus-ring-offset);
+    }
+    .demo-textarea--success { border-color: var(--pds-component-textarea-validation-success-border); }
+    .demo-textarea[aria-invalid="true"] { border-color: var(--pds-component-textarea-validation-error-border); }
+    .demo-textarea:disabled {
+      background: var(--pds-component-textarea-state-disabled-background);
+      border-color: var(--pds-component-textarea-state-disabled-border);
+      color: var(--pds-component-textarea-state-disabled-text);
+    }
+    .demo-textarea:disabled::placeholder { color: var(--pds-component-textarea-state-disabled-placeholder); }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 1. Default Theme (zero attributes on <html>: light / corporateBlue / pureNeutral) -->
+    <section class="demo-panel" aria-labelledby="default-title">
+      <div>
+        <h1 id="default-title" class="demo-heading">1. Default Theme (light / corporateBlue / pureNeutral)</h1>
+        <p class="demo-subtitle">Zero HTML attributes required on &lt;html&gt;. Demonstrates all 5 released components.</p>
+      </div>
+
+      <div class="demo-row">
+        <button type="button" class="demo-btn demo-btn--primary">Primary Button</button>
+        <button type="button" class="demo-btn demo-btn--secondary">Secondary Button</button>
+        <button type="button" class="demo-btn demo-btn--tertiary">Tertiary Button</button>
+        <button type="button" class="demo-btn demo-btn--primary" disabled>Disabled Primary</button>
+      </div>
+
+      <div class="demo-row">
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" /> Unchecked</label>
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" checked /> Checked</label>
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" aria-invalid="true" /> Error</label>
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" checked disabled /> Disabled</label>
+      </div>
+
+      <div class="demo-grid">
+        <div class="demo-field">
+          <label class="demo-label" for="def-input">Input (Default)</label>
+          <input id="def-input" class="demo-input" type="text" placeholder="Enter value..." />
+        </div>
+        <div class="demo-field">
+          <label class="demo-label" for="def-input-err">Input (Error)</label>
+          <input id="def-input-err" class="demo-input" type="text" value="Invalid value" aria-invalid="true" />
+          <p class="demo-error-text">Error text using semantic.color.text.error.</p>
+        </div>
+        <div class="demo-field">
+          <label class="demo-label" for="def-select">Select (Default)</label>
+          <select id="def-select" class="demo-select">
+            <option>Option A</option>
+            <option>Option B</option>
+          </select>
+        </div>
+        <div class="demo-field">
+          <label class="demo-label" for="def-textarea">Textarea (Default)</label>
+          <textarea id="def-textarea" class="demo-textarea" placeholder="Write multiline text..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dark Theme with Non-Default Brand & Neutral + Nested Partial Theme Roots -->
+    <section
+      class="demo-panel"
+      data-pds-mode="dark"
+      data-pds-brand="digitalViolet"
+      data-pds-neutral="warmNeutral"
+      aria-labelledby="dark-title"
+    >
+      <div>
+        <h2 id="dark-title" class="demo-heading">2. Dark Theme (dark / digitalViolet / warmNeutral)</h2>
+        <p class="demo-subtitle">Exercises 3-way contrast-adjusted secondary &amp; tertiary button foregrounds on warm dark neutrals.</p>
+      </div>
+
+      <div class="demo-row">
+        <button type="button" class="demo-btn demo-btn--primary">Primary Button</button>
+        <button type="button" class="demo-btn demo-btn--secondary">Secondary Button</button>
+        <button type="button" class="demo-btn demo-btn--tertiary">Tertiary Button</button>
+        <button type="button" class="demo-btn demo-btn--secondary" disabled>Disabled Secondary</button>
+      </div>
+
+      <div class="demo-row">
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" checked /> Dark Checked</label>
+        <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" disabled /> Dark Disabled</label>
+      </div>
+
+      <div class="demo-grid">
+        <div class="demo-field">
+          <label class="demo-label" for="dark-input">Input (Success)</label>
+          <input id="dark-input" class="demo-input demo-input--success" type="text" value="Verified" />
+        </div>
+        <div class="demo-field">
+          <label class="demo-label" for="dark-select">Select (Error)</label>
+          <select id="dark-select" class="demo-select" aria-invalid="true">
+            <option>Invalid choice</option>
+          </select>
+          <p class="demo-error-text">Dark mode error text (red.scale200).</p>
+        </div>
+        <div class="demo-field">
+          <label class="demo-label" for="dark-textarea">Textarea (Disabled)</label>
+          <textarea id="dark-textarea" class="demo-textarea" placeholder="Disabled placeholder..." disabled></textarea>
+        </div>
+      </div>
+
+      <!-- 3a. Nested brand-only partial theme root (resets to light / forestGreen / pureNeutral) -->
+      <div class="demo-nested" data-pds-brand="forestGreen">
+        <div>
+          <h3 class="demo-heading">3a. Nested Partial Root: data-pds-brand="forestGreen"</h3>
+          <p class="demo-subtitle">Omitted mode and neutral reset cleanly to light / pureNeutral with WCAG-compliant forestGreen contrast.</p>
+        </div>
+        <div class="demo-row">
+          <button type="button" class="demo-btn demo-btn--primary">Forest Primary</button>
+          <button type="button" class="demo-btn demo-btn--secondary">Forest Secondary</button>
+          <button type="button" class="demo-btn demo-btn--tertiary">Forest Tertiary</button>
+          <label class="demo-checkbox-label"><input type="checkbox" class="demo-checkbox" checked /> Checked</label>
+        </div>
+      </div>
+
+      <!-- 3b. Nested mode-only partial theme root (resets to light / corporateBlue / pureNeutral) -->
+      <div class="demo-nested" data-pds-mode="light">
+        <div>
+          <h3 class="demo-heading">3b. Nested Partial Root: data-pds-mode="light"</h3>
+          <p class="demo-subtitle">Omitted brand and neutral reset cleanly to corporateBlue / pureNeutral with zero digitalViolet leakage.</p>
+        </div>
+        <div class="demo-row">
+          <button type="button" class="demo-btn demo-btn--primary">Corporate Primary</button>
+          <button type="button" class="demo-btn demo-btn--secondary">Corporate Secondary</button>
+          <input class="demo-input" type="text" placeholder="Light nested input..." aria-label="Light nested input" style="max-width: 240px;" />
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

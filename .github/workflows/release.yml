@@ -1,0 +1,170 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Validate, Publish npm Package & Create GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Verify release tag, package.json version, CHANGELOG.md, and LICENSE
+        run: |
+          python3 - "${GITHUB_REF_NAME}" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          tag = sys.argv[1]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              raise SystemExit(f"Invalid release tag format: {tag!r} (expected vX.Y.Z)")
+          version = tag[1:]
+
+          pkg = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          if pkg.get("version") != version:
+              raise SystemExit(f"Tag version {version!r} does not match package.json version {pkg.get('version')!r}")
+          if pkg.get("license") != "MIT":
+              raise SystemExit(f"Unexpected package.json license: {pkg.get('license')!r}")
+
+          license_path = Path("LICENSE")
+          if not license_path.is_file() or not license_path.read_text(encoding="utf-8").strip():
+              raise SystemExit("Root LICENSE file is missing or empty")
+
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          if not re.search(rf"^## \[{re.escape(version)}\]", changelog, re.M):
+              raise SystemExit(f"CHANGELOG.md is missing a '## [{version}]' release entry")
+
+          print(f"Release metadata check PASS: tag={tag}, package.json={version}, LICENSE & CHANGELOG verified")
+          PY
+
+      - name: Run full release validation gates
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 scripts/validate_primitives.py
+          python3 scripts/validate_components.py
+          python3 scripts/build_theme.py --all
+          python3 scripts/audit_theme_accessibility.py --strict
+          python3 scripts/build_css.py
+          python3 scripts/validate_css.py
+
+      - name: Verify deterministic theme and CSS outputs
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess, sys, tempfile
+          from pathlib import Path
+
+          def hash_dir(path):
+              return {
+                  p.relative_to(path).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(path.rglob("*"))
+                  if p.is_file()
+              }
+
+          with tempfile.TemporaryDirectory(prefix="pds-rel-det-") as tmp:
+              tmp_path = Path(tmp)
+              t1, t2 = tmp_path / "themes-1", tmp_path / "themes-2"
+              c1, c2 = tmp_path / "css-1", tmp_path / "css-2"
+              subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t2)], check=True)
+              subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c2)], check=True)
+              assert hash_dir(t1) == hash_dir(t2) and len(hash_dir(t1)) == 120
+              assert hash_dir(c1) == hash_dir(c2) and len(hash_dir(c1)) == 38
+              print("Release determinism PASS")
+          PY
+
+      - name: Pack npm tarball, verify extracted contents, and assemble release artifacts
+        id: pack
+        run: |
+          RELEASE_DIR="$(mktemp -d)"
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          TARBALL_NAME="$(npm pack --pack-destination "$RELEASE_DIR" | tail -n 1)"
+          TARBALL_PATH="$RELEASE_DIR/$TARBALL_NAME"
+          EXTRACT_DIR="$RELEASE_DIR/extracted"
+          mkdir -p "$EXTRACT_DIR"
+          tar -xzf "$TARBALL_PATH" -C "$EXTRACT_DIR"
+
+          python3 - "$EXTRACT_DIR/package" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          pkg_root = Path(sys.argv[1])
+          actual_files = {
+              p.relative_to(pkg_root).as_posix()
+              for p in pkg_root.rglob("*")
+              if p.is_file()
+          }
+          manifest = json.loads((pkg_root / "build/css/manifest.json").read_text(encoding="utf-8"))
+          expected_css = (
+              {"build/css/manifest.json"}
+              | {f"build/css/{v}" for v in manifest["entryPoints"].values()}
+              | {f"build/css/{p}" for p in manifest["files"]["modes"]}
+              | {f"build/css/{b['file']}" for b in manifest["files"]["brands"]}
+              | {f"build/css/{p}" for p in manifest["files"]["components"]}
+          )
+          expected_total = expected_css | {"package.json", "README.md", "CHANGELOG.md", "LICENSE"}
+          assert len(expected_css) == 38 and actual_files == expected_total, "Tarball inventory mismatch"
+          PY
+
+          python3 scripts/validate_css.py --css-dir "$EXTRACT_DIR/package/build/css"
+
+          # Create resolved theme JSON archive and copy accessibility evidence
+          tar -czf "$RELEASE_DIR/pds-themes-json-v${VERSION}.tar.gz" -C build themes
+          cp build/reports/accessibility-audit.json "$RELEASE_DIR/accessibility-audit.json"
+          cp build/reports/accessibility-audit.md "$RELEASE_DIR/accessibility-audit.md"
+
+          (
+            cd "$RELEASE_DIR"
+            sha256sum \
+              "$TARBALL_NAME" \
+              "pds-themes-json-v${VERSION}.tar.gz" \
+              "accessibility-audit.json" \
+              "accessibility-audit.md" > SHA256SUMS.txt
+          )
+
+          echo "release_dir=$RELEASE_DIR" >> "$GITHUB_OUTPUT"
+          echo "tarball_name=$TARBALL_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to public npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm publish --access public --provenance "${{ steps.pack.outputs.release_dir }}/${{ steps.pack.outputs.tarball_name }}"
+
+      - name: Create GitHub Release with verification artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RELEASE_DIR="${{ steps.pack.outputs.release_dir }}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" \
+            "${RELEASE_DIR}/${{ steps.pack.outputs.tarball_name }}" \
+            "${RELEASE_DIR}/pds-themes-json-v${VERSION}.tar.gz" \
+            "${RELEASE_DIR}/accessibility-audit.json" \
+            "${RELEASE_DIR}/accessibility-audit.md" \
+            "${RELEASE_DIR}/SHA256SUMS.txt" \
+            --title "Personal Design System ${GITHUB_REF_NAME}" \
+            --generate-notes

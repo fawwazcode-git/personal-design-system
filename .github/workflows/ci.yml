@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-pack:
+    name: Validate Tokens, Themes, CSS & Package Integrity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Python syntax check
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Validate Primitive and Component tokens
+        run: |
+          python3 scripts/validate_primitives.py
+          python3 scripts/validate_components.py
+
+      - name: Build all 120 themes and run strict WCAG 2.2 AA audit
+        run: |
+          python3 scripts/build_theme.py --all
+          python3 scripts/audit_theme_accessibility.py --strict
+
+      - name: Build and independently validate CSS distribution
+        run: |
+          python3 scripts/build_css.py
+          python3 scripts/validate_css.py
+
+      - name: Verify deterministic theme and CSS outputs
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess, sys, tempfile
+          from pathlib import Path
+
+          def hash_dir(path):
+              return {
+                  p.relative_to(path).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(path.rglob("*"))
+                  if p.is_file()
+              }
+
+          with tempfile.TemporaryDirectory(prefix="pds-det-") as tmp:
+              tmp_path = Path(tmp)
+              t1, t2 = tmp_path / "themes-1", tmp_path / "themes-2"
+              c1, c2 = tmp_path / "css-1", tmp_path / "css-2"
+              subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t2)], check=True)
+              subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c2)], check=True)
+
+              ht1, ht2 = hash_dir(t1), hash_dir(t2)
+              hc1, hc2 = hash_dir(c1), hash_dir(c2)
+              assert len(ht1) == 120 and ht1 == ht2, "Theme JSON outputs are not deterministic"
+              assert len(hc1) == 38 and hc1 == hc2, "CSS distribution outputs are not deterministic"
+              print(f"Determinism PASS: themes={len(ht1)}/120, css={len(hc1)}/38")
+          PY
+
+      - name: Verify plain-HTML smoke test references only existing CSS variables
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          declared = set()
+          for css_file in Path("build/css").rglob("*.css"):
+              if css_file.name == "primitives.css":
+                  continue
+              declared.update(re.findall(r"(--pds-[a-z0-9-]+)\s*:", css_file.read_text(encoding="utf-8")))
+
+          html = Path("examples/html-smoke/index.html").read_text(encoding="utf-8")
+          used = sorted(set(re.findall(r"var\((--pds-[a-z0-9-]+)", html)))
+          missing = [v for v in used if v not in declared]
+          assert used, "No --pds-* variables found in examples/html-smoke/index.html"
+          assert not missing, f"Undefined CSS variables in HTML smoke test: {missing}"
+          print(f"HTML smoke variable check PASS: {len(used)}/{len(used)} variables verified")
+          PY
+
+      - name: Pack npm tarball and verify exact package inventory and extracted CSS
+        run: |
+          PACK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$PACK_DIR"' EXIT
+
+          npm pack --dry-run
+          TARBALL_NAME="$(npm pack --pack-destination "$PACK_DIR" | tail -n 1)"
+          TARBALL_PATH="$PACK_DIR/$TARBALL_NAME"
+          EXTRACT_DIR="$PACK_DIR/extracted"
+          mkdir -p "$EXTRACT_DIR"
+          tar -xzf "$TARBALL_PATH" -C "$EXTRACT_DIR"
+
+          python3 - "$EXTRACT_DIR/package" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          pkg_root = Path(sys.argv[1])
+          actual_files = {
+              p.relative_to(pkg_root).as_posix()
+              for p in pkg_root.rglob("*")
+              if p.is_file()
+          }
+
+          manifest = json.loads((pkg_root / "build/css/manifest.json").read_text(encoding="utf-8"))
+          expected_css = (
+              {"build/css/manifest.json"}
+              | {f"build/css/{v}" for v in manifest["entryPoints"].values()}
+              | {f"build/css/{p}" for p in manifest["files"]["modes"]}
+              | {f"build/css/{b['file']}" for b in manifest["files"]["brands"]}
+              | {f"build/css/{p}" for p in manifest["files"]["components"]}
+          )
+          assert len(expected_css) == 38, f"Expected 38 CSS/manifest files, got {len(expected_css)}"
+
+          expected_total = expected_css | {"package.json", "README.md", "CHANGELOG.md", "LICENSE"}
+          assert actual_files == expected_total, (
+              f"Tarball inventory mismatch.\n"
+              f"Missing: {sorted(expected_total - actual_files)}\n"
+              f"Extra:   {sorted(actual_files - expected_total)}"
+          )
+
+          forbidden_prefixes = ("scripts/", "build/themes/", "build/reports/", "tokens/", "docs/", "examples/", "foundations/", ".github/")
+          leaked = [f for f in actual_files if f.startswith(forbidden_prefixes)]
+          assert not leaked, f"Prohibited files found in npm tarball: {leaked}"
+
+          pkg = json.loads((pkg_root / "package.json").read_text(encoding="utf-8"))
+          assert (pkg_root / pkg["style"]).is_file(), f"Missing style entry: {pkg['style']}"
+          for key, target in pkg["exports"].items():
+              if "*" in target:
+                  prefix, suffix = target.split("*", 1)
+                  base_dir = pkg_root / prefix
+                  matches = list(base_dir.glob(f"*{suffix}"))
+                  assert matches, f"Wildcard export {key} -> {target} matched no files"
+              else:
+                  assert (pkg_root / target).is_file(), f"Export target missing: {key} -> {target}"
+
+          print(f"Tarball inventory PASS: {len(actual_files)} files (38 CSS/manifest + 4 root metadata files)")
+          PY
+
+          python3 scripts/validate_css.py --css-dir "$EXTRACT_DIR/package/build/css"

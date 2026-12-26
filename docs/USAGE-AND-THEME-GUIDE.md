@@ -224,6 +224,33 @@ python3 scripts/validate_css.py                          # verifies syntax, @lay
 
 > **Scoping & Import Order Rules:** Always **co-locate** `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **same theme root element** (`<html>`, `<body>`, or a self-contained nested container). Because `base.css` resets semantic defaults and `components/*.css` re-evaluates component `var()` aliases on `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`, nested partial theme roots (such as `<section data-pds-brand="forestGreen">` or `<section data-pds-mode="light">` inside a dark parent) safely fall back to `theme.registry.default` for omitted attributes without leaking parent colors. When selectively importing individual files (instead of `index.css` or `all-themes.css`), always load `layers.css` **first**. Requires browsers supporting CSS `@layer` (Chrome 99+, Firefox 97+, Safari 15.4+, Edge 99+).
 
+### 5.6 npm Package Installation & Exports (`@fawwazcode-git/personal-design-system`)
+
+Consumers installing the public npm package (`MIT` License, zero runtime dependencies) do **not** require Python:
+
+```bash
+npm install @fawwazcode-git/personal-design-system
+```
+
+Supported `package.json` export subpaths (mapped directly to `build/css/`):
+
+| Import Subpath | Package Target | Purpose |
+|---|---|---|
+| `@fawwazcode-git/personal-design-system/css` | `./build/css/index.css` | Default theme (`light` / `corporateBlue` / `pureNeutral`) + all `5` components (also `"style"` field) |
+| `@fawwazcode-git/personal-design-system/css/all` | `./build/css/all-themes.css` | All `120` theme combinations (`layers` + `base` + `6` modes + `20` brands + `5` components) |
+| `@fawwazcode-git/personal-design-system/css/layers.css` | `./build/css/layers.css` | Mandatory first import for selective loading (`@layer` priority lock) |
+| `@fawwazcode-git/personal-design-system/css/base.css` | `./build/css/base.css` | Default `118` semantic tokens on `:root` and `[data-pds-*]` theme roots |
+| `@fawwazcode-git/personal-design-system/css/primitives.css` | `./build/css/primitives.css` | Opt-in internal primitives (`--pds-internal-primitive-*`) |
+| `@fawwazcode-git/personal-design-system/css/manifest.json` | `./build/css/manifest.json` | Machine-readable metadata & schema compatibility |
+| `@fawwazcode-git/personal-design-system/css/modes/*.css` | `./build/css/modes/*.css` | `6` mode × neutral files |
+| `@fawwazcode-git/personal-design-system/css/brands/*.css` | `./build/css/brands/*.css` | `20` brand palette files (with 3-way contrast rules) |
+| `@fawwazcode-git/personal-design-system/css/components` | `./build/css/components/index.css` | All `5` component alias sheets |
+| `@fawwazcode-git/personal-design-system/css/components/*.css` | `./build/css/components/*.css` | Individual component alias sheets (`button`, `checkbox`, `input`, `select`, `textarea`) |
+
+**Package contents & exclusions:** The published npm tarball contains **42 files** (`38` files under `build/css/` plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`.
+
+**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`, initial release `0.1.0`), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
+
 ---
 
 ## 6. Running Strict Accessibility Audits

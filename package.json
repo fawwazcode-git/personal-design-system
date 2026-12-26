@@ -1,0 +1,61 @@
+{
+  "name": "@fawwazcode-git/personal-design-system",
+  "version": "0.1.0",
+  "description": "Framework-agnostic DTCG design tokens distributed as contrast-preserving layered CSS Custom Properties.",
+  "license": "MIT",
+  "author": "Muhammad Ghani Al Fawwazi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fawwazcode-git/personal-design-system.git"
+  },
+  "homepage": "https://github.com/fawwazcode-git/personal-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/fawwazcode-git/personal-design-system/issues"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "css-variables",
+    "css-custom-properties",
+    "themes",
+    "accessibility",
+    "wcag"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "style": "./build/css/index.css",
+  "files": [
+    "build/css/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./css": "./build/css/index.css",
+    "./css/all": "./build/css/all-themes.css",
+    "./css/layers.css": "./build/css/layers.css",
+    "./css/base.css": "./build/css/base.css",
+    "./css/primitives.css": "./build/css/primitives.css",
+    "./css/manifest.json": "./build/css/manifest.json",
+    "./css/modes/*.css": "./build/css/modes/*.css",
+    "./css/brands/*.css": "./build/css/brands/*.css",
+    "./css/components": "./build/css/components/index.css",
+    "./css/components/*.css": "./build/css/components/*.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "validate:primitives": "python3 scripts/validate_primitives.py",
+    "validate:components": "python3 scripts/validate_components.py",
+    "build:themes": "python3 scripts/build_theme.py --all",
+    "audit:a11y": "python3 scripts/audit_theme_accessibility.py --strict",
+    "build:css": "python3 scripts/build_css.py",
+    "validate:css": "python3 scripts/validate_css.py",
+    "build": "npm run build:themes && npm run build:css",
+    "validate": "npm run validate:primitives && npm run validate:components && npm run build:themes && npm run audit:a11y && npm run build:css && npm run validate:css"
+  }
+}

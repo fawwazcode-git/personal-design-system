@@ -11,9 +11,16 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 **Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Layered CSS Custom Properties Distribution, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Five Component Token Sets).
 
-### Added — Token & Theme Implementation
+### Added — Token, Theme & Packaging Implementation
 
-#### 2026-12-26 — CSS Custom Properties Distribution (Working Tree, Uncommitted)
+#### 2026-12-26 — Public npm Packaging & Release Automation (Working Tree, Uncommitted)
+- **MIT License:** Added root [LICENSE](LICENSE) (`Copyright (c) 2026 Muhammad Ghani Al Fawwazi`).
+- **Public npm Package Manifest:** Added root [package.json](package.json) for `@fawwazcode-git/personal-design-system` (`0.1.0`, `MIT`, zero runtime dependencies, `"sideEffects": ["**/*.css"]`, `"publishConfig": { "access": "public" }`) with explicit `"exports"` and `"files"` allowlist shipping only `build/css/` (`38` CSS + `manifest.json` files), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` (excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`). Package version `0.1.0` ships with `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`.
+- **GitHub Actions CI & Release Workflows:** Added [.github/workflows/ci.yml](.github/workflows/ci.yml) (syntax, primitive/component validation, 120-theme build, strict WCAG audit, CSS build & validation, determinism check, HTML smoke variable check, and `npm pack` extraction/inventory/CSS validation) and [.github/workflows/release.yml](.github/workflows/release.yml) (tag-triggered `vX.Y.Z` validation, npm publish with provenance, and GitHub Release with CSS tarball, `themes-json` archive, accessibility audit reports, and `SHA256SUMS.txt`).
+- **Plain-HTML Smoke Test:** Added [examples/html-smoke/index.html](examples/html-smoke/index.html) (zero bundler, zero framework, zero JS) demonstrating all five components (`button`, `checkbox`, `input`, `select`, `textarea`) across default, dark/non-default (`dark`/`digitalViolet`/`warmNeutral`), and nested partial theme roots (`forestGreen` and `mode="light"`).
+- **Documentation Sync:** Updated `README.md`, `CHANGELOG.md`, `docs/USAGE-AND-THEME-GUIDE.md`, and `docs/DECISION-REGISTER.md` (`DEC-099`).
+
+#### 2026-12-26 — CSS Custom Properties Distribution (`92311cb`)
 - **CSS Distribution Builder (`scripts/build_css.py`):** Added [scripts/build_css.py](scripts/build_css.py) (Python 3 standard library only) generating a deterministic, contrast-preserving layered CSS Custom Properties distribution into `build/css/` (`38` files: `manifest.json`, `layers.css`, `base.css`, opt-in internal `primitives.css`, `index.css`, `all-themes.css`, `6` `modes/*.css`, `20` `brands/*.css`, `components/index.css`, and `5` `components/*.css`).
   - Uses five ordered CSS Cascade Layers (`@layer pds.primitives, pds.base, pds.mode, pds.brand, pds.components;`), deterministic `--pds-{semantic,component,internal-primitive}-*` naming, and HTML data-attribute theme selection (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral` co-located on the theme root element, with graceful default-attribute fallbacks and scoped `:root` / `body` / nested container component alias re-evaluation).
   - Preserves all four three-way `(mode, brandPalette, neutralProfile)` contrast-adjusted semantic tokens (`action.secondary.foreground.default`, `action.tertiary.foreground.{default,hover,active}`) without splitting their dependencies.

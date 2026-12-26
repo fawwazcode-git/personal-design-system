@@ -51,6 +51,9 @@ Theme composition combines three independent dimensions defined in [tokens/theme
 
 ```text
 personal-design-system/
+├── .github/workflows/                         # CI verification and tag-triggered release workflows
+├── LICENSE                                    # MIT License (Copyright 2026 Muhammad Ghani Al Fawwazi)
+├── package.json                               # Public npm package manifest (@fawwazcode-git/personal-design-system)
 ├── README.md                                  # Project entry point
 ├── CHANGELOG.md                               # Version history
 ├── docs/
@@ -59,6 +62,8 @@ personal-design-system/
 │   ├── TOKEN-REFERENCE.md                     # Human-readable token reference
 │   ├── MASTER-SPECIFICATION.md                # Conceptual system specification
 │   └── DECISION-REGISTER.md                   # Design decision register
+├── examples/
+│   └── html-smoke/index.html                  # Zero-bundler plain-HTML CSS smoke test
 ├── foundations/                               # Core conceptual design foundation documents
 │   ├── accessibility/ACCESSIBILITY-FOUNDATION.md
 │   ├── color/COLOR-FOUNDATION.md
@@ -83,7 +88,37 @@ personal-design-system/
 └── build/                                     # Generated outputs (gitignored): themes/*.json, css/*, reports/*
 ```
 
-## Quick Start
+## npm Installation & CSS Consumption (Consumers)
+
+Web consumers do **not** need Python to consume prebuilt CSS Custom Properties from npm (`@fawwazcode-git/personal-design-system`, zero runtime dependencies):
+
+```bash
+npm install @fawwazcode-git/personal-design-system
+```
+
+Import the default theme (`light` / `corporateBlue` / `pureNeutral` + all `5` components) or all `120` themes:
+
+```css
+/* Default theme + all 5 components */
+@import "@fawwazcode-git/personal-design-system/css";
+
+/* Or all 120 theme combinations */
+@import "@fawwazcode-git/personal-design-system/css/all";
+```
+
+For selective loading, **always import `layers.css` first**:
+
+```css
+@import "@fawwazcode-git/personal-design-system/css/layers.css";
+@import "@fawwazcode-git/personal-design-system/css/base.css";
+@import "@fawwazcode-git/personal-design-system/css/modes/dark-warmNeutral.css";
+@import "@fawwazcode-git/personal-design-system/css/brands/digitalViolet.css";
+@import "@fawwazcode-git/personal-design-system/css/components/button.css";
+```
+
+Select themes with co-located HTML attributes (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral`) on `<html>`, `<body>`, or a nested container. The npm tarball includes only `build/css/` (`38` CSS + `manifest.json` files), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`. See [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md) §5.5–§5.6 for the full export map and version compatibility matrix.
+
+## Maintainer Quick Start
 
 Requires **Python 3.10+** (standard library only; no external package installation is required). Run all commands from the repository root:
 
@@ -139,6 +174,10 @@ The following capabilities are **not** yet implemented in this repository:
 - Additional component token sets beyond Button, Checkbox, Input, Select, and Textarea — **Planned / Not Implemented**.
 - Shadow, elevation, opacity, overlay, blur, motion, layout, and breakpoint JSON token packages — **Planned / Not Implemented**.
 - Dedicated AI skill package (`SKILL.md`) — **Planned / Not Implemented** (interim operational rules live in [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md)).
+
+## License
+
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Muhammad Ghani Al Fawwazi.
 
 ## Documentation Language
 
