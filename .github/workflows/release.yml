@@ -53,8 +53,21 @@ jobs:
               raise SystemExit("Root LICENSE file is missing or empty")
 
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
-          if not re.search(rf"^## \[{re.escape(version)}\]", changelog, re.M):
-              raise SystemExit(f"CHANGELOG.md is missing a '## [{version}]' release entry")
+          headings = re.findall(r"^## \[([^\]]+)\]", changelog, re.M)
+          if not headings or headings[0] != "Unreleased":
+              raise SystemExit(
+                  f"CHANGELOG.md must start with '## [Unreleased]' (found {headings[:2]!r})"
+              )
+          release_headings = headings[1:]
+          if not release_headings or release_headings[0] != version:
+              latest = release_headings[0] if release_headings else None
+              raise SystemExit(
+                  f"CHANGELOG.md latest release heading after [Unreleased] is {latest!r}, expected {version!r}"
+              )
+          if release_headings.count(version) != 1:
+              raise SystemExit(
+                  f"CHANGELOG.md contains duplicate '## [{version}]' headings"
+              )
 
           print(f"Release metadata check PASS: tag={tag}, package.json={version}, LICENSE & CHANGELOG verified")
           PY

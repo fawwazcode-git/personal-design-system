@@ -9,31 +9,37 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 ## [Unreleased]
 
-**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Layered CSS Custom Properties Distribution, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Five Component Token Sets).
+_No unreleased changes yet._
+
+---
+
+## [0.1.0] - 2026-12-26
+
+**Release Status:** Initial Public npm Release (`@fawwazcode-git/personal-design-system@0.1.0`, `MIT` License, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`).
 
 ### Added — Token, Theme & Packaging Implementation
 
-#### 2026-12-26 — Public npm Packaging & Release Automation (Working Tree, Uncommitted)
+#### 2026-12-26 — Public npm Packaging & Release Automation (`2dde9c2`, `998c3a0`)
 - **MIT License:** Added root [LICENSE](LICENSE) (`Copyright (c) 2026 Muhammad Ghani Al Fawwazi`).
 - **Public npm Package Manifest:** Added root [package.json](package.json) for `@fawwazcode-git/personal-design-system` (`0.1.0`, `MIT`, zero runtime dependencies, `"sideEffects": ["**/*.css"]`, `"publishConfig": { "access": "public" }`) with explicit `"exports"` and `"files"` allowlist shipping only `build/css/` (`38` CSS + `manifest.json` files), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` (excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`). Package version `0.1.0` ships with `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`.
-- **GitHub Actions CI & Release Workflows:** Added [.github/workflows/ci.yml](.github/workflows/ci.yml) (syntax, primitive/component validation, 120-theme build, strict WCAG audit, CSS build & validation, determinism check, HTML smoke variable check, and `npm pack` extraction/inventory/CSS validation) and [.github/workflows/release.yml](.github/workflows/release.yml) (tag-triggered `vX.Y.Z` validation, npm publish with provenance, and GitHub Release with CSS tarball, `themes-json` archive, accessibility audit reports, and `SHA256SUMS.txt`).
+- **GitHub Actions CI & Release Workflows:** Added [.github/workflows/ci.yml](.github/workflows/ci.yml) (syntax, primitive/component validation, 120-theme build, strict WCAG audit, CSS build & validation, determinism check, HTML smoke variable check, and `npm pack` extraction/inventory/CSS validation) and [.github/workflows/release.yml](.github/workflows/release.yml) (tag-triggered `v*` workflow with strict SemVer `vX.Y.Z` validation, npm publish with provenance, and GitHub Release with CSS tarball, `themes-json` archive, accessibility audit reports, and `SHA256SUMS.txt`).
 - **Plain-HTML Smoke Test:** Added [examples/html-smoke/index.html](examples/html-smoke/index.html) (zero bundler, zero framework, zero JS) demonstrating all five components (`button`, `checkbox`, `input`, `select`, `textarea`) across default, dark/non-default (`dark`/`digitalViolet`/`warmNeutral`), and nested partial theme roots (`forestGreen` and `mode="light"`).
 - **Documentation Sync:** Updated `README.md`, `CHANGELOG.md`, `docs/USAGE-AND-THEME-GUIDE.md`, and `docs/DECISION-REGISTER.md` (`DEC-099`).
 
 #### 2026-12-26 — CSS Custom Properties Distribution (`92311cb`)
 - **CSS Distribution Builder (`scripts/build_css.py`):** Added [scripts/build_css.py](scripts/build_css.py) (Python 3 standard library only) generating a deterministic, contrast-preserving layered CSS Custom Properties distribution into `build/css/` (`38` files: `manifest.json`, `layers.css`, `base.css`, opt-in internal `primitives.css`, `index.css`, `all-themes.css`, `6` `modes/*.css`, `20` `brands/*.css`, `components/index.css`, and `5` `components/*.css`).
-  - Uses five ordered CSS Cascade Layers (`@layer pds.primitives, pds.base, pds.mode, pds.brand, pds.components;`), deterministic `--pds-{semantic,component,internal-primitive}-*` naming, and HTML data-attribute theme selection (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral` co-located on the theme root element, with graceful default-attribute fallbacks and scoped `:root` / `body` / nested container component alias re-evaluation).
+  - Uses five ordered CSS Cascade Layers (`@layer pds.primitives, pds.base, pds.mode, pds.brand, pds.components;`), deterministic `--pds-{semantic,component,internal-primitive}-*` naming, and HTML data-attribute theme selection (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral` co-located on the theme root element, with graceful default-attribute fallbacks and scoped `:root` / `body` / nested container semantic reset and component alias re-evaluation).
   - Preserves all four three-way `(mode, brandPalette, neutralProfile)` contrast-adjusted semantic tokens (`action.secondary.foreground.default`, `action.tertiary.foreground.{default,hover,active}`) without splitting their dependencies.
   - Builds all `120` themes freshly from authoritative DTCG JSON sources, validates `themeSchemaVersion == "1.0.0"`, records `cssSchemaVersion == "1.0.0"` in `manifest.json`, and reuses Phase 9A's hardened `--output-dir` safety, atomic publication, and POSIX `0644`/`0755` permissions.
-- **CSS Distribution Validator (`scripts/validate_css.py`):** Added [scripts/validate_css.py](scripts/validate_css.py) validating constrained CSS syntax, `@layer` order, duplicate declarations, unresolved `var()` / `{...}` references, manifest schema compatibility, `160/160` primitive parity, `30,480/30,480` full 120-theme parity (`14,160` semantic + `16,320` component), `68` omitted-default-attribute cases, and `3` multi-level scoped-container cases.
+- **CSS Distribution Validator (`scripts/validate_css.py`):** Added independent [scripts/validate_css.py](scripts/validate_css.py) validating constrained CSS syntax, type-aware values, per-file `@layer` membership and order, duplicate declarations, unresolved `var()` / `{...}` references, manifest schema compatibility, `160/160` primitive parity, `30,480/30,480` full 120-theme parity (`14,160` semantic + `16,320` component), `68` omitted-default-attribute cases, and `7` scoped-container cases (including nested partial theme roots and WCAG contrast verification).
 - **Documentation Sync:** Updated `README.md`, `CHANGELOG.md`, `docs/USAGE-AND-THEME-GUIDE.md`, `docs/AI-AGENT-USAGE.md`, `docs/TOKEN-REFERENCE.md`, `docs/MASTER-SPECIFICATION.md`, `docs/DECISION-REGISTER.md` (`DEC-082`, `DEC-096`, `DEC-098`), and `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md`.
 
-#### 2026-12-26 — Theme Output Contract & Output Directory Safety (Working Tree, Uncommitted)
+#### 2026-12-26 — Theme Output Contract & Output Directory Safety (`1168d1d`)
 - **Theme output contract:** Generated `build/themes/*.json` files now carry a top-level `"schemaVersion": "1.0.0"` alongside `"theme"`, and mode overrides / brand binding update only the `"$value"` of existing token objects, so all `118` `theme.semantic` leaves keep the DTCG `{"$value", "$description"}` structure (previously, mode-overridden and brand-bound semantic color leaves were emitted as bare color objects). Source token JSON is unchanged.
 - **`--output-dir`:** [scripts/build_theme.py](scripts/build_theme.py) accepts `--output-dir PATH` (default `build/themes/`). Inside the repository, output is restricted to `build/` (`--all` requires a strict subdirectory inside `build/` so `build/reports/` cannot be deleted); repository ancestors (`..`, `../..`, etc.) are rejected; non-ancestor external directories are supported; paths (including the default path and symlinks) are resolved before validation, so symlinks into prohibited paths are rejected. On POSIX, generated files are written with mode `0644` and the published `--all` directory with `0755`; `chmod` failures now abort the build.
 - Documentation synchronized in [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md), [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md), and [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md).
 
-#### 2026-12-26 — Checkbox Component v1 (Working Tree, Uncommitted)
+#### 2026-12-26 — Checkbox Component v1 (`c5e5d99`)
 - **Checkbox Component v1:** Added [tokens/components/checkbox.json](tokens/components/checkbox.json) (`component.checkbox`, `20` tokens: `base` 4, `state` 15 [`unchecked` 5, `checked` 8, `focus` 2], `validation` 1 [`error.border`]) for a single binary checkbox control using existing semantic tokens only (no Primitive, Semantic, or script changes). Component layer reached **`136` tokens** across **5 components** (`414` total source tokens); validated across all `120/120` themes (`2,400/2,400` resolutions, `0` regressions, `0` required contrast failures).
 - **Checkbox v1 Release Documentation Sync:** Synchronized component counts (`5` components, `136` Component tokens, `414` total source tokens) and Checkbox v1 specifications across `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md`, `README.md`, `docs/TOKEN-REFERENCE.md`, `docs/USAGE-AND-THEME-GUIDE.md`, `docs/AI-AGENT-USAGE.md`, `CHANGELOG.md`, `docs/MASTER-SPECIFICATION.md`, and `docs/DECISION-REGISTER.md`.
 
@@ -80,6 +86,7 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 | Automated primitive & component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) | **Implemented** |
 | Automated strict WCAG 2.2 AA contrast audit across `120` themes (`scripts/audit_theme_accessibility.py --strict`) | **Implemented** |
 | Layered CSS Custom Properties distribution & 120-theme parity validator (`scripts/build_css.py`, `scripts/validate_css.py` → `build/css/`) | **Implemented** |
+| Public npm CSS packaging, MIT License, CI/release workflows, and plain-HTML smoke test (`package.json`, `LICENSE`, `.github/workflows/`, `examples/html-smoke/`) | **Implemented** |
 | Additional platform token generators (`TypeScript`, `Dart`) | **Planned / Not Implemented** |
 | Consolidated distribution bundle (`tokens.json`) | **Planned / Not Implemented** |
 | JSON Pointer (`$ref`) resolution & DTCG Resolver Module 2025.10 standard resolver document | **Planned / Not Implemented** |
@@ -87,13 +94,10 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 | Production UI framework components & manual browser/screen-reader accessibility testing | **Planned / Not Implemented** |
 | Dedicated AI skill package (`SKILL.md`) | **Planned / Not Implemented** |
 
----
+### Historical Baseline — Initial Documentation Draft (2026-12-17 – 2026-12-18)
 
-## [0.1.0] — Initial Documentation Draft (2026-12-17 – 2026-12-18)
+**Baseline Commits:** `b22db83`, `879ad78`, `a257b30`, `1f492b9`
 
-**Status:** Historical Initial Draft Baseline (`b22db83`, `879ad78`, `a257b30`, `1f492b9`)
-
-### Added
 - **Repository Initialization (`b22db83`, 2026-12-17):** Initial `README.md` and `.gitignore`.
 - **Master Documentation (`879ad78`, 2026-12-17):** Initial `docs/MASTER-SPECIFICATION.md`, `docs/DECISION-REGISTER.md` (`DEC-001`–`DEC-086`), `docs/TOKEN-REFERENCE.md`, and `CHANGELOG.md`.
 - **Core Foundation Documents (`a257b30`, 2026-12-18):** Initial foundation documents under `foundations/` (`accessibility`, `color`, `layout-grid`, `responsive`, `spacing`, `typography`, `visual-effects`).
