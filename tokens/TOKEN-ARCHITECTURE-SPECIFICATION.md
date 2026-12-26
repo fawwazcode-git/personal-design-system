@@ -7,7 +7,7 @@
 | Version | 0.1.0 |
 | Status | Draft |
 | Decision Status | Approved Draft |
-| Last Updated | 2026-12-20 |
+| Last Updated | 2026-12-26 |
 | Format | JSON |
 | Architecture | Platform-Agnostic |
 
@@ -139,20 +139,20 @@ The current Primitive Color implementation contains 116 tokens:
 
 Status color families use five scales:
 
-- `50`
-- `200`
-- `400`
-- `600`
-- `800`
+- `scale50`
+- `scale200`
+- `scale400`
+- `scale600`
+- `scale800`
 
 Example logical paths:
 
 - `primitive.color.brandPalettes`
 - `primitive.color.neutralProfiles`
-- `primitive.color.green.600`
-- `primitive.color.red.600`
-- `primitive.color.amber.600`
-- `primitive.color.blue.600`
+- `primitive.color.green.scale600`
+- `primitive.color.red.scale600`
+- `primitive.color.amber.scale600`
+- `primitive.color.blue.scale600`
 
 Logical Semantic namespace:
 
@@ -190,7 +190,52 @@ Semantic tokens reference Primitive tokens through aliases. Status color familie
 
 Implementation counts describe the current JSON files, not the completion of the entire token architecture.
 
-### 3.2.2 Current Semantic Dimension Implementation
+### 3.2.2 Current Primitive Spacing, Primitive Typography, and Semantic Layer Inventory
+
+#### Primitive Spacing & Radius Implementation
+
+Physical file organization:
+
+- `tokens/primitives/spacing.json`
+
+Logical Primitive namespaces:
+
+- `primitive.spacing` (`13` tokens: `none`, `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`, `xxxxxl`, `xxxxxxl`, `xxxxxxxl`; `0px`–`96px`)
+- `primitive.radius` (`8` tokens: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `full`; `0px`–`9999px`)
+
+The current `tokens/primitives/spacing.json` file contains **21 tokens**, all inheriting group-level `$type: "dimension"` with `unit: "px"`.
+
+#### Primitive Typography Implementation
+
+Physical file organization:
+
+- `tokens/primitives/typography.json`
+
+Logical Primitive namespace:
+
+`primitive.typography`
+
+The current Primitive Typography implementation contains **23 tokens**:
+
+| Group | `$type` | Token Count |
+|---|---|---:|
+| Font family (`sans`, `serif`, `mono`) | `fontFamily` | 3 |
+| Font weight (`regular`, `medium`, `semibold`, `bold`) | `fontWeight` | 4 |
+| Font size (`xs`–`xxxxxl`, `rem`) | `dimension` | 9 |
+| Line height (`tight`, `snug`, `normal`, `relaxed`) | `number` | 4 |
+| Letter spacing (`tight`, `normal`, `wide`, `rem`) | `dimension` | 3 |
+| **Total** | | **23** |
+
+Current Primitive Token layer inventory totals **160 tokens**:
+
+| Primitive Namespace(s) | Physical File | Token Count |
+|---|---|---:|
+| `primitive.color` | `tokens/primitives/color.json` | 116 |
+| `primitive.spacing`, `primitive.radius` | `tokens/primitives/spacing.json` | 21 |
+| `primitive.typography` | `tokens/primitives/typography.json` | 23 |
+| **Total Primitive Tokens** | | **160** |
+
+#### Semantic Dimension Implementation
 
 Physical file organization:
 
@@ -221,6 +266,8 @@ Current Semantic Token layer inventory totals **118 tokens**:
 | `semantic.dimension` | `tokens/semantic/dimension.json` | 26 |
 | `semantic.typography` | `tokens/semantic/typography.json` | 22 |
 | **Total Semantic Tokens** | | **118** |
+
+Across all three source layers, the current repository implements **394 source tokens** (`160` Primitive + `118` Semantic + `116` Component).
 
 ### 3.3 Component Tokens
 
@@ -255,7 +302,7 @@ Example:
 
 #### 3.3.1 Current Component Token Implementation
 
-The Component Token layer currently implements **Button v1** (`41` tokens), **Input v1** (`24` tokens), **Select v1** (`27` tokens), and **Textarea v1** (`24` tokens), totaling **116 Component tokens** across **4 components**.
+The Component Token layer currently implements **Button v1** (`41` tokens), **Input v1** (`24` tokens), **Select v1** (`27` tokens), and **Textarea v1** (`24` tokens), totaling **116 Component tokens** across **4 components**. These JSON token definitions are declarative visual contracts and are **not** production UI components (runtime rendering, DOM semantics, and interactive behavior remain the responsibility of consumer applications).
 
 ##### Button v1
 
@@ -468,7 +515,7 @@ The composition process must:
 6. Resolve references and validate the resulting theme.
 7. Generate the final theme output.
 
-The resolved theme is generated output, not an independently maintained source of truth.
+The resolved theme is generated output, not an independently maintained source of truth. In the current implementation (`scripts/build_theme.py`), resolved theme outputs are generated as per-combination JSON files in `build/themes/<mode>-<category>-<palette>-<neutral>.json` (not CSS Custom Properties), and are contrast-audited across all 120 combinations by `scripts/audit_theme_accessibility.py --strict`.
 
 #### Token Ownership and Conflict Resolution
 
@@ -578,24 +625,19 @@ Rules:
 
 ## 6. Token Reference Strategy
 
-Token references support both curly-brace syntax and JSON Pointer syntax through the `$ref` property, following the applicable DTCG specification.
+This architecture distinguishes two DTCG reference mechanisms: curly-brace token aliases and JSON Pointer (`$ref`) references.
 
 ### Reference Mechanisms
 
-Two reference mechanisms are supported:
-
-1. **Curly-Brace References**
-   - Used for token-to-token aliases.
+1. **Curly-Brace References (Implemented)**
+   - Used for token-to-token aliases across all current JSON source files.
    - Reference the complete logical token path.
-   - Example: `{primitive.color.gray900}`.
+   - Example: `{primitive.color.green.scale600}`, `{semantic.color.text.primary}`.
+   - Currently validated and resolved by `scripts/validate_primitives.py`, `scripts/validate_components.py`, and `scripts/build_theme.py`.
 
-2. **JSON Pointer References**
-   - Expressed through the `$ref` property.
-   - Follow JSON Pointer syntax and the applicable DTCG reference rules.
-   - Can reference document locations and individual properties where supported by the specification.
-   - Example: `#/primitive/color/gray900`.
-
-Both mechanisms must be supported by the reference resolution system.
+2. **JSON Pointer References (`$ref`) — Planned / Not Implemented**
+   - A separate DTCG mechanism expressed through the `$ref` property using JSON Pointer syntax (for example, `#/primitive/color/green/scale600`).
+   - Not used in current token JSON files and **not yet implemented** in `scripts/build_theme.py`, `scripts/validate_primitives.py`, or `scripts/validate_components.py`.
 
 ### Reference Path Convention
 
@@ -603,13 +645,13 @@ Curly-brace references must include the logical layer as the root path.
 
 Examples:
 
-- `{primitive.color.gray900}`
-- `{semantic.color.textPrimary}`
-- `{component.button.primary.background}`
+- `{primitive.color.green.scale600}`
+- `{semantic.color.text.primary}`
+- `{component.button.variant.primary.default.background}`
 
 The layer prefix identifies the token namespace and prevents ambiguity across modular files.
 
-JSON Pointer references must follow the applicable document structure and JSON Pointer syntax.
+When JSON Pointer (`$ref`) support is implemented in a future stage, it must follow the applicable JSON Pointer and DTCG rules without breaking existing curly-brace resolution.
 
 Reference resolution must map logical paths to the corresponding token definitions, regardless of their physical file locations.
 
@@ -644,13 +686,13 @@ Example:
 
 - Every reference must resolve to exactly one valid target.
 - Curly-brace references must use the complete logical namespace path.
-- JSON Pointer references must follow the applicable JSON Pointer and DTCG rules.
-- Both reference mechanisms must preserve compatible token types where type compatibility applies.
+- If JSON Pointer (`$ref`) resolution is added in a future stage, it must follow the applicable JSON Pointer and DTCG rules.
+- Reference resolution must preserve compatible token types where type compatibility applies.
 - Circular references and dependency cycles are prohibited.
 - Reference resolution must be deterministic and independent of physical file organization.
 - Broken, ambiguous, or unresolved references must produce validation errors.
 - Token references must not create dependencies that violate the Token Architecture dependency rules.
-- Both reference mechanisms must be included in reference resolution and validation.
+- All implemented reference mechanisms must be covered by automated reference resolution and validation (currently curly-brace references; JSON Pointer `$ref` remains Planned / Not Implemented).
 - Custom reference behavior must be explicitly documented and must not silently override standard DTCG behavior.
 
 ## 7. Token Metadata
@@ -759,7 +801,8 @@ File responsibilities:
 - `themes/configurations/brand-palettes.json`: Available brand palette identifiers and their references to primitive brand palette values.
 - `themes/configurations/neutral-profiles.json`: Available neutral profile identifiers and their references to primitive neutral values.
 - `themes/themes.json`: Theme registry containing available configuration identifiers, supported combinations, and the sole authoritative default configuration (`theme.registry.default`).
-- `tokens.json`: Generated consolidated token file that serves as the distribution entry point.
+- `build/themes/<mode>-<category>-<palette>-<neutral>.json`: Generated per-combination resolved theme JSON outputs produced by `scripts/build_theme.py` (gitignored).
+- `tokens.json` *(Planned / Not Implemented)*: Future consolidated token distribution bundle; not currently generated by `scripts/build_theme.py`.
 
 Theme configuration files are authoritative configuration inputs, not independent semantic token definitions.
 
@@ -936,14 +979,14 @@ The token build process follows this sequence:
 - **Pre-resolution Structural Validation:** Check token definitions, required properties, naming conventions, duplicate keys, and basic structural requirements before resolving references.
 - **Theme Configuration Loading:** Load and validate the selected mode, brand palette, and neutral profile configurations.
 - **Theme Composition:** Combine the selected configurations using the defined token ownership and conflict-resolution rules.
-- **Reference Resolution:** Resolve curly-brace references and JSON Pointer references according to the applicable DTCG rules.
+- **Reference Resolution:** Resolve curly-brace references according to DTCG Format Module rules (currently implemented in `scripts/build_theme.py`). JSON Pointer (`$ref`) resolution is **Planned / Not Implemented**.
 - **Post-resolution Token Integrity and Type Validation:** Verify reference integrity, circular dependencies, resolved token types, type compatibility, and theme override integrity.
 - **Theme Contract Validation:** Verify that the resolved theme preserves the required semantic token paths and compatible token types.
-- **Theme Accessibility Validation:** Validate applicable color contrast requirements for every supported theme combination.
-- **Resolved Theme Generation:** Generate deterministic resolved theme outputs for supported configurations, resolving implemented component tokens (`tokens/components/*.json`) read-only against each combination's composed `theme.semantic` output into `theme.component` without modifying `theme.semantic`.
-- **Platform Transformation:** Transform validated tokens into representations compatible with their target platforms.
-- **Output Generation:** Generate platform-specific outputs from validated token data.
-- **Final Validation:** Verify generated outputs against their target platform requirements and compatibility rules.
+- **Theme Accessibility Validation:** Validate applicable color contrast requirements for every supported theme combination (`scripts/audit_theme_accessibility.py --strict`).
+- **Resolved Theme Generation:** Generate deterministic resolved JSON theme outputs in `build/themes/` for supported configurations, resolving implemented component tokens (`tokens/components/*.json`) read-only against each combination's composed `theme.semantic` output into `theme.component` without modifying `theme.semantic`.
+- **Platform Transformation *(Planned / Not Implemented)*:** Future transformation of validated JSON tokens into platform-specific outputs such as CSS Custom Properties, TypeScript, or Dart.
+- **Output Generation:** Currently generates resolved per-theme JSON files in `build/themes/` and audit reports in `build/reports/`. Platform-specific outputs and consolidated `tokens.json` are **Planned / Not Implemented**.
+- **Final Validation:** Verify generated outputs against their target requirements and compatibility rules.
 ### Pipeline Requirements
 
 - The pipeline must be modular and tool-agnostic.
@@ -1046,8 +1089,10 @@ The architecture uses the Design Tokens Community Group (DTCG) specifications as
 
 ### Specification Baseline
 
-- The DTCG Design Tokens Format Module 2025.10 is the baseline for token file structure, properties, types, groups, references, and metadata.
-- The DTCG Resolver Module 2025.10 applies when resolver document features are implemented.
+DTCG Format Module support and DTCG Resolver Module support are distinct capabilities and must not be conflated:
+
+- **DTCG Design Tokens Format Module 2025.10 (Partially Implemented Baseline):** Used by current modular JSON files and validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) for token structure (`$value`, `$type`, `$description`), group-level `$type` inheritance, basic types (`color`, `dimension`, `fontFamily`, `fontWeight`, `number`), and curly-brace token references. Composite types and JSON Pointer `$ref` are not yet implemented.
+- **DTCG Resolver Module 2025.10 (Planned / Not Implemented):** Standard DTCG resolver documents are not yet implemented. Current 120-combination theme resolution is implemented via the repository's custom registry (`tokens/themes/themes.json`) and Python builder (`scripts/build_theme.py`).
 - The architecture must distinguish DTCG requirements from internal Personal Design System conventions.
 - Internal conventions may impose stricter requirements but must not be presented as DTCG requirements.
 - Custom metadata, extensions, and implementation-specific behavior must be documented.
@@ -1070,18 +1115,24 @@ The DTCG specifications are Community Group reports and must not be described as
 
 ## 16. Implementation Boundaries
 
-This specification defines architecture and rules.
+This specification defines token architecture rules and tracks the current implementation boundary accurately.
 
-It does not yet establish:
-- Final primitive values.
-- Complete semantic token definitions.
-- Complete component token definitions.
-- Final light and dark theme mappings.
-- Production build tooling.
-- Automated validator implementation.
-- Platform-specific generated outputs.
+### Currently Implemented (MVP)
 
-These will be developed in subsequent implementation stages.
+- `160` Primitive tokens (`tokens/primitives/{color,spacing,typography}.json`).
+- `118` Semantic tokens (`tokens/semantic/{color,dimension,typography}.json`).
+- `116` Component tokens across `4` declarative component sets (`tokens/components/{button,input,select,textarea}.json`).
+- `120`-combination theme registry and deterministic JSON theme builder (`tokens/themes/` + `scripts/build_theme.py` → `build/themes/*.json`).
+- Automated validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) and strict WCAG 2.2 AA contrast auditor (`scripts/audit_theme_accessibility.py --strict`).
+
+### Planned / Not Implemented
+
+- CSS Custom Properties and multi-platform generators (CSS, TypeScript, Dart).
+- Consolidated distribution bundle (`tokens.json`).
+- JSON Pointer (`$ref`) resolution and standard DTCG Resolver Module 2025.10 resolver documents.
+- Composite DTCG token types (`shadow`, `border`, `typography`, `transition`, `gradient`) and shadow/elevation/opacity/motion/layout/breakpoint token packages.
+- Additional component token sets beyond Button, Input, Select, and Textarea.
+- Production UI framework components (token definitions are declarative visual contracts, not executable UI widgets).
 
 Implementation boundary rules:
 

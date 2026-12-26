@@ -6,9 +6,10 @@
 |---|---|
 | Document Type | Design Foundation |
 | Version | 0.1.0 |
-| Status | Draft |
-| Decision Status | Proposed Draft |
-| Related Documents | MASTER-SPECIFICATION.md, DECISION-REGISTER.md, TOKEN-REFERENCE.md, SPACING-FOUNDATION.md |
+| Status | Conceptual Foundation (Layout/Breakpoint Tokens Planned) |
+| Last Updated | 2026-12-26 |
+| Decision Status | Conceptual Guidance (Consumes Implemented `semantic.dimension.spacing.*`) |
+| Related Documents | [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md), [DECISION-REGISTER.md](../../docs/DECISION-REGISTER.md), [TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md), [SPACING-FOUNDATION.md](../spacing/SPACING-FOUNDATION.md), [RESPONSIVE-FOUNDATION.md](../responsive/RESPONSIVE-FOUNDATION.md) |
 
 ---
 
@@ -58,7 +59,7 @@ Containers control the maximum content width and horizontal alignment of page co
 | Wide | Supports dashboards and complex layouts |
 | Full Width | Uses the entire available content area |
 
-### 4.2 Initial Container Widths
+### 4.2 Conceptual Container Widths *(Aligned with `MASTER-SPECIFICATION.md` §2.4.1 — No Container JSON Tokens Yet)*
 
 | Container | Maximum Width |
 |---|---:|
@@ -68,7 +69,7 @@ Containers control the maximum content width and horizontal alignment of page co
 | Extra Wide | 1440 px |
 | Fluid | 100% |
 
-These values are initial defaults and may adapt to the medium.
+These values are conceptual starting guidelines and may adapt to content and medium. Container width tokens are **Planned / Not Implemented**.
 
 ### 4.3 Container Rules
 
@@ -343,72 +344,36 @@ Requirements:
 
 Visual order must not conflict with the underlying semantic reading order.
 
-## 14. Token Relationship
+## 14. Token Relationship & Implementation Boundary
 
-Layout values will eventually be implemented through the Design Token architecture:
+Layout design distinguishes three clear categories:
 
-Primitive → Semantic → Component.
-
-Layout-related tokens may reference:
-- Spacing tokens.
-- Breakpoint tokens.
-- Container width tokens.
-- Grid gutter tokens.
-- Column configuration tokens.
-
-This document defines human-readable layout rules and specifications.
+1. **Implemented Semantic Dimensions (Available Now in [tokens/semantic/dimension.json](../../tokens/semantic/dimension.json)):**
+   - `semantic.dimension.spacing.layout.pageGutter` (`24px`) and `semantic.dimension.spacing.layout.contentGap` (`32px`).
+   - `semantic.dimension.spacing.section.{compact, default, spacious}` (`24px`, `40px`, `48px`).
+   - `semantic.dimension.spacing.{inline, block}.*` (`4px`–`16px`) and `semantic.dimension.inset.*` (`4px`–`16px`).
+2. **Conceptual Layout Rules (This Document):**
+   - Container width guidelines (`640px`–`1440px` / `100%`), 4/8/12-column grid structures, alignment principles, and layout profiles (Standard, Dashboard, Editorial, Marketing, Presentation).
+3. **Planned / Not Implemented Layout Tokens:**
+   - Container max-width tokens, grid column-count tokens, responsive gutter tokens, and breakpoint JSON tokens do **not** exist in `tokens/`. Consuming applications implement responsive grids and containers directly using CSS/framework layout primitives.
 
 See:
-- `docs/TOKEN-REFERENCE.md`
-- `docs/MASTER-SPECIFICATION.md`
-- `foundations/spacing/SPACING-FOUNDATION.md`
+- [docs/TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md)
+- [docs/MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md)
+- [foundations/spacing/SPACING-FOUNDATION.md](../spacing/SPACING-FOUNDATION.md)
+- [foundations/responsive/RESPONSIVE-FOUNDATION.md](../responsive/RESPONSIVE-FOUNDATION.md)
 
-## 15. Validation Checklist
+## 15. Validation Status
 
-Layout validation must include:
+| Area | Classification | Status |
+|---|---|---|
+| Layout spacing tokens (`semantic.dimension.spacing.layout.*`, `section.*`) | Implemented JSON Tokens | **Implemented & Automated Validated** |
+| Container system, grid architecture, gutters, alignment, layout profiles | Conceptual Layout Guidance | **Conceptual Guidance (No JSON Tokens)** |
+| Container width, column, and breakpoint JSON tokens | Future Token Package | **Planned / Not Implemented** |
+| Responsive layout, reading order, zoom, and reflow testing | Consumer UI Verification | **Consumer UI Responsibility (Manual Pending)** |
 
-- Container width behavior.
-- Grid consistency.
-- Column alignment.
-- Gutter consistency.
-- Content width.
-- Breakpoint transitions.
-- Intermediate viewport behavior.
-- Responsive navigation.
-- Reading order.
-- Keyboard accessibility.
-- Zoom and reflow.
-- Horizontal overflow.
-- Cross-medium adaptation.
+## 16. Document Status
 
-A layout specification is not technically validated until tested in actual implementations.
-
-## 16. Validation Status
-
-| Validation Area | Status |
-|---|---|
-| Container system | Proposed Draft |
-| Grid architecture | Proposed Draft |
-| Column structure | Proposed Draft |
-| Gutter system | Proposed Draft |
-| Alignment rules | Proposed Draft |
-| Content width | Proposed Draft |
-| Breakpoint references | Proposed Draft |
-| Layout profiles | Proposed Draft |
-| Responsive behavior | Pending Validation |
-| Accessibility testing | Pending Validation |
-| Token implementation | Pending Implementation |
-
-## 17. Document Status
-
-**Document Version:** 0.1.0
-
-**Document Status:** Draft
-
-**Decision Status:** Proposed Draft
-
-**Implementation Status:** Not yet implemented as a complete layout token package.
-
-**Validation Status:** Pending technical verification.
-
-This specification is a proposed foundation and requires review before being treated as an approved system standard.
+- **Document Version:** 0.1.0
+- **Document Status:** Conceptual Foundation (Consumes Implemented `semantic.dimension.spacing.*`; Container/Grid/Breakpoint Tokens Planned)
+- **Operational Guidance for AI & Developers:** [docs/AI-AGENT-USAGE.md](../../docs/AI-AGENT-USAGE.md) §F, [docs/USAGE-AND-THEME-GUIDE.md](../../docs/USAGE-AND-THEME-GUIDE.md)

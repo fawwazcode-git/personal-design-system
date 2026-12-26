@@ -6,9 +6,10 @@
 |---|---|
 | Document Type | Design Foundation |
 | Version | 0.1.0 |
-| Status | Draft |
-| Decision Status | Proposed Draft |
-| Related Documents | MASTER-SPECIFICATION.md, COLOR-FOUNDATION.md, TYPOGRAPHY-FOUNDATION.md, SPACING-FOUNDATION.md, ACCESSIBILITY-FOUNDATION.md |
+| Status | Conceptual Foundation (Border Width & Radius Partially Tokenized) |
+| Last Updated | 2026-12-26 |
+| Decision Status | Conceptual Guidance (Partially Implemented in `semantic.dimension`) |
+| Related Documents | [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md), [COLOR-FOUNDATION.md](../color/COLOR-FOUNDATION.md), [TYPOGRAPHY-FOUNDATION.md](../typography/TYPOGRAPHY-FOUNDATION.md), [SPACING-FOUNDATION.md](../spacing/SPACING-FOUNDATION.md), [ACCESSIBILITY-FOUNDATION.md](../accessibility/ACCESSIBILITY-FOUNDATION.md), [TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md) |
 
 ---
 
@@ -53,12 +54,19 @@ Borders establish separation and component boundaries.
 
 ### 4.1 Border Width Scale
 
-| Token | Value | Usage |
+**Implemented JSON tokens** ([tokens/semantic/dimension.json](../../tokens/semantic/dimension.json)):
+- `semantic.dimension.borderWidth.none` → `0px` (`{primitive.spacing.none}`)
+- `semantic.dimension.borderWidth.default` → `2px` (`{primitive.spacing.xxs}`) — used across Button (`primary`/`secondary`), Input, Select, and Textarea v1.
+- `semantic.dimension.focus.ringWidth` and `semantic.dimension.focus.ringOffset` → `2px` (`{primitive.spacing.xxs}`).
+
+**Conceptual border width reference** *(for future extension — `1px` and `4px` are not yet tokenized in JSON)*:
+
+| Conceptual Level | Reference Value | Intended Usage |
 |---|---:|---|
-| border-none | 0 px | No visible border |
-| border-thin | 1 px | Standard component borders |
-| border-medium | 2 px | Emphasis and focus |
-| border-thick | 4 px | Strong visual emphasis |
+| None | `0px` | No visible border *(implemented as `borderWidth.none`)* |
+| Thin | `1px` | Hairline dividers *(Planned / Not Implemented as token)* |
+| Default / Medium | `2px` | Standard interactive component borders & focus rings *(implemented as `borderWidth.default`)* |
+| Thick | `4px` | Strong visual emphasis *(Planned / Not Implemented as token)* |
 
 ### 4.2 Border Rules
 
@@ -72,18 +80,20 @@ Borders establish separation and component boundaries.
 
 Border radius defines the curvature of component corners.
 
-### 5.1 Radius Scale
+### 5.1 Radius Scale *(Implemented in JSON)*
 
-| Token | Value | Usage |
-|---|---:|---|
-| radius-none | 0 px | Sharp corners |
-| radius-xs | 2 px | Subtle rounding |
-| radius-sm | 4 px | Small controls |
-| radius-md | 8 px | Standard components |
-| radius-lg | 12 px | Cards and panels |
-| radius-xl | 16 px | Large containers |
-| radius-2xl | 24 px | Prominent surfaces |
-| radius-full | 9999 px | Pills and circular elements |
+Implemented in [tokens/primitives/spacing.json](../../tokens/primitives/spacing.json) (`primitive.radius.*`, `8` tokens) and [tokens/semantic/dimension.json](../../tokens/semantic/dimension.json) (`semantic.dimension.radius.*`, `7` tokens):
+
+| Primitive (`primitive.radius.*`) | Semantic (`semantic.dimension.radius.*`) | Value | Usage |
+|---|---|---:|---|
+| `none` | `none` | `0px` | Sharp corners |
+| `xs` | `subtle` | `2px` | Subtle rounding |
+| `sm` | `small` | `4px` | Small controls |
+| `md` | `medium` | `8px` | Standard components (Button, Input, Select, Textarea v1) |
+| `lg` | `large` | `12px` | Cards and panels |
+| `xl` | `extraLarge` | `16px` | Large containers |
+| `xxl` | *(primitive only)* | `24px` | Prominent surfaces |
+| `full` | `full` | `9999px` | Pills and circular elements |
 
 ### 5.2 Radius Rules
 
@@ -93,22 +103,22 @@ Border radius defines the curvature of component corners.
 - Apply radius based on component context.
 - Do not use radius alone to communicate component meaning.
 
-## 6. Shadow System
+## 6. Shadow System *(Conceptual Guidance — Planned / Not Implemented as JSON Tokens)*
 
 Shadows communicate separation and visual depth.
 
-### 6.1 Shadow Levels
+### 6.1 Conceptual Shadow Levels
 
-| Token | Intended Usage |
+| Level | Intended Usage |
 |---|---|
-| shadow-none | Flat surfaces |
-| shadow-xs | Subtle separation |
-| shadow-sm | Small cards and controls |
-| shadow-md | Elevated cards and menus |
-| shadow-lg | Popovers and floating panels |
-| shadow-xl | Dialogs and prominent overlays |
+| None | Flat surfaces |
+| XS | Subtle separation |
+| SM | Small cards and controls |
+| MD | Elevated cards and menus |
+| LG | Popovers and floating panels |
+| XL | Dialogs and prominent overlays |
 
-Exact shadow values must be defined in the implementation token package.
+Exact shadow values (blur, spread, offset, opacity, and DTCG composite `shadow` tokens) are **Planned / Not Implemented** in `tokens/`.
 
 ### 6.2 Shadow Rules
 
@@ -118,9 +128,9 @@ Exact shadow values must be defined in the implementation token package.
 - Consider different rendering behavior across themes.
 - Do not rely on shadows alone to communicate important boundaries.
 
-## 7. Elevation System
+## 7. Elevation System *(Conceptual Guidance — Planned / Not Implemented as JSON Tokens)*
 
-Elevation represents the perceived depth relationship between interface surfaces.
+Elevation represents the perceived depth relationship between interface surfaces (aligned with [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md) §2.6).
 
 ### 7.1 Elevation Levels
 
@@ -129,7 +139,7 @@ Elevation represents the perceived depth relationship between interface surfaces
 | Level 0 | Base background |
 | Level 1 | Standard surface |
 | Level 2 | Raised card |
-| Level 3 | Floating component |
+| Level 3 | Floating component / dropdown |
 | Level 4 | Modal or dialog |
 | Level 5 | Highest-priority overlay |
 
@@ -141,21 +151,21 @@ Elevation represents the perceived depth relationship between interface surfaces
 - Use elevation consistently across related components.
 - Do not use visual elevation as a replacement for logical interaction hierarchy.
 
-## 8. Opacity System
+## 8. Opacity System *(Conceptual Guidance — Planned / Not Implemented as JSON Tokens)*
 
-Opacity controls the transparency of visual elements.
+Opacity controls the transparency of visual elements. No opacity tokens currently exist in `tokens/`.
 
-### 8.1 Opacity Reference
+### 8.1 Conceptual Opacity Reference
 
-| Token | Value |
+| Level | Value |
 |---|---:|
-| opacity-0 | 0% |
-| opacity-10 | 10% |
-| opacity-20 | 20% |
-| opacity-40 | 40% |
-| opacity-60 | 60% |
-| opacity-80 | 80% |
-| opacity-100 | 100% |
+| 0 | 0% |
+| 10 | 10% |
+| 20 | 20% |
+| 40 | 40% |
+| 60 | 60% |
+| 80 | 80% |
+| 100 | 100% |
 
 ### 8.2 Opacity Rules
 
@@ -351,55 +361,19 @@ Requirements:
 
 See `foundations/accessibility/ACCESSIBILITY-FOUNDATION.md`.
 
-## 18. Token Relationship
+## 18. Token Relationship & Implementation Status
 
-Visual effects will eventually be implemented through the Design Token architecture:
+Visual effects are split clearly between **Implemented JSON tokens** and **Planned / Not Implemented conceptual categories**:
 
-Primitive → Semantic → Component.
+| Area | Status | Authoritative Source / Notes |
+|---|---|---|
+| Border Radius (`primitive.radius` 8, `semantic.dimension.radius` 7) | **Implemented & Automated Validated** | `tokens/primitives/spacing.json`, `tokens/semantic/dimension.json` |
+| Border Width (`semantic.dimension.borderWidth.{none, default}`) | **Implemented & Automated Validated** | `tokens/semantic/dimension.json` (`0px`, `2px`) |
+| Focus Ring & Offset Dimensions + Colors | **Implemented & Automated Validated** | `tokens/semantic/dimension.json`, `tokens/semantic/color.json`, `audit_theme_accessibility.py --strict` |
+| Shadow, Elevation, Opacity, Overlay, Gradient, Blur, Motion | **Planned / Not Implemented** | Conceptual consumer guidance only; no JSON tokens exist yet |
 
-Potential token groups include:
+## 19. Document Status
 
-- Border Width.
-- Border Radius.
-- Shadow.
-- Elevation.
-- Opacity.
-- Overlay.
-- Gradient.
-- Blur.
-- Transition.
-
-Exact implementation values must be reviewed before inclusion in the token package.
-
-## 19. Validation Checklist
-
-| Validation Area | Status |
-|---|---|
-| Border system | Proposed Draft |
-| Border radius | Proposed Draft |
-| Shadow system | Proposed Draft |
-| Elevation | Proposed Draft |
-| Opacity | Proposed Draft |
-| Overlay system | Proposed Draft |
-| Gradient system | Proposed Draft |
-| Blur effects | Proposed Draft |
-| Focus treatments | Proposed Draft |
-| Motion effects | Proposed Draft |
-| Theme adaptation | Pending Validation |
-| Performance | Pending Validation |
-| Accessibility | Pending Validation |
-| Token implementation | Pending Implementation |
-
-## 20. Document Status
-
-**Document Version:** 0.1.0
-
-**Document Status:** Draft
-
-**Decision Status:** Proposed Draft
-
-**Implementation Status:** Not yet implemented as a complete visual effects token package.
-
-**Validation Status:** Pending technical verification.
-
-This document establishes the initial visual effects foundation and requires review before approval.
+- **Document Version:** 0.1.0
+- **Status:** Conceptual Foundation (Border Width, Radius & Focus Indicators Tokenized; Shadow/Opacity/Overlay/Motion Planned)
+- **Authoritative Token Reference:** [docs/TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md)

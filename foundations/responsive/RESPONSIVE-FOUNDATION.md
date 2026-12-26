@@ -6,9 +6,10 @@
 |---|---|
 | Document Type | Design Foundation |
 | Version | 0.1.0 |
-| Status | Draft |
-| Decision Status | Proposed Draft |
-| Related Documents | MASTER-SPECIFICATION.md, TOKEN-REFERENCE.md, SPACING-FOUNDATION.md, LAYOUT-GRID-FOUNDATION.md |
+| Status | Conceptual Foundation (Consumer Runtime Behavior; Breakpoint Tokens Planned) |
+| Last Updated | 2026-12-26 |
+| Decision Status | Conceptual Guidance (Aligned with `LAYOUT-GRID-FOUNDATION.md`) |
+| Related Documents | [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md), [TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md), [SPACING-FOUNDATION.md](../spacing/SPACING-FOUNDATION.md), [LAYOUT-GRID-FOUNDATION.md](../layout-grid/LAYOUT-GRID-FOUNDATION.md), [AI-AGENT-USAGE.md](../../docs/AI-AGENT-USAGE.md) |
 
 ---
 
@@ -45,9 +46,9 @@ The responsive system consists of:
 9. Interaction Adaptation.
 10. Accessibility Validation.
 
-## 4. Viewport Categories
+## 4. Viewport Categories *(Conceptual Starting References — Aligned with `LAYOUT-GRID-FOUNDATION.md` & `MASTER-SPECIFICATION.md`)*
 
-The system uses the following initial viewport categories.
+The system uses the following initial content-driven viewport categories. Breakpoint values are **conceptual consumer guidance** and are **not yet tokenized** in `tokens/`:
 
 | Category | Width |
 |---|---:|
@@ -56,7 +57,7 @@ The system uses the following initial viewport categories.
 | Large | 1024–1279 px |
 | Extra Large | 1280 px and above |
 
-These values align with the initial references in Layout & Grid Foundation.
+These values align with [LAYOUT-GRID-FOUNDATION.md](../layout-grid/LAYOUT-GRID-FOUNDATION.md) §9.1 and [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md) §2.4.5.
 
 They are not strict device classifications. Actual breakpoints should be determined by content requirements.
 
@@ -354,33 +355,20 @@ Every responsive implementation should be tested across:
 
 Testing must focus on actual content behavior, not only predefined viewport presets.
 
-## 17. Validation Checklist
+## 17. Repository Tokens vs. Consumer Responsive Responsibility
 
-| Validation Area | Status |
+Responsive behavior is primarily a **consumer application runtime responsibility**, supported by static semantic and component tokens from this repository:
+
+| Capability | Owner / Status |
 |---|---|
-| Viewport categories | Proposed Draft |
-| Breakpoint rules | Proposed Draft |
-| Fluid sizing | Proposed Draft |
-| Container adaptation | Proposed Draft |
-| Grid adaptation | Proposed Draft |
-| Component adaptation | Proposed Draft |
-| Typography adaptation | Proposed Draft |
-| Spacing adaptation | Proposed Draft |
-| Interaction adaptation | Proposed Draft |
-| Image and media adaptation | Proposed Draft |
-| Accessibility testing | Pending Validation |
-| Cross-medium testing | Pending Validation |
+| Static spacing, inset, radius, typography, and color tokens (`394` source tokens across `120` themes) | **Implemented in Repository** (`tokens/`, `build/themes/*.json`) |
+| Media queries, container queries, fluid sizing (`clamp()`), grid/navigation/table adaptation | **Consumer Application Runtime** |
+| OS `prefers-color-scheme` (`System` mode) switching between `light` and `dark` built theme JSONs | **Consumer Application Runtime** |
+| Breakpoint, container-width, and fluid responsive JSON token packages | **Planned / Not Implemented** |
+| Multi-viewport, zoom (`200%`/`400%`), reflow (`320px`), touch, and overflow testing | **Consumer Application QA (Manual Pending)** |
 
 ## 18. Document Status
 
-**Document Version:** 0.1.0
-
-**Document Status:** Draft
-
-**Decision Status:** Proposed Draft
-
-**Implementation Status:** Not yet implemented.
-
-**Validation Status:** Pending technical verification.
-
-This specification defines the initial responsive foundation and requires review before approval.
+- **Document Version:** 0.1.0
+- **Document Status:** Conceptual Foundation (Consumer Runtime Behavior; Breakpoint Tokens Planned)
+- **Related Operational Guides:** [docs/USAGE-AND-THEME-GUIDE.md](../../docs/USAGE-AND-THEME-GUIDE.md), [docs/AI-AGENT-USAGE.md](../../docs/AI-AGENT-USAGE.md) §F

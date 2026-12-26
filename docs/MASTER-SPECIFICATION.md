@@ -5,13 +5,14 @@
 |---|---|
 | Document Type | Master Specification |
 | Version | 0.1.0 |
-| Status | Draft |
+| Status | Active Conceptual Specification (MVP Token Layer Implemented) |
+| Last Updated | 2026-12-26 |
 | Design Direction | Modern Minimalist |
 | Design Approach | Adaptive |
 | Color Approach | Balanced |
 | Scope | Multi-Medium Design System |
-| Primary Users | Human Designers & AI Agents |
-| Source of Truth | GitHub Repository (after publication) |
+| Primary Users | Human Designers, Developers & AI Agents |
+| Source of Truth | GitHub Repository (`tokens/` modular JSON for implemented token values) |
 
 ---
 
@@ -19,35 +20,35 @@
 
 ## 1.1 Purpose
 
-Personal Design System adalah sistem desain yang dapat digunakan kembali untuk menghasilkan desain yang konsisten, adaptif, mudah dipelihara, dan berkualitas.
+Personal Design System is a reusable design system built to produce consistent, adaptive, maintainable, and accessible designs across digital and visual media.
 
-Sistem ini dirancang untuk membantu manusia dan AI menghasilkan:
-- Website dan web application.
-- Dashboard dan SaaS.
-- Presentation.
+It is designed to help human creators and AI agents build:
+- Websites and web applications.
+- Dashboards and SaaS interfaces.
+- Presentations.
 - Documents.
-- Branding dan visual identity.
-- Data visualization.
+- Branding and visual identity systems.
+- Data visualizations.
 - Creative digital projects.
 
 ## 1.2 Core Design Direction
 
 **Modern Minimalist**
-- Mengutamakan kejelasan dan struktur.
-- Menggunakan elemen visual secara terukur.
-- Menghindari dekorasi yang tidak memiliki tujuan.
-- Mempertahankan kualitas visual dan fungsional.
+- Prioritizes clarity and structural legibility.
+- Uses visual elements purposefully.
+- Avoids decoration without functional intent.
+- Preserves both visual and functional quality.
 
 **Balanced Color Approach**
-- Neutral colors menjadi dasar.
-- Primary colors membangun identitas.
-- Secondary dan accent colors mendukung hierarki.
-- Semantic colors mempertahankan makna fungsional.
+- Neutral colors establish the visual foundation.
+- Primary colors establish brand identity.
+- Secondary and accent colors support visual hierarchy.
+- Semantic colors preserve consistent functional meaning independently of brand choice.
 
 **Adaptive Design Approach**
-- Sistem menyesuaikan konteks proyek.
-- Tidak semua proyek harus terlihat sama.
-- Prinsip dan kualitas tetap konsisten meskipun implementasi berbeda.
+- Adapts to project context, density, and brand character.
+- Avoids forcing every project to look identical.
+- Preserves core accessibility and quality constraints across variations.
 
 ## 1.3 Core Principles
 
@@ -61,195 +62,88 @@ Sistem ini dirancang untuk membantu manusia dan AI menghasilkan:
 
 ## 1.4 System Scope
 
-Sistem memiliki delapan lapisan utama:
+The conceptual system spans eight layers (with current MVP implementation status noted):
 
-1. Core Foundation.
-2. Design Tokens.
-3. Component System.
-4. Design Profiles.
-5. Medium-Specific Architecture.
-6. Governance & AI Rules.
-7. Validation & QA.
-8. AI Skill.
+1. Core Foundations *(conceptual specifications under `foundations/`, partially tokenized)*.
+2. Design Tokens *(**Implemented MVP:** 394 source tokens + 120-combination JSON theme builder)*.
+3. Component System *(**Partially Implemented:** 4 declarative component token sets — Button, Input, Select, Textarea; runtime UI libraries are Planned / Not Implemented)*.
+4. Design Profiles *(conceptual guidance in Part 4)*.
+5. Medium-Specific Architecture *(conceptual guidance in Part 5)*.
+6. Governance & AI Rules *(conceptual rules in Part 6 + operational agent guide in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
+7. Validation & QA *(**Partially Implemented:** automated token validators + strict WCAG 2.2 AA contrast audit across 120 themes; manual UI/browser QA remains consumer responsibility)*.
+8. AI Skill *(**Planned / Not Implemented:** `SKILL.md` not yet created; operational agent instructions live in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
 
 ---
 
 # PART 2 — CORE FOUNDATIONS
 
+> **Source of Truth Note:** Exact implemented token paths, HEX values, dimensions, and typography values live in the authoritative JSON files under `tokens/` and are summarized in [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) and [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md). Part 2 establishes conceptual rules and architectural structure without duplicating exhaustive raw token tables.
+
 ## 2.1 Color Foundation
 
 ### 2.1.1 Color Architecture
 
-Sistem warna menggunakan pendekatan Multi-Palette Design System.
+The color system uses a Multi-Palette Design System approach.
 
-AI memilih palette berdasarkan:
+Designers and AI agents select a palette based on:
 - Brand identity.
 - Target audience.
-- Industry dan project context.
+- Industry and project context.
 - Project objectives.
-- Visual character dan mood.
+- Visual character and mood.
 - Accessibility requirements.
 
-Industry tidak boleh menjadi satu-satunya dasar pemilihan palette.
+Industry category must never be the sole criterion for palette selection.
 
-### 2.1.2 Palette Collections
+### 2.1.2 Palette Collections (`20` Palettes across `6` Categories — Implemented)
 
-Setiap palette memiliki tiga peran utama:
-- Primary.
-- Secondary.
-- Accent.
+Each brand palette defines three roles (`primary`, `secondary`, `accent`) in `tokens/primitives/color.json` (`60` tokens total) and is registered in `tokens/themes/themes.json`:
 
-Neutral colors dikelola secara terpisah.
+- `technologyCorporate` (3): `corporateBlue`, `cyberTech`, `modernSaas`
+- `natureSustainability` (3): `forestGreen`, `freshOrganic`, `earthyNatural`
+- `luxuryPremium` (3): `classicLuxury`, `modernLuxury`, `softLuxury`
+- `foodBeverage` (4): `coffeeWarm`, `freshNatural`, `modernPlayful`, `artisanRustic`
+- `creativeDigital` (3): `digitalViolet`, `vibrantCreative`, `modernGradient`
+- `minimalEditorial` (4): `pureMinimal`, `editorialClassic`, `warmMinimal`, `monochrome`
 
-#### Technology & Corporate
+Neutral colors are managed independently. For exact sRGB and HEX values, see [tokens/primitives/color.json](../tokens/primitives/color.json) and [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §3.1.
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Corporate Blue | #142B4A | #2563EB | #06B6D4 |
-| Cyber Tech | #0B1120 | #1D4ED8 | #22D3EE |
-| Modern SaaS | #334155 | #3B82F6 | #38BDF8 |
+### 2.1.3 Neutral Color Profiles (`3` Profiles × `12` Steps — Implemented)
 
-#### Nature & Sustainability
+Three neutral profiles are implemented in [tokens/primitives/color.json](../tokens/primitives/color.json) (`36` tokens total):
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Forest Green | #183A2D | #3F7652 | #A3B18A |
-| Fresh Organic | #52796F | #84A98C | #E9C46A |
-| Earthy Natural | #606C38 | #A68A64 | #DDA15E |
+- `pureNeutral`
+- `coolNeutral`
+- `warmNeutral`
 
-#### Luxury & Premium
+Each profile provides **12 steps** (`neutral950`, `neutral900`, `neutral800`, `neutral700`, `neutral600`, `neutral500`, `neutral400`, `neutral300`, `neutral200`, `neutral100`, `neutral50`, `white`), including `neutral800`, `neutral600`, and `neutral400` added to satisfy WCAG 2.2 AA contrast across Light and Dark modes. Exact HEX values are maintained in [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §3.2.
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Classic Luxury | #171717 | #C5A46D | #F5F0E8 |
-| Modern Luxury | #292524 | #A8A29E | #D6C5A5 |
-| Soft Luxury | #6B5B50 | #B8A99A | #F1E9DC |
+### 2.1.4 Semantic Status Colors (`20` Primitive + `16` Semantic Tokens — Implemented)
 
-#### Food & Beverage
+Four independent status families (`green` → `success`, `red` → `error`, `amber` → `warning`, `blue` → `info`) each define five primitive scales (`scale50`, `scale200`, `scale400`, `scale600`, `scale800`) mapped to four semantic roles:
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Coffee & Warm | #5C4033 | #C4A484 | #D97745 |
-| Fresh & Natural | #52796F | #CAD2C5 | #E9C46A |
-| Modern & Playful | #F26B5B | #F4A261 | #264653 |
-| Artisan & Rustic | #9C4A32 | #B08968 | #E6CCB2 |
+- `default` (`scale600`; dark `info.default` overrides to `blue.scale400`)
+- `background` (`scale50`)
+- `foreground` (`scale800`)
+- `border` (`scale400` — calibrated for WCAG 3:1 non-text contrast)
 
-#### Creative & Digital
+Status colors retain their functional meaning independently of the selected brand palette. See [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §3.3 and §6 for exact HEX values.
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Digital Violet | #312E81 | #6366F1 | #A78BFA |
-| Vibrant Creative | #E63946 | #F4A261 | #6A4C93 |
-| Modern Gradient | #2563EB | #7C3AED | #06B6D4 |
+### 2.1.5 Semantic Text, Surface, Border, Focus & Action Roles (`70` Semantic Color Tokens — Implemented)
 
-#### Minimal & Editorial
+Implemented `camelCase` semantic color namespaces in [tokens/semantic/color.json](../tokens/semantic/color.json):
 
-| Palette | Primary | Secondary | Accent |
-|---|---|---|---|
-| Pure Minimal | #171717 | #737373 | #D4D4D4 |
-| Editorial Classic | #292524 | #A8A29E | #B08968 |
-| Warm Minimal | #57534E | #A8A29E | #D6C5B5 |
-| Monochrome | #000000 | #666666 | #FFFFFF |
+- `semantic.color.text` (`6`): `primary`, `secondary`, `tertiary`, `inverse`, `disabled`, `error`.
+  - `semantic.color.text.error` (`red.scale800` Light / `red.scale200` Dark) is dedicated to error text on neutral surfaces, kept distinct from `semantic.color.error.foreground` (reserved for text on `error.background`).
+  - Conceptual `text-link` is **not implemented** in v1 JSON.
+- `semantic.color.surface` (`5`): `canvas`, `default`, `subtle`, `muted`, `inverse`.
+- `semantic.color.border` (`4`): `default`, `subtle`, `strong`, `disabled`.
+  - Focus indicators live in `semantic.color.focus.{ring, offset}` (`2` tokens), and error borders live in `semantic.color.error.border`, rather than legacy kebab-case `border-focus` / `border-error`.
+- `semantic.color.action` (`37`): `primary` (`10`), `secondary` (`10`), `tertiary` (`7`), `destructive` (`10`), bound to the active brand palette and mode mappings during theme composition.
 
-### 2.1.3 Neutral Color Profiles
+Exact Light and Dark mappings are maintained in [tokens/themes/modes/light.json](../tokens/themes/modes/light.json), [tokens/themes/modes/dark.json](../tokens/themes/modes/dark.json), and [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §6.
 
-**Pure Neutral**
-- 950: #0A0A0A
-- 900: #171717
-- 700: #404040
-- 500: #737373
-- 300: #D4D4D4
-- 200: #E5E5E5
-- 100: #F5F5F5
-- 50: #FAFAFA
-- White: #FFFFFF
-
-**Cool Neutral**
-- 950: #0B1120
-- 900: #111827
-- 700: #374151
-- 500: #6B7280
-- 300: #CBD5E1
-- 200: #E2E8F0
-- 100: #F1F5F9
-- 50: #F8FAFC
-- White: #FFFFFF
-
-**Warm Neutral**
-- 950: #1C1917
-- 900: #292524
-- 700: #57534E
-- 500: #78716C
-- 300: #D6D3D1
-- 200: #E7E5E4
-- 100: #F5F5F4
-- 50: #FAFAF9
-- White: #FFFFFF
-
-### 2.1.4 Semantic Colors
-
-| Category | Default | Background | Foreground | Border |
-|---|---|---|---|---|
-| Success | #15803D | #F0FDF4 | #166534 | #BBF7D0 |
-| Error | #DC2626 | #FEF2F2 | #991B1B | #FECACA |
-| Warning | #D97706 | #FFFBEB | #92400E | #FDE68A |
-| Info | #2563EB | #EFF6FF | #1E40AF | #BFDBFE |
-
-Semantic colors retain their meaning independently of the selected brand palette.
-
-### 2.1.5 Text Color Tokens
-
-Tokens:
-- text-primary
-- text-secondary
-- text-tertiary
-- text-disabled
-- text-inverse
-- text-link
-
-Light mode:
-
-| Profile | Primary | Secondary | Tertiary | Disabled | Inverse | Link |
-|---|---|---|---|---|---|---|
-| Pure | #171717 | #404040 | #737373 | #A3A3A3 | #FFFFFF | #2563EB |
-| Cool | #111827 | #374151 | #6B7280 | #9CA3AF | #FFFFFF | #2563EB |
-| Warm | #292524 | #57534E | #78716C | #A8A29E | #FFFFFF | #2563EB |
-
-Dark mode:
-
-| Profile | Primary | Secondary | Tertiary | Disabled | Inverse | Link |
-|---|---|---|---|---|---|---|
-| Pure | #FAFAFA | #D4D4D4 | #A3A3A3 | #737373 | #171717 | #60A5FA |
-| Cool | #F9FAFB | #D1D5DB | #9CA3AF | #6B7280 | #111827 | #60A5FA |
-| Warm | #FAFAF9 | #D6D3D1 | #A8A29E | #78716C | #292524 | #60A5FA |
-
-### 2.1.6 Border Color Tokens
-
-Tokens:
-- border-default
-- border-subtle
-- border-strong
-- border-focus
-- border-disabled
-- border-error
-
-Light mode:
-
-| Profile | Default | Subtle | Strong | Focus | Disabled | Error |
-|---|---|---|---|---|---|---|
-| Pure | #D4D4D4 | #E5E5E5 | #A3A3A3 | #2563EB | #E5E5E5 | #DC2626 |
-| Cool | #CBD5E1 | #E2E8F0 | #94A3B8 | #2563EB | #E2E8F0 | #DC2626 |
-| Warm | #D6D3D1 | #E7E5E4 | #A8A29E | #2563EB | #E7E5E4 | #DC2626 |
-
-Dark mode:
-
-| Profile | Default | Subtle | Strong | Focus | Disabled | Error |
-|---|---|---|---|---|---|---|
-| Pure | #404040 | #262626 | #737373 | #60A5FA | #262626 | #F87171 |
-| Cool | #374151 | #1F2937 | #6B7280 | #60A5FA | #1F2937 | #F87171 |
-| Warm | #57534E | #44403C | #78716C | #60A5FA | #44403C | #F87171 |
-
-### 2.1.7 Color Usage Rules
+### 2.1.6 Color Usage Rules
 
 Hierarchy:
 1. Neutral.
@@ -262,106 +156,41 @@ The 60–30–10 rule is a flexible heuristic, not a mandatory formula.
 
 Semantic colors must not be used merely for decoration.
 
-WCAG AA baseline:
+WCAG 2.2 AA baseline:
 - Normal text: 4.5:1.
 - Large text: 3:1.
-- Meaningful UI components and indicators: 3:1.
+- Meaningful UI components, boundaries, and focus indicators: 3:1.
 
 Color alone must not communicate essential information.
 
-### 2.1.8 Dark & Light Mode
+### 2.1.7 Dark & Light Mode
 
-Supported modes:
-- Light.
-- Dark.
-- System.
+- **Implemented static theme modes (`2`):** `light` and `dark`, combined with `20` brand palettes and `3` neutral profiles (`120` theme combinations) in [scripts/build_theme.py](../scripts/build_theme.py).
+- **Consumer runtime `System` mode (Planned / Consumer Responsibility):** Detecting OS `prefers-color-scheme` and switching between generated `light` and `dark` theme outputs is handled by the consuming application, not as a static build output.
 
-The same semantic token names are retained across modes, while their mapped values change.
+The same semantic token paths are preserved across modes while their mapped values change. Dark mode must never be treated as a naive inversion of light mode.
 
-System mode follows the operating system preference. Explicit user selection takes priority.
+### 2.1.8 Color Accessibility Validation
 
-Dark mode must not be treated as a simple inversion of light mode.
-
-### 2.1.9 Color Accessibility Validation
-
-All supported combinations must be checked:
-- Palette.
-- Neutral profile.
-- Semantic mapping.
-- Light and Dark modes.
-- Text and background combinations.
-- UI component boundaries.
-- Focus indicators.
-
-Failing values must be corrected before implementation is considered validated.
+All `120` supported theme combinations are automatically audited by [scripts/audit_theme_accessibility.py](../scripts/audit_theme_accessibility.py) (`--strict`): `14,880` total contrast pairs (`10,920` required pairs, `3,960` exempt informational pairs), with `120/120` themes passing and `0` required failures. Automated token contrast checks do not replace manual browser and assistive-technology accessibility testing in consumer applications.
 
 ---
 
 ## 2.2 Typography Foundation
 
-### 2.2.1 Font Families
+### 2.2.1 Implemented Typography Tokens (`23` Primitive + `22` Semantic Tokens)
 
-| Font | Role | Fallback |
-|---|---|---|
-| Inter | General UI | Arial |
-| Manrope | Modern & Expressive | Arial |
-| Plus Jakarta Sans | Friendly & Modern | Arial |
-| Lora | Editorial Serif | Georgia |
-| Playfair Display | Display Serif | Georgia |
-| JetBrains Mono | Technical | Consolas |
+The v1 JSON implementation ([tokens/primitives/typography.json](../tokens/primitives/typography.json) and [tokens/semantic/typography.json](../tokens/semantic/typography.json)) provides:
 
-Font availability, licensing, and embedding must be checked for each implementation.
+- **Font families (`3` stacks):** `sans` (`Inter`, `Arial`, `sans-serif`), `serif` (`Georgia`, `Times New Roman`, `serif`), `mono` (`SFMono-Regular`, `Consolas`, `Liberation Mono`, `monospace`), mapped to `semantic.typography.fontFamily.{body, heading, code}`.
+- **Font weights (`4` levels):** `regular` (`400`), `medium` (`500`), `semibold` (`600`), `bold` (`700`). *(ExtraBold `800` and additional conceptual font families such as Manrope, Plus Jakarta Sans, Lora, Playfair Display, and JetBrains Mono remain conceptual guidance — Planned / Not Implemented in JSON.)*
+- **Font sizes (`9` primitive / `8` semantic, `rem` units):** `0.75rem` (`xs` / `caption`) through `3rem` (`xxxxxl`), with `body` = `1rem` (`md`) and `display` = `2.25rem` (`xxxxl`).
+- **Line heights (`4` unitless ratios):** `tight` (`1.2`), `snug` (`1.35`), `normal` (`1.5`), `relaxed` (`1.65`), mapped to `compact`, `heading`, `body`, `relaxed`.
+- **Letter spacing (`3` values, `rem` units):** `tight` (`-0.025rem`), `normal` (`0rem`), `wide` (`0.025rem`).
 
-### 2.2.2 Typography Scale v0.2
+See [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §5 and §8 for complete mappings.
 
-| Level | Default Size |
-|---|---:|
-| Display | 48 px |
-| H1 | 36 px |
-| H2 | 30 px |
-| H3 | 24 px |
-| H4 | 20 px |
-| Body Large | 18 px |
-| Body | 16 px |
-| Body Small | 14 px |
-| Caption | 12 px |
-
-Sizes are flexible defaults. Display may increase to 56–72 px when justified.
-
-### 2.2.3 Font Weights
-
-- Regular: 400.
-- Medium: 500.
-- SemiBold: 600.
-- Bold: 700.
-- ExtraBold: 800.
-
-### 2.2.4 Line Height
-
-| Text Type | Line Height |
-|---|---:|
-| Display | 1.1 |
-| Heading | 1.2 |
-| Body Large | 1.6 |
-| Body | 1.5 |
-| Body Small | 1.5 |
-| Caption | 1.4 |
-
-### 2.2.5 Letter Spacing
-
-| Text Type | Letter Spacing |
-|---|---:|
-| Display | -0.03em |
-| H1–H2 | -0.02em |
-| H3–H4 | -0.01em |
-| Body | 0em |
-| Body Small | 0em |
-| Caption | +0.01em |
-| Label / Overline | +0.05em |
-
-Values may adapt to font characteristics and medium.
-
-### 2.2.6 Font Pairing Rules
+### 2.2.2 Font Pairing Rules
 
 - One font family is the default when sufficient.
 - Two primary families may be used when hierarchy or identity requires.
@@ -369,9 +198,9 @@ Values may adapt to font characteristics and medium.
 - Monospace may be added for technical content.
 - Avoid unnecessary font combinations.
 
-### 2.2.7 Typography Accessibility
+### 2.2.3 Typography Accessibility
 
-- Maintain relevant WCAG contrast.
+- Maintain relevant WCAG 2.2 AA contrast.
 - Use readable sizes.
 - Maintain logical heading hierarchy.
 - Provide comfortable line length and line height.
@@ -383,79 +212,37 @@ Values may adapt to font characteristics and medium.
 
 ## 2.3 Spacing Foundation
 
-### 2.3.1 Spacing Scale v0.2
+### 2.3.1 Implemented Spacing & Semantic Dimension Tokens (`21` Primitive + `26` Semantic)
 
-| Token | Value |
-|---|---:|
-| 4XS | 2 px |
-| 3XS | 4 px |
-| 2XS | 8 px |
-| XS | 12 px |
-| SM | 16 px |
-| MD | 24 px |
-| LG | 32 px |
-| XL | 48 px |
-| 2XL | 64 px |
-| 3XL | 96 px |
+Base principle: multiples of `4px`, with a `2px` (`xxs`) increment for fine structural adjustments such as borders and focus rings.
 
-Base principle: multiples of 4 px, with 2 px available for extra-small adjustments.
+- **Implemented `primitive.spacing` (`13` tokens in `tokens/primitives/spacing.json`):** `none` (`0px`), `xxs` (`2px`), `xs` (`4px`), `sm` (`8px`), `md` (`12px`), `lg` (`16px`), `xl` (`24px`), `xxl` (`32px`), `xxxl` (`40px`), `xxxxl` (`48px`), `xxxxxl` (`64px`), `xxxxxxl` (`80px`), `xxxxxxxl` (`96px`).
+- **Implemented `semantic.dimension` (`26` tokens in `tokens/semantic/dimension.json`):** `spacing.{inline, block, section, layout}` (`11`), `radius` (`7`), `inset.{compact, default, comfortable, spacious}` (`4`), `borderWidth.{none, default}` (`2`), and `focus.{ringWidth, ringOffset}` (`2`).
 
-Custom values are permitted when justified.
+See [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) §4 and §7 for exact mappings.
 
-### 2.3.2 Spacing Application
+### 2.3.2 Conceptual Spacing & Responsive Guidelines
 
-Suggested component padding:
+Component padding and responsive spacing adapt to density and content (see [foundations/spacing/SPACING-FOUNDATION.md](../foundations/spacing/SPACING-FOUNDATION.md)):
 
-| Component | Suggested Padding |
-|---|---|
-| Small Button | 8–12 px vertical, 12–16 px horizontal |
-| Medium Button | 12 px vertical, 20–24 px horizontal |
-| Large Button | 16 px vertical, 24–32 px horizontal |
-| Small Card | 16 px |
-| Medium Card | 24 px |
-| Large Card | 32 px |
-| Input Field | 12–16 px |
-
-Suggested component gaps:
-- Icon–text: 8 px.
-- Label–input: 8 px.
-- Heading–description: 8–12 px.
-- Form inputs: 16–24 px.
-- Card gap: 16–24 px.
-- Section gap: 48–96 px.
-
-### 2.3.3 Responsive Spacing
-
-| Element | Mobile | Tablet | Desktop |
-|---|---:|---:|---:|
-| Page Padding | 16 px | 24 px | 32 px |
-| Card Padding | 16 px | 20 px | 24 px |
-| Section Gap | 32–48 px | 40–64 px | 48–96 px |
-| Component Gap | 12–16 px | 16–20 px | 16–24 px |
-
-Spacing adapts to density and content. Not every dimension must scale proportionally.
+- Implemented v1 component insets use `semantic.dimension.inset.*` (`default = 8px`, `comfortable = 12px`, `spacious = 16px`), with Input/Select using `12px × 8px`, Textarea using `12px × 12px`, and Button using `16px × 8px`.
+- Responsive page padding, card spacing, and section-gap scales (`Mobile` / `Tablet` / `Desktop`) remain conceptual layout guidelines (not tokenized as responsive breakpoint tokens).
 
 ---
 
-## 2.4 Layout & Grid Foundation
+## 2.4 Layout & Grid Foundation *(Conceptual Guidance — No Layout/Breakpoint JSON Tokens Implemented)*
 
-### 2.4.1 Container Width
+### 2.4.1 Container Width (Aligned with `LAYOUT-GRID-FOUNDATION.md`)
 
 | Container | Maximum Width |
 |---|---:|
 | Narrow | 640 px |
-| Medium | 768 px |
-| Wide | 1024 px |
-| Extra Wide | 1280 px |
-| Full Width | 1440 px or more |
+| Standard | 960 px |
+| Wide | 1200 px |
+| Extra Wide | 1440 px |
+| Fluid | 100% |
 
-Page padding:
-- Mobile: 16 px.
-- Tablet: 24 px.
-- Laptop: 32 px.
-- Large Desktop: 40–48 px.
-
-Content width depends on content type, density, columns, viewport, and user goals.
+Page padding reference defaults: Mobile `16px`, Tablet `24px`, Laptop `32px`, Large Desktop `40–48px`. Content width depends on content type, density, columns, viewport, and user goals.
 
 ### 2.4.2 Grid Structure
 
@@ -464,193 +251,70 @@ Web defaults:
 - Tablet: 8 columns.
 - Desktop: 12 columns.
 
-Common divisions:
-- 12/12.
-- 6/6.
-- 8/4.
-- 4/4/4.
-- 7/5.
-- Dashboard 3/6/3.
-
-Grid is a structural tool, not a rigid restriction.
+Common divisions: `12/12`, `6/6`, `8/4`, `4/4/4`, `7/5`, Dashboard `3/6/3`. Grid is a structural tool, not a rigid restriction.
 
 ### 2.4.3 Column & Row Gutter
 
-Baseline column gutter:
-- Mobile: 16 px.
-- Tablet: 20 px.
-- Laptop: 24 px.
-- Large Desktop: 32 px.
-
-Gutter follows layout density and structure. Nested grids and dense dashboards may use smaller values.
+Baseline column gutter: Mobile `16px`, Tablet `20px`, Laptop `24px`, Large Desktop `32px`. Gutter follows layout density and structure; nested grids and dense dashboards may use smaller values.
 
 ### 2.4.4 Alignment
 
-Horizontal:
-- Left.
-- Center.
-- Right.
-- Justify.
-
-Vertical:
-- Top.
-- Center.
-- Bottom.
-
-Text alignment defaults to left. Center and justify are used when context supports them.
-
-Alignment creates clarity, not merely symmetry.
+Horizontal: Left, Center, Right, Justify. Vertical: Top, Center, Bottom. Text alignment defaults to left; center and justify are used when context supports them. Alignment creates clarity, not merely symmetry.
 
 ### 2.4.5 Responsive Layout
 
-Starting breakpoints:
-- Mobile: below 640 px.
-- Tablet: 640–1023 px.
-- Desktop: 1024 px and above.
-- Wide Desktop: 1280 px and above.
+Starting content-driven viewport categories (aligned with `LAYOUT-GRID-FOUNDATION.md` and `RESPONSIVE-FOUNDATION.md`):
+- Small (Mobile): below 640 px.
+- Medium (Tablet): 640–1023 px.
+- Large (Desktop): 1024–1279 px.
+- Extra Large (Wide Desktop): 1280 px and above.
 
-Breakpoints are content-driven defaults, not mandatory device labels.
-
-Responsive rules:
-- Preserve essential functionality.
-- Adapt navigation and component arrangement.
-- Avoid unintended overflow.
-- Maintain hierarchy.
-- Test intermediate viewport widths.
+Breakpoints are content-driven starting references, not rigid device labels. Responsive design must preserve functionality, avoid unintended overflow, maintain hierarchy, and be tested across intermediate viewport widths.
 
 ### 2.4.6 Responsive Testing
 
-Test:
-- Multiple viewport widths.
-- Long text.
-- Large tables.
-- Images and dynamic content.
-- Navigation and interactions.
-- Keyboard accessibility.
-- Zoom and readability.
-- Cross-browser behavior.
-
-Responsive design must be tested, not assumed.
+Test multiple viewport widths, long text, large tables, images and dynamic content, navigation and interactions, keyboard accessibility, zoom and readability, and cross-browser behavior. Responsive design must be tested, not assumed.
 
 ---
 
 ## 2.5 Accessibility Foundation
 
-Accessibility is a Hard Constraint.
+Accessibility is a Hard Constraint (WCAG 2.2 Level AA target).
 
 Requirements:
-- Relevant WCAG contrast.
-- Keyboard accessibility.
-- Visible focus.
-- Logical reading and focus order.
-- Semantic structure.
-- Accessible labels.
-- Alternative text for informative images.
-- Reduced motion support.
-- Clear error and status feedback.
-- Screen reader compatibility.
+- Relevant WCAG 2.2 contrast (`4.5:1` normal text, `3:1` large text, `3:1` UI components and focus indicators — automated across `120` themes by `scripts/audit_theme_accessibility.py --strict`).
+- Keyboard accessibility, visible focus, and logical reading/focus order.
+- Semantic HTML structure, accessible labels, and alternative text for informative images.
+- Reduced motion support, clear error/status feedback, and screen reader compatibility.
 
-Do not rely solely on color, animation, sound, or hover to communicate essential information.
+Do not rely solely on color, animation, sound, or hover to communicate essential information. Automated token contrast checks do not replace manual browser and assistive-technology testing.
 
 ---
 
 ## 2.6 Visual Effects Foundation
 
-### Border Width
+### Border Width & Radius (Partially Implemented in JSON)
 
-| Type | Value |
-|---|---:|
-| None | 0 px |
-| Thin | 1 px |
-| Medium | 2 px |
-| Thick | 4 px |
+- **Implemented Border Width (`semantic.dimension.borderWidth`):** `none` (`0px`) and `default` (`2px`, mapped to `primitive.spacing.xxs`). Conceptual foundation reference widths (`0px`, `1px`, `2px`, `4px`) remain guidance for custom UI.
+- **Implemented Radius (`primitive.radius` / `semantic.dimension.radius`):** `none` (`0px`), `xs` / `subtle` (`2px`), `sm` / `small` (`4px`), `md` / `medium` (`8px`), `lg` / `large` (`12px`), `xl` / `extraLarge` (`16px`), `xxl` (`24px`, primitive only), `full` (`9999px`).
 
-### Radius
+### Elevation, Shadows, Iconography, Imagery & Motion *(Conceptual Guidance — Planned / Not Implemented as JSON Tokens)*
 
-| Token | Value |
-|---|---:|
-| None | 0 px |
-| XS | 4 px |
-| SM | 6 px |
-| MD | 8 px |
-| LG | 12 px |
-| XL | 16 px |
-| 2XL | 24 px |
-| Full | 9999 px |
+**Elevation Levels (Aligned with `VISUAL-EFFECTS-FOUNDATION.md`):**
+- Level 0: Base background.
+- Level 1: Standard surface.
+- Level 2: Raised card.
+- Level 3: Floating component / dropdown.
+- Level 4: Modal or dialog.
+- Level 5: Highest-priority overlay.
 
-### Shadow & Elevation
+**Shadows:** Conceptual scale (`none`, `xs`, `sm`, `md`, `lg`, `xl`); exact blur, spread, opacity, and color tokens are **Planned / Not Implemented**.
 
-Elevation levels:
-- 0: Base surface.
-- 1: Card.
-- 2: Dropdown.
-- 3: Floating Action Button.
-- 4: Modal/Dialog.
+**Iconography:** Outline (default), Filled, Duotone when purposeful; suggested sizes `12px`–`48px`; suggested libraries Lucide, Material Symbols, Phosphor Icons. Not yet tokenized in JSON.
 
-Shadow tokens:
-- None.
-- XS.
-- SM.
-- MD.
-- LG.
-- XL.
+**Imagery & Illustration:** Photography, Illustration, 3D Graphics, Decorative Graphics; common ratios `1:1`, `4:3`, `3:2`, `16:9`, `9:16`, Flexible; require appropriate resolution, alt text, licensing, and optimized formats (WebP/AVIF where supported).
 
-Exact blur, spread, and opacity values remain pending token implementation.
-
-### Iconography
-
-Styles:
-- Outline (default).
-- Filled.
-- Duotone when purposeful.
-
-Sizes:
-- XS: 12 px.
-- SM: 16 px.
-- MD: 20 px.
-- LG: 24 px.
-- XL: 32 px.
-- 2XL: 48 px.
-
-Suggested libraries:
-- Lucide.
-- Material Symbols.
-- Phosphor Icons.
-
-### Imagery & Illustration
-
-Categories:
-- Photography.
-- Illustration.
-- 3D Graphics.
-- Decorative Graphics.
-
-Common ratios:
-- 1:1.
-- 4:3.
-- 3:2.
-- 16:9.
-- 9:16.
-- Flexible.
-
-Use appropriate resolution, crop, alt text, licensing, and optimized formats such as WebP or AVIF when supported.
-
-### Motion & Animation
-
-Durations:
-- Instant: 0 ms.
-- Fast: 100–150 ms.
-- Normal: 200–300 ms.
-- Moderate: 300–400 ms.
-- Slow: 400–600 ms.
-
-Easing:
-- Ease Out: entering.
-- Ease In: exiting.
-- Ease In Out: two-way transitions.
-- Linear: constant progress.
-
-Motion must be purposeful, accessible, performant, and responsive to reduced-motion preferences.
+**Motion & Animation:** Conceptual durations (`0ms`, `100–150ms`, `200–300ms`, `300–400ms`, `400–600ms`) and easing (`Ease Out`, `Ease In`, `Ease In Out`, `Linear`). Must remain purposeful, performant, and responsive to `prefers-reduced-motion`. Not yet tokenized in JSON.
 
 ### Visual Effects Principle
 
@@ -702,7 +366,9 @@ Component metadata includes purpose, variants, states, properties, behavior, and
 
 ## 3.2 Component Variants
 
-Button variants:
+> **Current v1 Token Implementation:** Four declarative component token sets are implemented under `tokens/components/` (`116` tokens total): `component.button` (`41` tokens: `primary`, `secondary`, borderless `tertiary`), `component.input` (`24`), `component.select` (`27`), and `component.textarea` (`24`). Semantic `action.destructive.*` tokens also exist, while `Ghost` buttons and executable UI component libraries remain **Planned / Not Implemented**.
+
+Conceptual Button variants:
 - Primary.
 - Secondary.
 - Tertiary.
@@ -1487,21 +1153,27 @@ It does not automatically mean:
 
 ## Source of Truth
 
-After publication:
-- GitHub repository is the source of truth.
-- JSON DTCG is the source for token values.
-- Markdown documents explain rules and specifications.
-- SKILL.md provides AI execution instructions.
-- Project implementation remains separate from the specification.
+Current repository source-of-truth structure:
+- The GitHub repository (`main`) is the authoritative source of truth.
+- Modular DTCG JSON files under `tokens/` (`394` source tokens across Primitive, Semantic, and Component layers plus `tokens/themes/themes.json`) are authoritative for implemented token values.
+- Generated per-theme JSON files live in `build/themes/*.json` (produced deterministically by `scripts/build_theme.py`; gitignored).
+- Markdown documents explain rules, architecture, and operational workflows.
+- Operational AI agent guidance currently lives in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md) (`SKILL.md` is **Planned / Not Implemented**).
+- Consumer UI implementations remain separate from this token specification repository.
 
-## Planned Supporting Documents
+## Supporting Documents
 
-1. `DECISION-REGISTER.md`
-2. `TOKEN-REFERENCE.md`
-3. `CHANGELOG.md`
+1. [README.md](../README.md)
+2. [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md)
+3. [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md)
+4. [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md)
+5. [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md)
+6. [DECISION-REGISTER.md](DECISION-REGISTER.md)
+7. [CHANGELOG.md](../CHANGELOG.md)
 
 ## Current Document Status
 
-**Draft — Conceptually assembled from approved decisions.**
+**Active Conceptual Specification (MVP Token & Theme Layer Implemented).**
 
-Technical verification, token implementation, AI Skill implementation, real-project testing, and release approval remain outstanding.
+- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `116` Component tokens (Button, Input, Select, Textarea v1), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
+- **Planned / Not Implemented:** CSS Custom Properties and multi-platform transformers, consolidated `tokens.json`, JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, `SKILL.md`, and real-project UI/assistive-technology testing.

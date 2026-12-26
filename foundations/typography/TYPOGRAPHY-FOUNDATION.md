@@ -1,4 +1,3 @@
-
 # Typography Foundation
 ## Personal Design System
 
@@ -6,17 +5,17 @@
 |---|---|
 | Document Type | Design Foundation |
 | Version | 0.1.0 |
-| Status | Draft |
-| Decision Status | Approved Draft |
-| Related Documents | MASTER-SPECIFICATION.md, DECISION-REGISTER.md, TOKEN-REFERENCE.md |
+| Status | Active MVP Foundation (Core Typography Tokenized) |
+| Last Updated | 2026-12-26 |
+| Related Documents | [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md), [DECISION-REGISTER.md](../../docs/DECISION-REGISTER.md), [TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) |
 
 ---
 
 ## 1. Purpose
 
-The Typography Foundation defines a consistent, readable, and adaptable typography system for all supported design profiles and mediums.
+The Typography Foundation defines a consistent, readable, and adaptable typography system across design profiles and mediums. It documents both the **currently implemented typography JSON tokens** (`23` primitive + `22` semantic tokens) and **conceptual / future typography guidelines**.
 
-It establishes font selection, typography hierarchy, sizing, weights, line height, letter spacing, font pairing, and accessibility requirements.
+---
 
 ## 2. Core Principles
 
@@ -28,313 +27,112 @@ It establishes font selection, typography hierarchy, sizing, weights, line heigh
 - Accessibility and Legibility.
 - Medium-Specific Adaptation.
 
-Typography consistency does not require every project to use identical font families.
+---
 
-## 3. Typography Architecture
+## 3. Implemented Typography Tokens (`23` Primitive + `22` Semantic)
 
-The system consists of:
+Authoritative sources: [tokens/primitives/typography.json](../../tokens/primitives/typography.json) and [tokens/semantic/typography.json](../../tokens/semantic/typography.json) (validated by `scripts/validate_primitives.py` and resolved across all `120` themes by `scripts/build_theme.py`).
 
-1. Core Typography.
-2. Typography Scale.
-3. Font Families.
-4. Font Weights.
-5. Line Height.
-6. Letter Spacing.
-7. Typography Profiles.
-8. Font Pairing Rules.
-9. Accessibility and Readability.
+### 3.1 Font Families (`3` Primitive + `3` Semantic Tokens)
 
-Core typography establishes shared defaults. Typography profiles adapt font character to project context.
-
-## 4. Typography Scale
-
-The following scale defines initial default sizes.
-
-| Token | Size |
-|---|---:|
-| Display | 48 px |
-| H1 | 36 px |
-| H2 | 30 px |
-| H3 | 24 px |
-| H4 | 20 px |
-| Body Large | 18 px |
-| Body | 16 px |
-| Body Small | 14 px |
-| Caption | 12 px |
-
-### 4.1 Scale Rules
-
-- Sizes are flexible defaults, not absolute restrictions.
-- Display typography may use 56–72 px when justified.
-- Caption 12 px is a recommended lower bound, not a universal restriction.
-- Maintain a clear hierarchy between headings and body text.
-- Avoid unnecessary typography sizes.
-- Use fluid or responsive typography where appropriate.
-
-### 4.2 Medium Adaptation
-
-**Web & UI**
-- Use responsive typography.
-- Preserve readability across viewport sizes.
-- Prevent clipping and overflow.
-
-**Presentation**
-- Prioritize readability from a distance.
-- Avoid excessively small text.
-- Use clear slide title and content hierarchy.
-
-**Documents**
-- Consider print size and page dimensions.
-- Maintain comfortable paragraph readability.
-- Use consistent heading hierarchy.
-
-## 5. Font Families
-
-The initial font registry contains six font families.
-
-| Font Family | Profile | Fallback |
+| Primitive (`primitive.typography.fontFamily.*`) | Implemented Font Stack | Semantic Mapping (`semantic.typography.fontFamily.*`) |
 |---|---|---|
-| Inter | General UI | Arial |
-| Manrope | Modern & Expressive | Arial |
-| Plus Jakarta Sans | Friendly & Modern | Arial |
-| Lora | Editorial Serif | Georgia |
-| Playfair Display | Display Serif | Georgia |
-| JetBrains Mono | Technical | Consolas |
-
-### 5.1 Font Selection Rules
-
-- Select fonts based on project context and visual identity.
-- Sans-serif is the general default for UI and informational content.
-- Serif may be used for editorial or expressive hierarchy.
-- Monospace is intended for code, technical data, and appropriate technical elements.
-- Check font availability, licensing, and embedding requirements.
-- Fallback fonts must preserve acceptable readability.
-
-Font availability is not guaranteed across devices.
-
-### 5.2 Typography Profiles
+| `sans` | `["Inter", "Arial", "sans-serif"]` | `body`, `heading` |
+| `serif` | `["Georgia", "Times New Roman", "serif"]` | *(available for editorial adaptation)* |
+| `mono` | `["SFMono-Regular", "Consolas", "Liberation Mono", "monospace"]` | `code` |
 
-**General UI**
-- Inter.
-- Clear and neutral.
-- Suitable for interfaces and informational content.
+### 3.2 Font Weights (`4` Primitive + `4` Semantic Tokens)
 
-**Modern & Expressive**
-- Manrope.
-- Contemporary and distinctive.
-- Suitable for modern digital products.
+| Token (`primitive` & `semantic.typography.fontWeight.*`) | Numeric Value | Usage |
+|---|---:|---|
+| `regular` | `400` | Default body text |
+| `medium` | `500` | Medium emphasis and interactive controls |
+| `semibold` | `600` | Strong emphasis and compact headings |
+| `bold` | `700` | Highest standard emphasis and prominent headings |
 
-**Friendly & Modern**
-- Plus Jakarta Sans.
-- Approachable and readable.
-- Suitable for education and modern services.
+### 3.3 Font Sizes (`9` Primitive + `8` Semantic Tokens, `rem`)
 
-**Editorial Serif**
-- Lora.
-- Suitable for long-form editorial content.
+| Primitive (`primitive.typography.fontSize.*`) | Value | Semantic Mapping (`semantic.typography.fontSize.*`) |
+|---|---:|---|
+| `xs` | `0.75rem` | `caption` |
+| `sm` | `0.875rem` | `bodySmall` |
+| `md` | `1rem` | `body` |
+| `lg` | `1.125rem` | `bodyLarge` |
+| `xl` | `1.25rem` | `headingSmall` |
+| `xxl` | `1.5rem` | `headingMedium` |
+| `xxxl` | `1.875rem` | `headingLarge` |
+| `xxxxl` | `2.25rem` | `display` |
+| `xxxxxl` | `3rem` | *(primitive scale step for large display headings)* |
 
-**Display Serif**
-- Playfair Display.
-- Suitable for selected headings and visual emphasis.
+### 3.4 Line Heights (`4` Primitive + `4` Semantic Tokens, Unitless `number`)
 
-**Technical**
-- JetBrains Mono.
-- Suitable for code and technical information.
+| Primitive (`primitive.typography.lineHeight.*`) | Value | Semantic Mapping (`semantic.typography.lineHeight.*`) |
+|---|---:|---|
+| `tight` | `1.2` | `compact` |
+| `snug` | `1.35` | `heading` |
+| `normal` | `1.5` | `body` |
+| `relaxed` | `1.65` | `relaxed` |
 
-These profiles are references, not mandatory font assignments.
+### 3.5 Letter Spacing (`3` Primitive + `3` Semantic Tokens, `rem`)
 
-## 6. Font Weight System
+| Primitive (`primitive.typography.letterSpacing.*`) | Value | Semantic Mapping (`semantic.typography.letterSpacing.*`) |
+|---|---:|---|
+| `tight` | `-0.025rem` | `tight` |
+| `normal` | `0rem` | `normal` |
+| `wide` | `0.025rem` | `wide` |
 
-The system defines five weight levels.
+See [docs/TOKEN-REFERENCE.md](../../docs/TOKEN-REFERENCE.md) §5 and §8 for the full summary.
 
-| Weight | Numeric Value |
-|---|---:|
-| Regular | 400 |
-| Medium | 500 |
-| SemiBold | 600 |
-| Bold | 700 |
-| ExtraBold | 800 |
+---
 
-### 6.1 Weight Rules
+## 4. Conceptual / Planned Typography Capabilities (Not Yet Tokenized)
 
-- Use weights that are actually available in the selected font.
-- Avoid excessive weight variation.
-- Use stronger weights for hierarchy and emphasis.
-- Maintain readability and consistent visual balance.
-- Do not rely on font weight alone to communicate meaning.
+The following typography capabilities are documented as conceptual design guidance and are **Planned / Not Implemented** in `tokens/`:
 
-## 7. Line Height System
+- **Extended Brand/Editorial Font Registry:** Additional candidate typefaces (Manrope, Plus Jakarta Sans, Lora, Playfair Display, JetBrains Mono) remain conceptual references; verify licensing, loading, and fallback behavior in consuming projects.
+- **ExtraBold Weight (`800`):** Not included in v1 JSON (`400`–`700` implemented).
+- **Composite DTCG `typography` Tokens:** Current JSON uses individual atomic tokens (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`); DTCG composite `typography` tokens are Planned / Not Implemented.
+- **Fluid / Responsive Typography Tokens:** Dynamic viewport scaling (`clamp()` / responsive scales) is handled by consumer applications.
 
-| Typography Role | Line Height |
-|---|---:|
-| Display | 1.1 |
-| Heading | 1.2 |
-| Body Large | 1.6 |
-| Body | 1.5 |
-| Body Small | 1.5 |
-| Caption | 1.4 |
+---
 
-### 7.1 Line Height Rules
+## 5. Font Pairing & Medium Adaptation Guidelines
 
-- Line height must support readability.
-- Large headings may use tighter line height.
-- Long-form content requires comfortable spacing.
-- Adjust line height according to font characteristics and medium.
-- Prevent text collision and clipping.
+### 5.1 Font Pairing Rules
+- Prefer a single primary font family when it provides sufficient hierarchy and character.
+- Use at most two primary font families when distinct editorial or brand hierarchy justifies it, plus monospace for code/technical data.
+- Define explicit roles for each family and verify fallback readability across platforms.
 
-## 8. Letter Spacing System
+### 5.2 Medium Adaptation
+- **Web & UI:** Preserve responsive readability, prevent clipping/overflow, and test `200%` text resize and `400%` zoom reflow.
+- **Presentation:** Prioritize legibility at viewing distance and clear slide title hierarchy.
+- **Documents:** Verify print readability, paragraph line length (`640–720px` web reading reference), and page breaks.
 
-| Typography Role | Letter Spacing |
-|---|---:|
-| Display | -0.03em |
-| H1–H2 | -0.02em |
-| H3–H4 | -0.01em |
-| Body | 0em |
-| Body Small | 0em |
-| Caption | +0.01em |
-| Label / Overline | +0.05em |
+---
 
-### 8.1 Letter Spacing Rules
+## 6. Accessibility & Readability
 
-- Tight tracking is suitable for selected large headings.
-- Body text generally uses normal letter spacing.
-- Positive tracking may support uppercase labels.
-- Avoid excessive letter spacing.
-- Adapt tracking to the selected font and actual rendered output.
+- Follow WCAG 2.2 AA contrast targets (`4.5:1` normal text, `3:1` large text).
+- Preserve logical heading structure (`h1`–`h6`) and readable line heights (`1.5` default body).
+- Never rely on font weight or typographic styling alone to communicate essential meaning.
+- Verify rendered legibility, zoom, and reflow in target browsers and devices.
 
-## 9. Font Pairing Rules
+---
 
-### 9.1 Single-Family Default
+## 7. Implementation & Validation Status
 
-Using one font family is preferred when it provides sufficient hierarchy and character.
+| Area | Status | Notes |
+|---|---|---|
+| Primitive Typography JSON (`23` tokens) | **Implemented & Automated Validated** | `scripts/validate_primitives.py` |
+| Semantic Typography JSON (`22` tokens) | **Implemented & Automated Validated** | Resolved across `120` themes via `scripts/build_theme.py` |
+| Component typography bindings (Button, Input, Select, Textarea) | **Implemented & Automated Validated** | `scripts/validate_components.py` |
+| Extended font registry, weight `800`, composite `typography` tokens | **Planned / Not Implemented** | Conceptual guidance only |
+| Browser font rendering, zoom, and responsive reflow tests | **Consumer UI Responsibility (Manual Pending)** | Must be tested in consuming applications |
 
-### 9.2 Two-Family Pairing
+---
 
-Use two primary font families when distinct roles or visual character justify the pairing.
+## 8. Document Status
 
-Examples:
-- Inter + Playfair Display.
-- Manrope + Lora.
-- Plus Jakarta Sans + Inter.
-
-These are examples, not mandatory combinations.
-
-### 9.3 Pairing Constraints
-
-- Maximum two primary font families per design.
-- Monospace may be added for code or technical elements.
-- Define clear roles for each font.
-- Maintain visual compatibility.
-- Avoid unnecessary font combinations.
-- Adapt pairings to the medium.
-
-## 10. Accessibility & Readability
-
-Typography must support accessible and comfortable reading.
-
-### 10.1 Contrast
-
-Follow WCAG AA contrast targets:
-
-| Text Type | Minimum Contrast |
-|---|---:|
-| Normal Text | 4.5:1 |
-| Large Text | 3:1 |
-
-### 10.2 Readability Rules
-
-- 16 px is the default Body size for general UI, not a universal requirement.
-- Avoid excessively small important text.
-- Maintain comfortable line length.
-- Use sufficient line height.
-- Preserve logical heading hierarchy.
-- Do not rely on typography styling alone to communicate meaning.
-
-### 10.3 Responsive Readability
-
-For web interfaces:
-- Test text at different viewport widths.
-- Test zoom and reflow.
-- Prevent clipping and horizontal overflow.
-- Consider WCAG reflow requirements, including 400% zoom where applicable.
-
-For presentations:
-- Test viewing distance.
-- Keep important information readable when projected.
-
-For documents:
-- Test print readability.
-- Check page breaks and text layout.
-
-## 11. Typography Usage Guidelines
-
-- Use hierarchy consistently.
-- Avoid excessive font sizes and weights.
-- Maintain sufficient contrast.
-- Use font pairing intentionally.
-- Preserve readability across mediums.
-- Adapt typography to project identity without breaking core hierarchy.
-- Do not use decorative typography at the expense of clarity.
-
-## 12. Validation Checklist
-
-Typography validation must include:
-
-- Font availability and fallback behavior.
-- Correct typography scale.
-- Heading hierarchy.
-- Font weight availability.
-- Line height and letter spacing.
-- Contrast compliance.
-- Responsive readability.
-- Zoom and reflow behavior.
-- Presentation viewing distance.
-- Document print readability.
-- Text clipping and overflow.
-- Cross-browser rendering where applicable.
-
-A specification is not considered technically validated until it has been tested.
-
-## 13. Token Relationship
-
-Typography values will eventually be implemented through the Design Token architecture:
-
-Primitive → Semantic → Component.
-
-The JSON DTCG token package will become the machine-readable source of truth after implementation.
-
-This document defines human-readable typography rules and specifications.
-
-See:
-- `docs/TOKEN-REFERENCE.md`
-- `docs/MASTER-SPECIFICATION.md`
-
-## 14. Validation Status
-
-| Validation Area | Status |
-|---|---|
-| Typography architecture | Approved Draft |
-| Typography scale | Approved Draft |
-| Font families | Approved Draft |
-| Font weights | Approved Draft |
-| Line height | Approved Draft |
-| Letter spacing | Approved Draft |
-| Font pairing | Approved Draft |
-| Accessibility rules | Approved Draft |
-| Font rendering tests | Pending Validation |
-| Responsive typography tests | Pending Validation |
-| Token implementation | Pending Implementation |
-
-## 15. Document Status
-
-**Document Version:** 0.1.0
-
-**Document Status:** Draft
-
-**Decision Status:** Approved Draft
-
-**Implementation Status:** Not yet implemented as a complete typography token package.
-
-**Validation Status:** Pending technical verification.
-
-Approval of the conceptual specification does not mean all typography combinations have passed technical or accessibility testing.
+- **Document Version:** 0.1.0
+- **Status:** Active MVP Foundation (Core Typography Tokenized)
+- **Authoritative Token Sources:** [tokens/primitives/typography.json](../../tokens/primitives/typography.json), [tokens/semantic/typography.json](../../tokens/semantic/typography.json)

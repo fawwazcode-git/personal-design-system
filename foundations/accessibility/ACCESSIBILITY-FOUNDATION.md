@@ -6,9 +6,10 @@
 |---|---|
 | Document Type | Design Foundation |
 | Version | 0.1.0 |
-| Status | Draft |
-| Decision Status | Proposed Draft |
-| Related Documents | MASTER-SPECIFICATION.md, COLOR-FOUNDATION.md, TYPOGRAPHY-FOUNDATION.md, SPACING-FOUNDATION.md |
+| Status | Active MVP Foundation (Automated Token Contrast Validated) |
+| Last Updated | 2026-12-26 |
+| Decision Status | Active Conceptual Standard (Automated Contrast Gate Implemented) |
+| Related Documents | [MASTER-SPECIFICATION.md](../../docs/MASTER-SPECIFICATION.md), [COLOR-FOUNDATION.md](../color/COLOR-FOUNDATION.md), [TYPOGRAPHY-FOUNDATION.md](../typography/TYPOGRAPHY-FOUNDATION.md), [SPACING-FOUNDATION.md](../spacing/SPACING-FOUNDATION.md), [USAGE-AND-THEME-GUIDE.md](../../docs/USAGE-AND-THEME-GUIDE.md) |
 
 ---
 
@@ -390,34 +391,34 @@ Possible tools include:
 
 Tools support evaluation but do not independently establish WCAG conformance.
 
-## 18. Accessibility Validation Checklist
+## 18. Accessibility Validation Status
 
-| Validation Area | Status |
-|---|---|
-| Color contrast | Pending Validation |
-| Typography readability | Pending Validation |
-| Text resizing | Pending Validation |
-| Responsive reflow | Pending Validation |
-| Keyboard navigation | Pending Validation |
-| Focus visibility | Pending Validation |
-| Semantic structure | Pending Validation |
-| Screen reader support | Pending Validation |
-| Form accessibility | Pending Validation |
-| Interactive components | Pending Validation |
-| Touch targets | Pending Validation |
-| Motion accessibility | Pending Validation |
-| Cross-medium accessibility | Pending Validation |
+Automated token-level contrast validation is implemented and enforced via [scripts/audit_theme_accessibility.py](../../scripts/audit_theme_accessibility.py) (`--strict`):
+
+- **Themes audited:** `120 / 120` theme combinations (`2` modes × `20` brand palettes × `3` neutral profiles) — **`120` PASS, `0` FAIL**.
+- **Total contrast pairs checked:** `14,880` (`10,920` required pairs + `3,960` exempt/informational pairs).
+- **Required WCAG 2.2 AA pairs passing:** **`10,920 / 10,920` (`0` contrast failures)** across `text` (`2,040`), `action` (`3,960`), `status` (`3,360`), `border` (`960`), and `focus` (`600`), including `semantic.color.text.error` on neutral surfaces (`480/480` PASS at ≥4.5:1).
+
+| Validation Area | Layer | Status |
+|---|---|---|
+| Token color contrast (`120` themes, `10,920` required pairs) | Automated Token Audit | **PASS (`0` failures)** |
+| Focus ring & offset token contrast (`600` required pairs) | Automated Token Audit | **PASS (`0` failures)** |
+| Typography readability (rendered browser check) | Consumer UI / Manual | Pending Consumer UI Testing |
+| Text resizing (`200%`) & zoom | Consumer UI / Manual | Pending Consumer UI Testing |
+| Responsive reflow (`320 CSS px`) | Consumer UI / Manual | Pending Consumer UI Testing |
+| Keyboard navigation & focus order | Consumer UI / Manual | Pending Consumer UI Testing |
+| Rendered focus visibility & non-obscured focus | Consumer UI / Manual | Pending Consumer UI Testing |
+| Semantic HTML structure & ARIA | Consumer UI / Manual | Pending Consumer UI Testing |
+| Screen reader support | Consumer UI / Manual | Pending Consumer UI Testing |
+| Form labels, instructions & error associations | Consumer UI / Manual | Pending Consumer UI Testing |
+| Interactive component runtime behavior | Consumer UI / Manual | Pending Consumer UI Testing |
+| Touch target dimensions (`≥24 × 24 CSS px`) | Consumer UI / Manual | Pending Consumer UI Testing |
+| Reduced-motion behavior (`prefers-reduced-motion`) | Consumer UI / Manual | Pending Consumer UI Testing |
+| Cross-medium accessibility | Consumer UI / Manual | Pending Consumer UI Testing |
 
 ## 19. Document Status
 
-**Document Version:** 0.1.0
-
-**Document Status:** Draft
-
-**Decision Status:** Proposed Draft
-
-**Implementation Status:** Not yet implemented as a complete accessibility system.
-
-**Validation Status:** Pending technical verification.
-
-This document establishes the initial accessibility requirements. Actual WCAG conformance must be evaluated through implementation and testing.
+- **Document Version:** 0.1.0
+- **Document Status:** Active MVP Foundation (Automated Token Contrast Validated)
+- **Automated Token Audit Status:** **PASS** (`120/120` themes, `14,880` total pairs, `10,920/10,920` required pairs, `0` failures via `scripts/audit_theme_accessibility.py --strict`).
+- **Manual / Runtime UI Validation Status:** Pending Consumer UI Testing. Automated token contrast checks verify resolved token color pairs only and **do not** replace browser, keyboard, zoom/reflow, or assistive-technology testing in consuming applications.

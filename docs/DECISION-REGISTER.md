@@ -5,198 +5,222 @@
 |---|---|
 | Document Type | Decision Register |
 | Version | 0.1.0 |
-| Status | Draft |
-| Related Document | MASTER-SPECIFICATION.md |
-| Purpose | Record and track approved design decisions |
+| Status | Active MVP Register |
+| Last Updated | 2026-12-26 |
+| Related Documents | [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) |
+| Purpose | Record and track approved design, architecture, and implementation decisions |
 
 ---
 
-# 1. DECISION STATUS
+## 1. Decision Status Definitions
 
 | Status | Meaning |
 |---|---|
-| Proposed | Proposed for review |
-| Approved Draft | Conceptually agreed upon, pending implementation and validation |
-| Rejected | Not accepted |
-| Superseded | Replaced by a newer decision |
-| Deprecated | No longer recommended |
+| `Proposed` | Proposed for review |
+| `Approved Draft` | Conceptually agreed upon; not yet implemented or technically verified |
+| `Implemented (Automated Validated)` | Implemented in repository JSON/scripts and verified by automated validators/audits |
+| `Partially Implemented` | Core subset implemented and automated-validated; remaining scope still Planned / Not Implemented |
+| `Superseded` | Historical decision replaced or refined by a newer decision ID (preserved for traceability) |
+| `Rejected` | Not accepted |
+| `Deprecated` | No longer recommended |
 
-**Important:** Approved Draft does not mean technically implemented, tested, or released.
+**Important:** `Approved Draft` does not imply technical implementation. `Implemented (Automated Validated)` reflects verified JSON/script execution and does not imply manual browser or assistive-technology UI testing.
 
-# 2. CORE DESIGN DECISIONS
+---
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-001 | Design Identity | Modern Minimalist |
-| DEC-002 | Color Approach | Balanced |
-| DEC-003 | Design Approach | Adaptive |
-| DEC-004 | System Scope | Multi-Medium Design System |
-| DEC-005 | Primary Users | Human Designers & AI Agents |
-| DEC-006 | Consistency Principle | Consistency Without Uniformity |
+## 2. Core Design Decisions (`DEC-001` – `DEC-006`)
 
-# 3. COLOR FOUNDATION DECISIONS
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-001 | Design Identity | Modern Minimalist | Approved Draft *(Conceptual)* |
+| DEC-002 | Color Approach | Balanced | Implemented (Automated Validated) |
+| DEC-003 | Design Approach | Adaptive | Implemented (Automated Validated) |
+| DEC-004 | System Scope | Multi-Medium Design System | Approved Draft *(Conceptual)* |
+| DEC-005 | Primary Users | Human Designers, Developers & AI Agents | Partially Implemented *(Docs & JSON Active; `SKILL.md` Planned)* |
+| DEC-006 | Consistency Principle | Consistency Without Uniformity | Approved Draft *(Conceptual)* |
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-007 | Color Architecture | Multi-Palette Design System |
-| DEC-008 | Palette Selection | Context-Based Selection |
-| DEC-009 | Palette Categories | Six categories, 20 variations |
-| DEC-010 | Palette Roles | Primary, Secondary, Accent |
-| DEC-011 | Neutral Profiles | Pure, Cool, Warm |
-| DEC-012 | Semantic Colors | Success, Error, Warning, Info |
-| DEC-013 | Text Tokens | Six semantic text roles |
-| DEC-014 | Border Tokens | Six semantic border roles |
-| DEC-015 | Color Usage | Neutral → Primary → Secondary → Accent → Semantic |
-| DEC-016 | Theme Modes | Light, Dark, System |
-| DEC-017 | Contrast Requirements | WCAG AA baseline |
+---
 
-# 4. TYPOGRAPHY DECISIONS
+## 3. Color Foundation Decisions (`DEC-007` – `DEC-017`)
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-018 | Font Families | Inter, Manrope, Plus Jakarta Sans, Lora, Playfair Display, JetBrains Mono |
-| DEC-019 | Font Pairing | One primary family by default; two when justified |
-| DEC-020 | Typography Scale | Typography Scale v0.2 |
-| DEC-021 | Font Weights | 400, 500, 600, 700, 800 |
-| DEC-022 | Line Height | Defined by text hierarchy |
-| DEC-023 | Letter Spacing | Defined by text hierarchy |
-| DEC-024 | Monospace Usage | Additional technical font where needed |
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-007 | Color Architecture | Multi-Palette Design System | Implemented (Automated Validated) |
+| DEC-008 | Palette Selection | Context-Based Selection | Approved Draft *(Conceptual)* |
+| DEC-009 | Palette Categories | Six categories, 20 variations (`60` primitive tokens) | Implemented (Automated Validated) |
+| DEC-010 | Palette Roles | Primary, Secondary, Accent | Implemented (Automated Validated) |
+| DEC-011 | Neutral Profiles | Pure, Cool, Warm (initial 9-step draft) | **Superseded by DEC-087** *(expanded to 12 steps: `36` tokens)* |
+| DEC-012 | Semantic Colors | Success, Error, Warning, Info (`20` primitive + `16` semantic tokens) | Implemented (Automated Validated) |
+| DEC-013 | Text Tokens | Six semantic text roles (initial draft included `text-link`) | **Superseded by DEC-088** *(6 `camelCase` roles with `semantic.color.text.error`; no `text-link` in v1)* |
+| DEC-014 | Border Tokens | Six semantic border roles (initial draft included `border-focus`, `border-error`) | **Superseded by DEC-089** *(4 `semantic.color.border.*` roles; `focus` separated; error border in `semantic.color.error.border`)* |
+| DEC-015 | Color Usage | Neutral → Primary → Secondary → Accent → Semantic | Approved Draft *(Conceptual)* |
+| DEC-016 | Theme Modes | Light, Dark, System | **Superseded for static build by DEC-090** *(`light` & `dark` implemented; `System` is consumer runtime)* |
+| DEC-017 | Contrast Requirements | WCAG 2.2 AA baseline (`4.5:1` / `3:1`) | Partially Implemented *(Automated 120-theme token audit PASS via DEC-095; manual UI audit Pending)* |
 
-# 5. SPACING & LAYOUT DECISIONS
+---
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-025 | Spacing Scale | Spacing Scale v0.2 |
-| DEC-026 | Base Spacing | Multiples of 4 px, with 2 px adjustment |
-| DEC-027 | Container Width | Narrow to Full Width |
-| DEC-028 | Grid Structure | 4, 8, 12 columns as responsive defaults |
-| DEC-029 | Gutter | Context and density based |
-| DEC-030 | Alignment | Alignment Creates Clarity, Not Just Symmetry |
-| DEC-031 | Breakpoints | Content-driven starting breakpoints |
-| DEC-032 | Responsive Principle | Responsive Design Adapts to Content |
+## 4. Typography Decisions (`DEC-018` – `DEC-024`)
 
-# 6. COMPONENT SYSTEM DECISIONS
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-018 | Font Families | Inter, Manrope, Plus Jakarta Sans, Lora, Playfair Display, JetBrains Mono | Partially Implemented *(v1 JSON implements `sans`/`serif`/`mono` stacks via DEC-091; extended families Planned)* |
+| DEC-019 | Font Pairing | One primary family by default; two when justified | Approved Draft *(Conceptual)* |
+| DEC-020 | Typography Scale | Typography Scale v0.2 (`px` conceptual draft) | **Superseded for v1 JSON by DEC-091** *(`rem` scale: `0.75rem`–`3rem`)* |
+| DEC-021 | Font Weights | 400, 500, 600, 700, 800 | **Superseded for v1 JSON by DEC-091** *(v1 JSON implements `400`–`700`; `800` Planned)* |
+| DEC-022 | Line Height | Defined by text hierarchy | Implemented (Automated Validated) *(v1 JSON: `1.2`, `1.35`, `1.5`, `1.65` via DEC-091)* |
+| DEC-023 | Letter Spacing | Defined by text hierarchy | Implemented (Automated Validated) *(v1 JSON: `-0.025rem`, `0rem`, `0.025rem` via DEC-091)* |
+| DEC-024 | Monospace Usage | Additional technical font where needed (`semantic.typography.fontFamily.code`) | Implemented (Automated Validated) |
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-033 | Component Architecture | Primitive, Composite, Section |
-| DEC-034 | Component Naming | English, PascalCase |
-| DEC-035 | Button Variants | Primary, Secondary, Tertiary, Destructive, Ghost |
-| DEC-036 | Component States | Default, Hover, Focus, Active, Disabled, Loading, and relevant feedback states |
-| DEC-037 | Component Behavior | Explicit trigger, action, result, and feedback |
-| DEC-038 | Reusability | Reuse without over-abstraction |
-| DEC-039 | Component Accessibility | Keyboard, semantic structure, labels, focus, assistive technology |
+---
 
-# 7. DESIGN PROFILE DECISIONS
+## 5. Spacing & Layout Decisions (`DEC-025` – `DEC-032`)
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-040 | Profile Architecture | Adaptive Profiles |
-| DEC-041 | Primary Profile | One mandatory Primary Profile |
-| DEC-042 | Secondary Profiles | Used selectively by relevance |
-| DEC-043 | Technology & Corporate | Profile v0.2 |
-| DEC-044 | SaaS & Dashboard | Profile v0.2 |
-| DEC-045 | Luxury & Premium | Profile v0.2 |
-| DEC-046 | Food & Beverage | Profile v0.2 |
-| DEC-047 | Creative & Digital | Profile v0.2 |
-| DEC-048 | Minimal & Editorial | Profile v0.2 |
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-025 | Spacing Scale | Spacing Scale v0.2 (`4XS`–`3XL` draft) | **Superseded for v1 JSON by DEC-092** *(`none`, `xxs=2px` through `xxxxxxxl=96px`)* |
+| DEC-026 | Base Spacing | Multiples of 4 px, with 2 px adjustment | Implemented (Automated Validated) *(via DEC-092)* |
+| DEC-027 | Container Width | Narrow (`640px`) to Fluid (`100%`) | Approved Draft *(Conceptual — no JSON tokens)* |
+| DEC-028 | Grid Structure | 4, 8, 12 columns as responsive defaults | Approved Draft *(Conceptual — no JSON tokens)* |
+| DEC-029 | Gutter | Context and density based | Approved Draft *(Conceptual — no JSON tokens)* |
+| DEC-030 | Alignment | Alignment Creates Clarity, Not Just Symmetry | Approved Draft *(Conceptual)* |
+| DEC-031 | Breakpoints | Content-driven starting breakpoints (`<640`, `640–1023`, `1024–1279`, `≥1280px`) | Approved Draft *(Conceptual — no JSON tokens)* |
+| DEC-032 | Responsive Principle | Responsive Design Adapts to Content | Approved Draft *(Conceptual)* |
 
-# 8. MULTI-MEDIUM DECISIONS
+---
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-049 | Medium Architecture | Shared Foundation + Medium-Specific Architecture |
-| DEC-050 | Web & UI | Responsive, functional, accessible |
-| DEC-051 | Presentation | Message-first slide architecture |
-| DEC-052 | Documents | Structured and readable document architecture |
-| DEC-053 | Branding | Brand identity and visual identity foundation |
-| DEC-054 | Data Visualization | Accuracy, Clarity, Relevance, Accessibility |
-| DEC-055 | Cross-Medium | Shared identity, adapted implementation |
+## 6. Component System Decisions (`DEC-033` – `DEC-039`)
 
-# 9. GOVERNANCE & AI DECISIONS
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-033 | Component Architecture | Primitive, Composite, Section | Approved Draft *(Conceptual; v1 token layer covers 4 primitive form/action controls via DEC-094)* |
+| DEC-034 | Component Naming | English, PascalCase for UI components (`camelCase` in JSON namespaces) | Partially Implemented *(`camelCase` enforced in JSON via `VAL-006`; UI components Planned)* |
+| DEC-035 | Button Variants | Primary, Secondary, Tertiary, Destructive, Ghost | **Scoped for v1 JSON by DEC-093** *(`button.json` implements `primary`, `secondary`, `tertiary`; semantic `action.destructive` exists; `Ghost` Planned)* |
+| DEC-036 | Component States | Default, Hover, Focus, Active, Disabled, Loading, and feedback states | Partially Implemented *(`default`, `hover`, `focus`, `active`, `disabled`, `error`, `success` tokenized via DEC-094; `loading` Planned)* |
+| DEC-037 | Component Behavior | Explicit trigger, action, result, and feedback | Approved Draft *(Consumer UI Runtime Responsibility)* |
+| DEC-038 | Reusability | Reuse without over-abstraction | Approved Draft *(Conceptual)* |
+| DEC-039 | Component Accessibility | Keyboard, semantic structure, labels, focus, assistive technology | Partially Implemented *(Focus & contrast tokens automated-validated; runtime ARIA/keyboard/AT testing is Consumer Responsibility)* |
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-056 | Versioning | MAJOR.MINOR.PATCH |
-| DEC-057 | Documentation Status | Experimental, Draft, Approved, Deprecated, Archived |
-| DEC-058 | Token Lifecycle | Experimental, Draft, Active, Deprecated |
-| DEC-059 | Rule Hierarchy | Hard Constraints before Design Decisions |
-| DEC-060 | Conflict Resolution | Identify, prioritize, adapt, explain |
-| DEC-061 | AI Decision Process | Context-first workflow |
-| DEC-062 | AI Output | Decisions, deviations, validation, limitations |
-| DEC-063 | AI Error Handling | Identify, explain, recover, revalidate |
-| DEC-064 | Context Preservation | Preserve approved decisions and project context |
-| DEC-065 | Multi-Agent Collaboration | Shared source of truth and tracked changes |
-| DEC-066 | Security & Privacy | Protect secrets and sensitive project information |
+---
 
-# 10. VALIDATION & QA DECISIONS
+## 7. Design Profile Decisions (`DEC-040` – `DEC-048`)
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-067 | Validation Architecture | Automated, Manual, Functional, Real Project |
-| DEC-068 | Visual Consistency | Validate hierarchy and design consistency |
-| DEC-069 | Accessibility | Validate relevant WCAG requirements |
-| DEC-070 | Responsive Design | Test across viewports and content conditions |
-| DEC-071 | Component Functionality | Test actual behavior and interactions |
-| DEC-072 | Token Integrity | Validate structure, references, and mappings |
-| DEC-073 | Performance | Validate efficiency and relevant performance metrics |
-| DEC-074 | Profile Compliance | Validate design intent and contextual adaptation |
-| DEC-075 | Content Quality | Validate accuracy, clarity, and relevance |
-| DEC-076 | AI Compliance | Validate AI adherence to system rules |
-| DEC-077 | Release Readiness | Release only after required verification |
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-040 | Profile Architecture | Adaptive Profiles | Approved Draft *(Conceptual)* |
+| DEC-041 | Primary Profile | One mandatory Primary Profile | Approved Draft *(Conceptual)* |
+| DEC-042 | Secondary Profiles | Used selectively by relevance | Approved Draft *(Conceptual)* |
+| DEC-043 | Technology & Corporate | Profile v0.2 | Approved Draft *(Conceptual; brand palettes tokenized)* |
+| DEC-044 | SaaS & Dashboard | Profile v0.2 | Approved Draft *(Conceptual)* |
+| DEC-045 | Luxury & Premium | Profile v0.2 | Approved Draft *(Conceptual; brand palettes tokenized)* |
+| DEC-046 | Food & Beverage | Profile v0.2 | Approved Draft *(Conceptual; brand palettes tokenized)* |
+| DEC-047 | Creative & Digital | Profile v0.2 | Approved Draft *(Conceptual; brand palettes tokenized)* |
+| DEC-048 | Minimal & Editorial | Profile v0.2 | Approved Draft *(Conceptual; brand palettes tokenized)* |
 
-# 11. SYSTEM ARCHITECTURE DECISIONS
+---
 
-| ID | Decision | Approved Standard |
-|---|---|---|
-| DEC-078 | Token Layers | Primitive → Semantic → Component |
-| DEC-079 | Token Source | JSON DTCG |
-| DEC-080 | Documentation Format | Markdown |
-| DEC-081 | AI Instruction Entry Point | SKILL.md |
-| DEC-082 | CSS Implementation | Generated CSS Custom Properties |
-| DEC-083 | Repository Source of Truth | GitHub repository after publication |
-| DEC-084 | AI Integration | Core + Skill + Integration Adapter |
-| DEC-085 | Real-World Testing | Four initial test projects |
-| DEC-086 | Governance Lifecycle | Proposal → Impact Analysis → Review → Approval → Implementation → Validation → Release → Maintenance |
+## 8. Multi-Medium Decisions (`DEC-049` – `DEC-055`)
 
-# 12. DECISION ID POLICY
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-049 | Medium Architecture | Shared Foundation + Medium-Specific Architecture | Approved Draft *(Conceptual)* |
+| DEC-050 | Web & UI | Responsive, functional, accessible | Approved Draft *(Conceptual)* |
+| DEC-051 | Presentation | Message-first slide architecture | Approved Draft *(Conceptual)* |
+| DEC-052 | Documents | Structured and readable document architecture | Approved Draft *(Conceptual)* |
+| DEC-053 | Branding | Brand identity and visual identity foundation | Approved Draft *(Conceptual)* |
+| DEC-054 | Data Visualization | Accuracy, Clarity, Relevance, Accessibility | Approved Draft *(Conceptual)* |
+| DEC-055 | Cross-Medium | Shared identity, adapted implementation | Approved Draft *(Conceptual)* |
 
-The DEC-001 through DEC-086 identifiers were assigned during documentation consolidation.
+---
 
-They are reference identifiers, not historical identifiers from the original discussions.
+## 9. Governance & AI Decisions (`DEC-056` – `DEC-066`)
 
-Future decisions must receive unique IDs. Existing IDs must not be silently reused or renumbered.
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-056 | Versioning | MAJOR.MINOR.PATCH | Approved Draft |
+| DEC-057 | Documentation Status | Experimental, Draft, Approved, Deprecated, Archived | Approved Draft |
+| DEC-058 | Token Lifecycle | Experimental, Draft, Active, Deprecated | Approved Draft |
+| DEC-059 | Rule Hierarchy | Hard Constraints before Design Decisions | Approved Draft |
+| DEC-060 | Conflict Resolution | Identify, prioritize, adapt, explain | Approved Draft |
+| DEC-061 | AI Decision Process | Context-first workflow | Partially Implemented *(Operationalized in `docs/AI-AGENT-USAGE.md`)* |
+| DEC-062 | AI Output | Decisions, deviations, validation, limitations | Partially Implemented *(Operationalized in `docs/AI-AGENT-USAGE.md`)* |
+| DEC-063 | AI Error Handling | Identify, explain, recover, revalidate | Approved Draft |
+| DEC-064 | Context Preservation | Preserve approved decisions and project context | Approved Draft |
+| DEC-065 | Multi-Agent Collaboration | Shared source of truth and tracked changes | Approved Draft |
+| DEC-066 | Security & Privacy | Protect secrets and sensitive project information | Approved Draft |
 
-# 13. DECISION CHANGE POLICY
+---
 
-Every meaningful change must record:
+## 10. Validation & QA Decisions (`DEC-067` – `DEC-077`)
 
-- Decision ID.
-- Previous decision.
-- Proposed change.
-- Reason.
-- Impact analysis.
-- Approval status.
-- Version.
-- Date.
-- Related documents.
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-067 | Validation Architecture | Automated, Manual, Functional, Real Project | Partially Implemented *(Automated token/theme/contrast level active; Manual/Functional/Real Project Pending)* |
+| DEC-068 | Visual Consistency | Validate hierarchy and design consistency | Approved Draft *(Manual/UI Pending)* |
+| DEC-069 | Accessibility | Validate relevant WCAG requirements | Partially Implemented *(Automated contrast audit active via DEC-095; Manual UI/AT Pending)* |
+| DEC-070 | Responsive Design | Test across viewports and content conditions | Approved Draft *(Consumer UI Pending)* |
+| DEC-071 | Component Functionality | Test actual behavior and interactions | Approved Draft *(Consumer UI Pending)* |
+| DEC-072 | Token Integrity | Validate structure, references, and mappings | Implemented (Automated Validated) *(`validate_primitives.py`, `validate_components.py`, `build_theme.py`)* |
+| DEC-073 | Performance | Validate efficiency and relevant performance metrics | Approved Draft *(Consumer UI Pending)* |
+| DEC-074 | Profile Compliance | Validate design intent and contextual adaptation | Approved Draft *(Conceptual)* |
+| DEC-075 | Content Quality | Validate accuracy, clarity, and relevance | Approved Draft |
+| DEC-076 | AI Compliance | Validate AI adherence to system rules | Approved Draft |
+| DEC-077 | Release Readiness | Release only after required verification | Partially Implemented *(Applied to token/component releases via validation gates)* |
 
-AI must not silently change an Approved Draft decision.
+---
 
-# 14. CURRENT DECISION SUMMARY
+## 11. System Architecture Decisions (`DEC-078` – `DEC-086`)
 
-| Metric | Current |
+| ID | Decision | Standard | Status |
+|---|---|---|---|
+| DEC-078 | Token Layers | Primitive → Semantic → Component | Implemented (Automated Validated) |
+| DEC-079 | Token Source | JSON DTCG (Format Module 2025.10 baseline) | Implemented (Automated Validated) *(Curly-brace aliases active; `$ref` & Resolver doc Planned via DEC-096)* |
+| DEC-080 | Documentation Format | Markdown | Implemented |
+| DEC-081 | AI Instruction Entry Point | `SKILL.md` | Approved Draft *(Planned / Not Implemented; interim guide in `docs/AI-AGENT-USAGE.md`)* |
+| DEC-082 | CSS Implementation | Generated CSS Custom Properties | Approved Draft *(Planned / Not Implemented via DEC-096)* |
+| DEC-083 | Repository Source of Truth | GitHub repository after publication | Implemented *(Active on `main`)* |
+| DEC-084 | AI Integration | Core + Skill + Integration Adapter | Approved Draft *(Planned / Not Implemented)* |
+| DEC-085 | Real-World Testing | Four initial test projects | Approved Draft *(Pending)* |
+| DEC-086 | Governance Lifecycle | Proposal → Impact Analysis → Review → Approval → Implementation → Validation → Release → Maintenance | Partially Implemented *(Applied across component token releases)* |
+
+---
+
+## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-096`)
+
+These records document actual implementation decisions verified in repository Git history and automated validation suites.
+
+| ID | Decision | Approved & Implemented Standard | Supersedes / Refines | Evidence | Status |
+|---|---|---|---|---|---|
+| DEC-087 | 12-Step Neutral Color Scale | Expand `pureNeutral`, `coolNeutral`, and `warmNeutral` from 9 to 12 steps by adding `neutral400`, `neutral600`, and `neutral800` (`36` tokens total) to meet WCAG 2.2 AA contrast in Light and Dark modes | Supersedes `DEC-011` | `8491dd9`, `tokens/primitives/color.json` | Implemented (Automated Validated) |
+| DEC-088 | Semantic Error Text Token (`semantic.color.text.error`) | Define 6 `camelCase` semantic text roles (`primary`, `secondary`, `tertiary`, `inverse`, `disabled`, `error`). Map `text.error` to `red.scale800` (Light) / `red.scale200` (Dark) for error text on neutral surfaces; preserve `semantic.color.error.foreground` exclusively for `error.background`; defer `text-link` | Supersedes `DEC-013` | `99443f3`, `tokens/semantic/color.json`, `audit_theme_accessibility.py` (`480/480` PASS) | Implemented (Automated Validated) |
+| DEC-089 | Separation of Border, Focus, and Status Border Roles | Define 4 neutral border tokens (`semantic.color.border.{default,subtle,strong,disabled}`), separate focus tokens into `semantic.color.focus.{ring,offset}`, and place status borders in `semantic.color.{success,error,warning,info}.border` using WCAG-calibrated `scale400` primitives | Supersedes `DEC-014` | `713027c`, `8491dd9`, `tokens/semantic/color.json` | Implemented (Automated Validated) |
+| DEC-090 | Single-Source Theme Registry & 120-Combination JSON Builder | Maintain `tokens/themes/themes.json` (`theme.registry.default`) as sole default configuration for `2` static modes (`light`, `dark`) × `20` brand palettes × `3` neutral profiles = `120` combinations; build atomically into `build/themes/*.json` with explicit ownership enforcement; delegate `System` mode switching to consumer runtime | Supersedes `DEC-016` (for static build) | `8491dd9`, `tokens/themes/themes.json`, `scripts/build_theme.py` | Implemented (Automated Validated) |
+| DEC-091 | v1 Typography JSON Token Baseline | Implement `23` primitive and `22` semantic typography tokens using `sans`/`serif`/`mono` stacks, weights `400`–`700`, `rem` font sizes (`0.75rem`–`3rem`), line heights (`1.2`, `1.35`, `1.5`, `1.65`), and `rem` letter spacing; defer weight `800` and extended conceptual font families | Refines `DEC-018`; supersedes `DEC-020`, `DEC-021` (for v1 JSON) | `8491dd9`, `tokens/primitives/typography.json`, `tokens/semantic/typography.json` | Implemented (Automated Validated) |
+| DEC-092 | v1 Spacing, Radius & Semantic Dimension JSON Baseline | Implement `21` primitive dimension tokens (`primitive.spacing` `none`–`xxxxxxxl` [`0px`–`96px`] + `primitive.radius` `none`–`full` [`0px`, `2px`, `4px`, `8px`, `12px`, `16px`, `24px`, `9999px`]) and `26` `semantic.dimension` tokens (`spacing`, `radius`, `inset`, `borderWidth` [`none=0px`, `default=2px`], `focus`) | Supersedes `DEC-025` (for v1 JSON); refines `DEC-026` | `8491dd9`, `0b0b1f5`, `tokens/primitives/spacing.json`, `tokens/semantic/dimension.json` | Implemented (Automated Validated) |
+| DEC-093 | Button v1 Component Token Scope | Implement `component.button` (`41` tokens) with `base` and `variant.{primary,secondary,tertiary}` (borderless `tertiary`); retain `semantic.color.action.destructive.*` at semantic layer; defer `Ghost` and component-level destructive button tokens | Scopes `DEC-035` (for v1 JSON) | `0b0b1f5`, `tokens/components/button.json` | Implemented (Automated Validated) |
+| DEC-094 | Component Token Architecture & `{semantic.*}`-Only Rule | Enforce `{semantic.*}`-only references in all component token files via `scripts/validate_components.py` (`VAL-001`–`VAL-011`); implement `button` (`41`), `input` (`24`), `select` (`27`), `textarea` (`24`) = `116` tokens using sparse state overrides, consumer precedence (`disabled > error > success > hover > default`), and additive focus rings | Refines `DEC-033`, `DEC-036`, `DEC-078` | `0b0b1f5`, `6c11515`, `48f2b08`, `3634e66`, `scripts/validate_components.py` | Implemented (Automated Validated) |
+| DEC-095 | Automated Strict WCAG 2.2 AA Contrast Gate | Audit all `120` built themes with `scripts/audit_theme_accessibility.py --strict` (`14,880` total pairs, `10,920` required pairs, `0` failures); clearly distinguish automated token contrast checks from manual browser/assistive-technology audits | Refines `DEC-017`, `DEC-069` | `8491dd9`, `99443f3`, `scripts/audit_theme_accessibility.py` | Implemented (Automated Validated) |
+| DEC-096 | Declarative JSON Output & Standards Boundary | Keep current build outputs as resolved per-theme JSON (`build/themes/*.json`) using DTCG Format Module 2025.10 curly-brace aliases; explicitly track CSS Custom Properties, `tokens.json`, JSON Pointer (`$ref`), DTCG Resolver Module 2025.10 standard documents, UI runtime libraries, and `SKILL.md` as Planned / Not Implemented | Clarifies `DEC-079`, `DEC-081`, `DEC-082` | `scripts/build_theme.py`, `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md` | Implemented |
+
+---
+
+## 13. Decision ID & Change Policy
+
+- `DEC-001` through `DEC-086` were assigned during initial documentation consolidation (`879ad78`) and are preserved intact.
+- `DEC-087` through `DEC-096` record verified MVP implementation decisions and explicit supersessions.
+- Future decisions must receive sequential unique IDs (`DEC-097+`). Existing IDs must never be silently reused, deleted, or renumbered.
+- Every meaningful change must record: Decision ID, previous decision, proposed change, reason, impact analysis, approval status, version, date, and related documents. AI agents must not silently alter approved decisions.
+
+---
+
+## 14. Current Decision Summary
+
+| Metric | Count |
 |---|---:|
-| Decision Records | 86 |
-| Approved Draft | 86 |
+| **Total Decision Records (`DEC-001` – `DEC-096`)** | **96** |
+| Implemented / Implemented (Automated Validated) | 28 |
+| Partially Implemented | 12 |
+| Approved Draft *(Conceptual / Planned / Pending Implementation)* | 48 |
+| Superseded / Scoped *(Preserved Historical Records linked to `DEC-087`–`DEC-093`)* | 8 |
 | Rejected | 0 |
-| Superseded | 0 |
-| Technically Validated | Not yet established |
 
-**Document Status:** Draft.
-
-**Decision Status:** Conceptually agreed upon.
-
-**Validation Status:** Pending technical verification.
-
-Detailed specifications and token values remain in their respective source documents.
+**Note:** `DEC-093` scopes `DEC-035` for v1 (counted under Superseded/Scoped: `DEC-011`, `DEC-013`, `DEC-014`, `DEC-016`, `DEC-020`, `DEC-021`, `DEC-025`, `DEC-035` = `8`). All automated validation claims are backed by repository validators and the 120-theme strict WCAG 2.2 AA contrast audit; manual UI, keyboard, responsive, and assistive-technology validations remain the responsibility of consuming applications.

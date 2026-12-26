@@ -1,153 +1,89 @@
 # CHANGELOG
 ## Personal Design System
 
-All notable changes to this project are documented here.
+All notable changes to this project are documented in this file.
 
-The format follows a simplified Keep a Changelog structure and Semantic Versioning.
-
----
-
-# [0.1.0] — Initial Documentation Draft
-
-**Status:** Draft
-
-## Added
-
-### System Architecture
-- Established Modern Minimalist design identity.
-- Established Adaptive design approach.
-- Established Balanced color approach.
-- Defined multi-medium system scope.
-- Defined the relationship between Core Foundation, Design Profiles, and Project Context.
-
-### Core Foundations
-- Color Foundation and 20 palette variations.
-- Neutral Color System.
-- Semantic Color System.
-- Text Color System.
-- Border Color System.
-- Typography System.
-- Spacing System.
-- Layout and Grid System.
-- Accessibility Foundation.
-- Visual Effects Foundation.
-
-### Component System
-- Component Architecture.
-- Component Variants.
-- Component States.
-- Component Behavior.
-- Reusability and Composition.
-- Component Accessibility.
-
-### Design Profiles
-- Technology & Corporate.
-- SaaS & Dashboard.
-- Luxury & Premium.
-- Food & Beverage.
-- Creative & Digital.
-- Minimal & Editorial.
-
-### Multi-Medium Architecture
-- Web & UI Design.
-- Presentation Design.
-- Document Design.
-- Branding & Visual Identity.
-- Data Visualization.
-- Cross-Medium Design Principles.
-
-### Governance & AI Rules
-- Design System Governance.
-- AI Design Decision and Execution Rules.
-- Conflict Resolution and Rule Hierarchy.
-- AI Output and Delivery Standards.
-- AI Error Handling and Recovery.
-- AI Consistency and Context Preservation.
-- Multi-Agent Collaboration.
-- Security and Privacy Rules.
-
-### Validation & QA
-- Validation Architecture.
-- Visual Consistency Validation.
-- Accessibility Validation.
-- Responsive Design Validation.
-- Component Functionality Validation.
-- Design Token Integrity Validation.
-- Performance Validation.
-- Design Profile Compliance Validation.
-- Content Quality Validation.
-- AI Compliance Validation.
-- Final Quality Gate and Release Readiness.
-
-### Documentation
-- MASTER-SPECIFICATION.md
-- DECISION-REGISTER.md
-- TOKEN-REFERENCE.md
-- CHANGELOG.md
-
-## Changed
-
-### Documentation Consistency
-- Standardized document versions to 0.1.0.
-- Standardized decision status to Approved Draft.
-- Clarified the distinction between conceptual approval and technical validation.
-- Defined DEC-001 through DEC-086 as consolidation reference identifiers.
-- Added Pending Specification status for undefined token details.
-- Clarified that JSON DTCG is the planned machine-readable token source.
-
-## Defined
-
-- Primitive → Semantic → Component token architecture.
-- JSON DTCG as the planned token source.
-- Markdown as human-readable documentation.
-- SKILL.md as the AI instruction entry point.
-- GitHub repository as the intended source of truth after publication.
-- Automated, Manual, Functional, and Real-Project validation levels.
-- Semantic Versioning: MAJOR.MINOR.PATCH.
-
-## Pending
-
-- Full source-level consistency verification.
-- Complete contrast validation.
-- DTCG JSON implementation.
-- Token reference and dependency validation.
-- CSS variable generation.
-- Actual component implementation.
-- AI Skill implementation and compatibility testing.
-- Real-world project testing.
-- Release readiness review.
+The format follows a simplified Keep a Changelog structure and Semantic Versioning (`MAJOR.MINOR.PATCH`). Commit hashes and dates below are verified against repository Git history.
 
 ---
 
-# VERSIONING POLICY
+## [Unreleased]
 
-The project follows:
+**Current Implementation Status:** Active MVP (Token Architecture, 120-Combination JSON Theme Builder, Automated Validators, Strict WCAG 2.2 AA Contrast Audit, and Four Component Token Sets).
 
-`MAJOR.MINOR.PATCH`
+### Added — Token & Theme Implementation
+
+#### 2026-12-26 — Component Token Layer v1 & Semantic Error Text
+- **Textarea Component v1 (`3634e66`):** Added [tokens/components/textarea.json](tokens/components/textarea.json) (`component.textarea`, `24` tokens: `base` 11, `state` 11, `validation` 2) with comfortable vertical inset (`inset.comfortable`), `lineHeight.body`, sparse overrides, additive focus ring, and `disabled.placeholder` mapped to `semantic.color.text.disabled`. Component layer reached **`116` tokens** across **4 components** (`394` total source tokens).
+- **Select Component v1 (`48f2b08`):** Added [tokens/components/select.json](tokens/components/select.json) (`component.select`, `27` tokens: `base` 12, `state` 13, `validation` 2) as a trigger-focused single-select token contract with `base.indicatorGap`, `state.default.indicator`, and `state.disabled.indicator`.
+- **Accessible Semantic Error Text (`99443f3`):** Added `semantic.color.text.error` (`{primitive.color.red.scale800}` in light mode, `{primitive.color.red.scale200}` in dark mode) for error messages on neutral surfaces without altering `semantic.color.error.foreground`, and added required WCAG 2.2 AA `4.5:1` contrast checks across `surface.{canvas,default,subtle,muted}` (`480/480` pairs PASS, bringing strict audit totals to `14,880` total / `10,920` required pairs PASS with `0` failures). Semantic layer reached **`118` tokens**.
+- **Input Component v1 (`6c11515`):** Added [tokens/components/input.json](tokens/components/input.json) (`component.input`, `24` tokens: `base` 11, `state` 11, `validation` 2) for single-line text inputs.
+- **Button Component v1 & Component Validation Pipeline (`0b0b1f5`):**
+  - Added [tokens/components/button.json](tokens/components/button.json) (`component.button`, `41` tokens across `base` and `variant.{primary,secondary,tertiary}`).
+  - Added [scripts/validate_components.py](scripts/validate_components.py) enforcing strict `{semantic.*}`-only component references, `camelCase`, duplicate-key detection, circular reference detection, and `$type` compatibility (`VAL-001`–`VAL-011`).
+  - Integrated read-only component validation and resolution across all 120 themes in [scripts/build_theme.py](scripts/build_theme.py).
+  - Expanded [tokens/semantic/dimension.json](tokens/semantic/dimension.json) to `26` tokens (`inset.*`, `borderWidth.*`, `focus.{ringWidth,ringOffset}`) and added dark-mode disabled action overrides in [tokens/themes/modes/dark.json](tokens/themes/modes/dark.json).
+
+#### 2026-12-24 — Complete Token System, 120-Theme Builder & Strict WCAG Audit (`8491dd9`)
+- **Primitive Token Layer (`160` tokens):**
+  - Expanded [tokens/primitives/color.json](tokens/primitives/color.json) to `116` tokens (`60` brand palette tokens across 20 palettes in 6 categories, `36` neutral tokens with 12 steps per profile including `neutral400`, `neutral600`, and `neutral800`, and `20` status color tokens across `scale50`–`scale800`).
+  - Added [tokens/primitives/spacing.json](tokens/primitives/spacing.json) (`21` tokens: `13` spacing + `8` radius) and [tokens/primitives/typography.json](tokens/primitives/typography.json) (`23` tokens).
+- **Semantic Token Foundation:** Expanded [tokens/semantic/color.json](tokens/semantic/color.json) and added [tokens/semantic/dimension.json](tokens/semantic/dimension.json) and [tokens/semantic/typography.json](tokens/semantic/typography.json).
+- **120-Combination Theme System:** Added [tokens/themes/themes.json](tokens/themes/themes.json) (sole authoritative registry and `theme.registry.default`), mode mappings (`light.json`, `dark.json`), and configurations (`brand-palettes.json`, `neutral-profiles.json`).
+- **Automated Tooling (Python 3 standard library):**
+  - Added [scripts/validate_primitives.py](scripts/validate_primitives.py) for DTCG 2025.10 / `TOK-ARCH-001` primitive validation.
+  - Added [scripts/build_theme.py](scripts/build_theme.py) for deterministic, atomic theme generation into `build/themes/*.json` with explicit ownership enforcement.
+  - Added [scripts/audit_theme_accessibility.py](scripts/audit_theme_accessibility.py) (`--strict`) for automated WCAG 2.2 AA contrast auditing across all `120` theme combinations (`0` failures).
+
+#### 2026-12-18 to 2026-12-21 — Color Token Foundation Milestones
+- **Python Cache Ignore (`4ef27ca`, 2026-12-21):** Updated [.gitignore](.gitignore) to ignore `__pycache__/` and `*.py[cod]`.
+- **Color Token Architecture Finalization (`8566225`, 2026-12-20):** Aligned color token structures and [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md).
+- **Semantic Border Contrast Fix (`713027c`, 2026-12-19):** Introduced WCAG 3:1 compliant `scale400` status border primitives (`#4B9467`, `#C56666`, `#B67938`, `#6180D0`).
+- **Initial Primitive & Semantic Color Tokens (`678322f`, 2026-12-18):** Created initial DTCG JSON files for `tokens/primitives/color.json` and `tokens/semantic/color.json`.
+
+### Changed — Documentation Synchronization (Working Tree, Uncommitted, 2026-12-26)
+- **Phase 1 — Entry & Usage Documentation:** Rewrote [README.md](README.md) to reflect actual structure, inventory (`394` tokens), and Quick Start; created [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md).
+- **Phase 2 — Reference & Architecture Synchronization:** Synchronized [docs/TOKEN-REFERENCE.md](docs/TOKEN-REFERENCE.md) and [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) with actual JSON counts, HEX values, `camelCase` naming, curly-brace vs `$ref` boundaries, and DTCG Format vs Resolver boundaries.
+- **Phase 3 — AI Agent Readiness:** Created [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md) with mandatory workflow, token selection rules, anti-patterns, validation matrix, and prompt-ready instructions.
+- **Phase 4 — Historical & Foundation Synchronization:** Synchronized `CHANGELOG.md`, [docs/MASTER-SPECIFICATION.md](docs/MASTER-SPECIFICATION.md), [docs/DECISION-REGISTER.md](docs/DECISION-REGISTER.md), and all seven foundation documents under `foundations/`.
+
+### Capability Status Summary
+
+| Category | Status |
+|---|---|
+| Primitive (`160`), Semantic (`118`), Component (`116`: Button, Input, Select, Textarea) JSON tokens | **Implemented** |
+| 120-combination deterministic JSON theme builder (`scripts/build_theme.py`) | **Implemented** |
+| Automated primitive & component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`) | **Implemented** |
+| Automated strict WCAG 2.2 AA contrast audit across `120` themes (`scripts/audit_theme_accessibility.py --strict`) | **Implemented** |
+| CSS Custom Properties & multi-platform generators (`CSS`, `TypeScript`, `Dart`) | **Planned / Not Implemented** |
+| Consolidated distribution bundle (`tokens.json`) | **Planned / Not Implemented** |
+| JSON Pointer (`$ref`) resolution & DTCG Resolver Module 2025.10 standard resolver document | **Planned / Not Implemented** |
+| Shadow, elevation, opacity, overlay, blur, motion, layout, and breakpoint JSON token packages | **Planned / Not Implemented** |
+| Production UI framework components & manual browser/screen-reader accessibility testing | **Planned / Not Implemented** |
+| Dedicated AI skill package (`SKILL.md`) | **Planned / Not Implemented** |
+
+---
+
+## [0.1.0] — Initial Documentation Draft (2026-12-17 – 2026-12-18)
+
+**Status:** Historical Initial Draft Baseline (`b22db83`, `879ad78`, `a257b30`, `1f492b9`)
+
+### Added
+- **Repository Initialization (`b22db83`, 2026-12-17):** Initial `README.md` and `.gitignore`.
+- **Master Documentation (`879ad78`, 2026-12-17):** Initial `docs/MASTER-SPECIFICATION.md`, `docs/DECISION-REGISTER.md` (`DEC-001`–`DEC-086`), `docs/TOKEN-REFERENCE.md`, and `CHANGELOG.md`.
+- **Core Foundation Documents (`a257b30`, 2026-12-18):** Initial foundation documents under `foundations/` (`accessibility`, `color`, `layout-grid`, `responsive`, `spacing`, `typography`, `visual-effects`).
+- **Token Architecture Specification (`1f492b9`, 2026-12-18):** Initial `tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md` (`TOK-ARCH-001`).
+
+---
+
+## Versioning & Change Record Policy
+
+This repository follows Semantic Versioning (`MAJOR.MINOR.PATCH`):
 
 | Version Type | Purpose |
 |---|---|
-| MAJOR | Breaking changes to architecture or compatibility |
-| MINOR | New features or backward-compatible system changes |
-| PATCH | Corrections and small improvements |
+| `MAJOR` | Breaking changes to architecture, token paths, or compatibility |
+| `MINOR` | Backward-compatible token, component, theme, or tooling additions |
+| `PATCH` | Non-breaking corrections, contrast fixes, and documentation updates |
 
-# CHANGE RECORD POLICY
-
-Every future change should include:
-
-- Version.
-- Date.
-- Change category.
-- Description.
-- Reason.
-- Impact.
-- Related decisions.
-- Migration instructions when necessary.
-
-# RELEASE PRINCIPLE
-
-A documented decision is not automatically an implemented feature.
-
-A release requires the relevant quality gates to pass.
-
-**Current Project Status:** Documentation Draft — not yet technically validated or released.
+Every release entry must record the version (or `[Unreleased]`), verified date and commit identifiers, change category, scope, impact, and clear distinction between **Implemented** and **Planned / Not Implemented** capabilities. A documented decision is not automatically an implemented feature.

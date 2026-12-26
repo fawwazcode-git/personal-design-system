@@ -1,37 +1,137 @@
 # Personal Design System
 
-A reusable, adaptive design system for human designers and AI agents.
+A modular, platform-agnostic JSON design token system for human developers and AI agents, built on the DTCG Design Tokens Format Module 2025.10 baseline.
 
-## Design Direction
+## Overview & Purpose
 
-- Design Identity: Modern Minimalist
-- Design Approach: Adaptive
-- Color Approach: Balanced
-- Scope: Multi-Medium Design System
+Personal Design System provides a machine-readable, accessibility-validated token foundation designed to keep visual decisions consistent across projects without locking every project into a single look.
 
-## Purpose
+Core principles:
 
-This repository defines reusable design foundations, tokens, components,
-design profiles, medium-specific guidelines, governance rules, and
-validation standards.
+- **Design Identity:** Modern Minimalist — clarity and structure before decoration.
+- **Design Approach:** Adaptive — composable themes without breaking core rules.
+- **Color Approach:** Balanced — neutral foundation, selectable brand identity, independent semantic status colors.
+- **Layered Token Architecture:** `Primitive → Semantic → Component`, with themes providing composable semantic mappings.
+- **Accessibility by Design:** WCAG 2.2 Level AA contrast targets (`4.5:1` normal text, `3:1` UI components and focus indicators) validated across all supported theme combinations.
+
+## Current Implementation & Token Inventory
+
+The repository currently implements **394 source tokens** across three token layers plus a **120-combination** deterministic theme builder and automated WCAG 2.2 contrast auditor:
+
+| Layer | Files | Token Count |
+|---|---|---:|
+| **Primitive** | `tokens/primitives/{color,spacing,typography}.json` (`116` color, `21` spacing/radius, `23` typography) | **160** |
+| **Semantic** | `tokens/semantic/{color,dimension,typography}.json` (`70` color, `26` dimension, `22` typography) | **118** |
+| **Component** | `tokens/components/{button,input,select,textarea}.json` (`4` components) | **116** |
+| **Total Source Tokens** | **10 modular token source files** | **394** |
+
+### Implemented Component Token Sets
+
+Component token files define declarative visual contracts referencing `{semantic.*}` tokens only. They are **not** ready-made UI framework components (such as React, Vue, or CSS libraries).
+
+| Component | Namespace | Source File | Tokens | Scope (v1) |
+|---|---|---|---:|---|
+| **Button v1** | `component.button` | [tokens/components/button.json](tokens/components/button.json) | 41 | `base` + `primary`, `secondary`, `tertiary` variants (`default`, `hover`, `active`, `disabled`, additive `focus`) |
+| **Input v1** | `component.input` | [tokens/components/input.json](tokens/components/input.json) | 24 | Single-line text input (`base`, `state`, `validation`) |
+| **Select v1** | `component.select` | [tokens/components/select.json](tokens/components/select.json) | 27 | Trigger-focused single-selection control with trailing indicator (`base`, `state`, `validation`) |
+| **Textarea v1** | `component.textarea` | [tokens/components/textarea.json](tokens/components/textarea.json) | 24 | Multiline text input (`base`, `state`, `validation`) |
+
+### Theme System
+
+Theme composition combines three independent dimensions defined in [tokens/themes/themes.json](tokens/themes/themes.json):
+
+- **2 Modes:** `light`, `dark`
+- **20 Brand Palettes** across **6 categories** (`technologyCorporate`, `natureSustainability`, `luxuryPremium`, `foodBeverage`, `creativeDigital`, `minimalEditorial`)
+- **3 Neutral Profiles:** `pureNeutral`, `coolNeutral`, `warmNeutral`
+- **Total:** `2 × 20 × 3 = 120` supported theme combinations
+- **Default Configuration (`theme.registry.default`):** `light` / `technologyCorporate.corporateBlue` / `pureNeutral`
 
 ## Repository Structure
 
-- `docs/` — Main system documentation
-- `foundations/` — Core design foundations
-- `tokens/` — Machine-readable design tokens
-- `components/` — Component specifications
-- `profiles/` — Adaptive design profiles
-- `mediums/` — Medium-specific design guidelines
-- `governance/` — System governance and AI rules
-- `validation/` — Quality assurance and validation
-- `examples/` — Practical implementation examples
-- `skills/` — AI skill instructions
+```text
+personal-design-system/
+├── README.md                                  # Project entry point
+├── CHANGELOG.md                               # Version history
+├── docs/
+│   ├── USAGE-AND-THEME-GUIDE.md               # Operational CLI, theme, and consumption guide
+│   ├── AI-AGENT-USAGE.md                      # Operational guide and rules for AI coding agents
+│   ├── TOKEN-REFERENCE.md                     # Human-readable token reference
+│   ├── MASTER-SPECIFICATION.md                # Conceptual system specification
+│   └── DECISION-REGISTER.md                   # Design decision register
+├── foundations/                               # Core conceptual design foundation documents
+│   ├── accessibility/ACCESSIBILITY-FOUNDATION.md
+│   ├── color/COLOR-FOUNDATION.md
+│   ├── layout-grid/LAYOUT-GRID-FOUNDATION.md
+│   ├── responsive/RESPONSIVE-FOUNDATION.md
+│   ├── spacing/SPACING-FOUNDATION.md
+│   ├── typography/TYPOGRAPHY-FOUNDATION.md
+│   └── visual-effects/VISUAL-EFFECTS-FOUNDATION.md
+├── scripts/                                   # Python 3 standard-library validation, build, and audit CLI
+│   ├── validate_primitives.py
+│   ├── validate_components.py
+│   ├── build_theme.py
+│   └── audit_theme_accessibility.py
+├── tokens/                                    # Authoritative modular DTCG JSON sources
+│   ├── TOKEN-ARCHITECTURE-SPECIFICATION.md    # Authoritative token architecture specification
+│   ├── primitives/                            # color.json, spacing.json, typography.json
+│   ├── semantic/                              # color.json, dimension.json, typography.json
+│   ├── components/                            # button.json, input.json, select.json, textarea.json
+│   └── themes/                                # themes.json, modes/, configurations/
+└── build/                                     # Generated outputs (gitignored): themes/*.json, reports/*
+```
 
-## Project Status
+## Quick Start
 
-Draft — under development. Specifications have not yet completed
-technical validation.
+Requires **Python 3.10+** (standard library only; no external package installation is required). Run all commands from the repository root:
+
+```bash
+# 1. Validate Primitive tokens (160 tokens)
+python3 scripts/validate_primitives.py
+
+# 2. Validate Component tokens (116 tokens across 4 components)
+python3 scripts/validate_components.py
+
+# 3. Build all 120 resolved theme JSON files into build/themes/
+python3 scripts/build_theme.py --all
+
+# 4. Run strict WCAG 2.2 AA contrast audit across all 120 themes
+python3 scripts/audit_theme_accessibility.py --strict
+```
+
+To build only the default theme (`light-technologyCorporate-corporateBlue-pureNeutral.json`):
+
+```bash
+python3 scripts/build_theme.py
+```
+
+For full CLI options, theme selection, output JSON consumption, component state contracts, and troubleshooting, see [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md).
+
+## Primary Documentation
+
+- **Operational & Theme Guide:** [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md)
+- **AI Agent Usage Guide:** [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md)
+- **Token Architecture Specification:** [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md)
+- **Token Reference:** [docs/TOKEN-REFERENCE.md](docs/TOKEN-REFERENCE.md)
+- **Master Specification:** [docs/MASTER-SPECIFICATION.md](docs/MASTER-SPECIFICATION.md)
+- **Decision Register:** [docs/DECISION-REGISTER.md](docs/DECISION-REGISTER.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **Foundations:** [foundations/](foundations/)
+
+## Project Status & MVP Boundaries
+
+**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), automated WCAG 2.2 AA contrast auditing, and four Component token sets (`button`, `input`, `select`, `textarea`) are implemented and validated.
+
+### Planned / Not Implemented
+
+The following capabilities are **not** yet implemented in this repository:
+
+- CSS Custom Properties / platform token transformers (`CSS`, `TypeScript`, `Dart`) — **Planned / Not Implemented**.
+- Consolidated distribution bundle (`tokens.json`) — **Planned / Not Implemented** (current build outputs per-theme JSON files in `build/themes/`).
+- DTCG Resolver Module 2025.10 standard resolver document and JSON Pointer (`$ref`) resolution — **Planned / Not Implemented** (current builder resolves curly-brace `{...}` references using `tokens/themes/themes.json`).
+- Ready-made UI framework components (HTML/CSS/React/Flutter runtime widgets) — **Planned / Not Implemented**.
+- Additional component token sets beyond Button, Input, Select, and Textarea — **Planned / Not Implemented**.
+- Shadow, elevation, opacity, overlay, blur, motion, layout, and breakpoint JSON token packages — **Planned / Not Implemented**.
+- Dedicated AI skill package (`SKILL.md`) — **Planned / Not Implemented** (interim operational rules live in [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md)).
 
 ## Documentation Language
 
