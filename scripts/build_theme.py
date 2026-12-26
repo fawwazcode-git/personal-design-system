@@ -14,6 +14,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from audit_theme_accessibility import build_theme_filename, validate_registry
+from validate_components import (
+    discover_component_files,
+    load_and_validate_component_files,
+    resolve_component_tokens,
+)
 from validate_primitives import (
     ALLOWED_META_KEYS,
     SUPPORTED_PRIMITIVE_TYPES,
@@ -907,7 +912,7 @@ def check_unresolved(node, location="root"):
     elif isinstance(node, str) and re.search(r"\{[^{}]+\}", node):
         raise ValueError(f"Unresolved reference at {location}: {node}")
 
-def build(mode, category, palette_id, neutral):
+def build(mode, category, palette_id, neutral, components_dir=None):
     if mode not in ["light", "dark"]:
         raise ValueError(f"Unsupported mode: {mode}")
 
@@ -1032,13 +1037,36 @@ def build(mode, category, palette_id, neutral):
     resolved = resolve_references(semantic, roots)
     check_unresolved(resolved)
 
+    theme_output = {
+        "mode": mode,
+        "brandPalette": selected_brand,
+        "neutralProfile": neutral,
+        "semantic": resolved,
+    }
+
+    component_root_dir = (
+        Path(components_dir)
+        if components_dir is not None
+        else (TOKENS / "components")
+    )
+    component_files = discover_component_files(component_root_dir)
+    if component_files:
+        component_validation = load_and_validate_component_files(
+            component_files,
+            semantic_contract,
+            semantic_tree=semantic,
+            raise_on_error=True,
+        )
+        resolved_components = resolve_component_tokens(
+            component_validation["components"],
+            resolved,
+            component_validation["componentContract"],
+        )
+        check_unresolved(resolved_components, "component")
+        theme_output["component"] = resolved_components
+
     return {
-        "theme": {
-            "mode": mode,
-            "brandPalette": selected_brand,
-            "neutralProfile": neutral,
-            "semantic": resolved
-        }
+        "theme": theme_output
     }
 
 def publish_directory_atomically(staging_dir, target_dir):
@@ -1057,12 +1085,13 @@ def publish_directory_atomically(staging_dir, target_dir):
     shutil.rmtree(backup_dir, ignore_errors=True)
 
 
-def build_all_themes():
+def build_all_themes(components_dir=None, output_dir=None):
     combinations, expected_count, _, _ = load_and_validate_registry()
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    target_output = Path(output_dir) if output_dir is not None else OUTPUT
+    target_output.parent.mkdir(parents=True, exist_ok=True)
     staging_dir = Path(
-        tempfile.mkdtemp(prefix=".themes-staging-", dir=OUTPUT.parent)
+        tempfile.mkdtemp(prefix=".themes-staging-", dir=target_output.parent)
     )
     passed = 0
     failed = []
@@ -1075,7 +1104,13 @@ def build_all_themes():
             neutral = combination["neutralProfile"]
 
             try:
-                result = build(mode, category, palette, neutral)
+                result = build(
+                    mode,
+                    category,
+                    palette,
+                    neutral,
+                    components_dir=components_dir,
+                )
                 filename = build_theme_filename(combination)
                 save(staging_dir / filename, result)
                 passed += 1
@@ -1097,7 +1132,7 @@ def build_all_themes():
                 )
             raise SystemExit(1)
 
-        publish_directory_atomically(staging_dir, OUTPUT)
+        publish_directory_atomically(staging_dir, target_output)
         print("\nALL THEME COMBINATIONS: PASS")
     finally:
         if staging_dir.exists():

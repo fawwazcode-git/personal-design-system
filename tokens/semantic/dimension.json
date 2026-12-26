@@ -89,6 +89,47 @@
           "$value": "{primitive.radius.full}",
           "$description": "Fully rounded shapes, such as pills."
         }
+      },
+      "inset": {
+        "$type": "dimension",
+        "compact": {
+          "$value": "{primitive.spacing.xs}",
+          "$description": "Compact internal padding for dense controls."
+        },
+        "default": {
+          "$value": "{primitive.spacing.sm}",
+          "$description": "Default vertical internal padding for interactive controls."
+        },
+        "comfortable": {
+          "$value": "{primitive.spacing.md}",
+          "$description": "Comfortable internal padding for medium controls."
+        },
+        "spacious": {
+          "$value": "{primitive.spacing.lg}",
+          "$description": "Spacious horizontal internal padding for interactive controls."
+        }
+      },
+      "borderWidth": {
+        "$type": "dimension",
+        "none": {
+          "$value": "{primitive.spacing.none}",
+          "$description": "No border thickness."
+        },
+        "default": {
+          "$value": "{primitive.spacing.xxs}",
+          "$description": "Default border thickness for interactive controls and containers."
+        }
+      },
+      "focus": {
+        "$type": "dimension",
+        "ringWidth": {
+          "$value": "{primitive.spacing.xxs}",
+          "$description": "Thickness of the visible keyboard focus indicator ring."
+        },
+        "ringOffset": {
+          "$value": "{primitive.spacing.xxs}",
+          "$description": "Separation distance between a focused control and its focus ring."
+        }
       }
     }
   }

@@ -31,6 +31,17 @@
           "offset": "{primitive.color.neutralProfiles.pureNeutral.neutral950}"
         },
         "action": {
+          "primary": {
+            "background": {
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral800}"
+            },
+            "foreground": {
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}"
+            },
+            "border": {
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral700}"
+            }
+          },
           "destructive": {
             "border": {
               "hover": "{primitive.color.red.scale400}",
@@ -41,12 +52,17 @@
             "background": {
               "default": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
               "hover": "{primitive.color.neutralProfiles.pureNeutral.neutral800}",
-              "active": "{primitive.color.neutralProfiles.pureNeutral.neutral700}"
+              "active": "{primitive.color.neutralProfiles.pureNeutral.neutral700}",
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral800}"
+            },
+            "foreground": {
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}"
             },
             "border": {
               "default": "{primitive.color.neutralProfiles.pureNeutral.neutral500}",
               "hover": "{primitive.color.neutralProfiles.pureNeutral.neutral300}",
-              "active": "{primitive.color.neutralProfiles.pureNeutral.neutral300}"
+              "active": "{primitive.color.neutralProfiles.pureNeutral.neutral300}",
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral700}"
             }
           },
           "tertiary": {
@@ -54,6 +70,9 @@
               "default": "{primitive.color.neutralProfiles.pureNeutral.neutral900}",
               "hover": "{primitive.color.neutralProfiles.pureNeutral.neutral800}",
               "active": "{primitive.color.neutralProfiles.pureNeutral.neutral700}"
+            },
+            "foreground": {
+              "disabled": "{primitive.color.neutralProfiles.pureNeutral.neutral500}"
             }
           }
         },

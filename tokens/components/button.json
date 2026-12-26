@@ -1,0 +1,236 @@
+{
+  "component": {
+    "button": {
+      "base": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.radius.medium}",
+          "$description": "Default corner radius shared across Button v1 variants."
+        },
+        "padding": {
+          "$type": "dimension",
+          "horizontal": {
+            "$value": "{semantic.dimension.inset.spacious}",
+            "$description": "Horizontal internal padding for Button v1."
+          },
+          "vertical": {
+            "$value": "{semantic.dimension.inset.default}",
+            "$description": "Vertical internal padding for Button v1."
+          }
+        },
+        "focusRingWidth": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringWidth}",
+          "$description": "Thickness of the visible keyboard focus indicator ring for Button v1."
+        },
+        "focusRingOffset": {
+          "$type": "dimension",
+          "$value": "{semantic.dimension.focus.ringOffset}",
+          "$description": "Separation distance between Button v1 and its focus indicator ring."
+        },
+        "typography": {
+          "fontFamily": {
+            "$type": "fontFamily",
+            "$value": "{semantic.typography.fontFamily.body}",
+            "$description": "Font family for Button v1 labels."
+          },
+          "fontSize": {
+            "$type": "dimension",
+            "$value": "{semantic.typography.fontSize.bodySmall}",
+            "$description": "Font size for Button v1 labels."
+          },
+          "fontWeight": {
+            "$type": "fontWeight",
+            "$value": "{semantic.typography.fontWeight.medium}",
+            "$description": "Font weight for Button v1 labels."
+          },
+          "lineHeight": {
+            "$type": "number",
+            "$value": "{semantic.typography.lineHeight.compact}",
+            "$description": "Line height for single-line Button v1 labels."
+          },
+          "letterSpacing": {
+            "$type": "dimension",
+            "$value": "{semantic.typography.letterSpacing.normal}",
+            "$description": "Letter spacing for Button v1 labels."
+          }
+        },
+        "state": {
+          "focus": {
+            "$type": "color",
+            "ring": {
+              "$value": "{semantic.color.focus.ring}",
+              "$description": "Visible keyboard focus ring color for all Button v1 variants."
+            },
+            "offset": {
+              "$value": "{semantic.color.focus.offset}",
+              "$description": "Focus ring offset color separating the ring from Button surfaces."
+            }
+          }
+        }
+      },
+      "variant": {
+        "primary": {
+          "borderWidth": {
+            "$type": "dimension",
+            "$value": "{semantic.dimension.borderWidth.default}",
+            "$description": "Border thickness for primary Button."
+          },
+          "default": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.primary.background.default}",
+              "$description": "Default background color for primary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.primary.foreground.default}",
+              "$description": "Default label color for primary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.default}",
+              "$description": "Default border color for primary Button."
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.primary.background.hover}",
+              "$description": "Hovered background color for primary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.hover}",
+              "$description": "Hovered border color for primary Button."
+            }
+          },
+          "active": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.primary.background.active}",
+              "$description": "Pressed background color for primary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.active}",
+              "$description": "Pressed border color for primary Button."
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.primary.background.disabled}",
+              "$description": "Disabled background color for primary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.primary.foreground.disabled}",
+              "$description": "Disabled label color for primary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.primary.border.disabled}",
+              "$description": "Disabled border color for primary Button."
+            }
+          }
+        },
+        "secondary": {
+          "borderWidth": {
+            "$type": "dimension",
+            "$value": "{semantic.dimension.borderWidth.default}",
+            "$description": "Border thickness for secondary Button."
+          },
+          "default": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.secondary.background.default}",
+              "$description": "Default background color for secondary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.secondary.foreground.default}",
+              "$description": "Default label color for secondary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.secondary.border.default}",
+              "$description": "Default border color for secondary Button."
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.secondary.background.hover}",
+              "$description": "Hovered background color for secondary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.secondary.border.hover}",
+              "$description": "Hovered border color for secondary Button."
+            }
+          },
+          "active": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.secondary.background.active}",
+              "$description": "Pressed background color for secondary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.secondary.border.active}",
+              "$description": "Pressed border color for secondary Button."
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.secondary.background.disabled}",
+              "$description": "Disabled background color for secondary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.secondary.foreground.disabled}",
+              "$description": "Disabled label color for secondary Button."
+            },
+            "border": {
+              "$value": "{semantic.color.action.secondary.border.disabled}",
+              "$description": "Disabled border color for secondary Button."
+            }
+          }
+        },
+        "tertiary": {
+          "default": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.tertiary.background.default}",
+              "$description": "Default background color for tertiary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.tertiary.foreground.default}",
+              "$description": "Default label color for tertiary Button."
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.tertiary.background.hover}",
+              "$description": "Hovered background color for tertiary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.tertiary.foreground.hover}",
+              "$description": "Hovered label color for tertiary Button."
+            }
+          },
+          "active": {
+            "$type": "color",
+            "background": {
+              "$value": "{semantic.color.action.tertiary.background.active}",
+              "$description": "Pressed background color for tertiary Button."
+            },
+            "text": {
+              "$value": "{semantic.color.action.tertiary.foreground.active}",
+              "$description": "Pressed label color for tertiary Button."
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "text": {
+              "$value": "{semantic.color.action.tertiary.foreground.disabled}",
+              "$description": "Disabled label color for tertiary Button (background remains default)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -181,6 +181,29 @@ Semantic tokens reference Primitive tokens through aliases. Status color familie
 
 Implementation counts describe the current JSON files, not the completion of the entire token architecture.
 
+### 3.2.2 Current Semantic Dimension Implementation
+
+Physical file organization:
+
+- `tokens/semantic/dimension.json`
+
+Logical Semantic namespace:
+
+`semantic.dimension`
+
+The current Semantic Dimension implementation contains 26 tokens:
+
+| Group | Structure | Token Count |
+|---|---|---:|
+| Spacing | `spacing` (`inline`, `block`, `section`, `layout`) | 11 |
+| Radius | `radius` | 7 |
+| Inset | `inset` (`compact`, `default`, `comfortable`, `spacious`) | 4 |
+| Border width | `borderWidth` (`none`, `default`) | 2 |
+| Focus | `focus` (`ringWidth`, `ringOffset`) | 2 |
+| **Total** | | **26** |
+
+All Semantic Dimension tokens reference Primitive dimension tokens in `tokens/primitives/spacing.json` through `{primitive.*}` aliases and inherit group-level `$type: "dimension"`.
+
 ### 3.3 Component Tokens
 
 Component tokens define values associated with specific UI components.
@@ -209,6 +232,38 @@ Example:
   }
 }
 ```
+
+> **Note:** The example above is illustrative. Refer to Section 3.3.1 for the implemented Component Token structure and actual token paths.
+
+#### 3.3.1 Current Component Token Implementation
+
+The Component Token layer is implemented starting with **Button v1**.
+
+Physical file organization:
+
+- `tokens/components/button.json`
+
+Logical Component namespace:
+
+`component.button`
+
+The current Button v1 implementation contains 41 tokens:
+
+| Group | Structure | Token Count |
+|---|---|---:|
+| Shared base | `component.button.base` (`radius`, `padding`, `focusRingWidth`, `focusRingOffset`, `typography`, `state.focus`) | 12 |
+| Primary variant | `component.button.variant.primary` (`borderWidth` + sparse states `default`, `hover`, `active`, `disabled`) | 11 |
+| Secondary variant | `component.button.variant.secondary` (`borderWidth` + sparse states `default`, `hover`, `active`, `disabled`) | 11 |
+| Tertiary variant | `component.button.variant.tertiary` (sparse states `default`, `hover`, `active`, `disabled`; borderless) | 7 |
+| **Total** | | **41** |
+
+Component → Semantic dependency and resolution rules enforced by the current implementation (`scripts/validate_components.py` and `scripts/build_theme.py`):
+
+- Every component token `$value` must be a single curly-brace `{semantic.*}` reference; direct `{primitive.*}`, `{component.*}` (including self-references), `{theme.*}`, and raw literal values are rejected.
+- States use sparse overrides: `default` defines baseline variant properties, while `hover`, `active`, `focus`, and `disabled` define only properties that change.
+- Component validation enforces strict JSON parsing (duplicate key detection), `camelCase` naming, group-level `$type` inheritance, semantic target existence, circular reference detection, and `$type` compatibility (`VAL-001`–`VAL-011`).
+- During theme composition (`scripts/build_theme.py`), after each theme combination's `theme.semantic` tree is composed and resolved, component tokens are validated against the semantic contract and resolved read-only against that theme's composed `theme.semantic` output into `theme.component` without modifying `theme.semantic`.
+- Resolution runs deterministically across all 120 theme combinations with zero unresolved references; any component validation error halts the build atomically before publishing outputs.
 
 ### 3.4 Theme Tokens
 
@@ -499,6 +554,7 @@ tokens/
 │   ├── typography.json
 │   └── dimension.json
 ├── components/
+│   └── button.json
 └── themes/
     ├── modes/
     │   ├── light.json
@@ -528,7 +584,7 @@ File responsibilities:
 
 - `primitives/`: Raw design values.
 - `semantic/`: Purpose-based design values and the stable semantic token contract.
-- `components/`: Component-specific tokens that reference semantic tokens.
+- `components/`: Component-specific tokens that reference semantic tokens (currently `components/button.json` for `component.button`).
 - `themes/modes/`: Mode-specific semantic mappings for Light and Dark.
 - `themes/configurations/brand-palettes.json`: Available brand palette identifiers and their references to primitive brand palette values.
 - `themes/configurations/neutral-profiles.json`: Available neutral profile identifiers and their references to primitive neutral values.
@@ -714,7 +770,7 @@ The token build process follows this sequence:
 - **Post-resolution Token Integrity and Type Validation:** Verify reference integrity, circular dependencies, resolved token types, type compatibility, and theme override integrity.
 - **Theme Contract Validation:** Verify that the resolved theme preserves the required semantic token paths and compatible token types.
 - **Theme Accessibility Validation:** Validate applicable color contrast requirements for every supported theme combination.
-- **Resolved Theme Generation:** Generate deterministic resolved theme outputs for supported configurations.
+- **Resolved Theme Generation:** Generate deterministic resolved theme outputs for supported configurations, resolving implemented component tokens (`tokens/components/*.json`) read-only against each combination's composed `theme.semantic` output into `theme.component` without modifying `theme.semantic`.
 - **Platform Transformation:** Transform validated tokens into representations compatible with their target platforms.
 - **Output Generation:** Generate platform-specific outputs from validated token data.
 - **Final Validation:** Verify generated outputs against their target platform requirements and compatibility rules.
