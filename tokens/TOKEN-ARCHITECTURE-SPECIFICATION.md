@@ -558,7 +558,7 @@ The composition process must:
 6. Resolve references and validate the resulting theme.
 7. Generate the final theme output.
 
-The resolved theme is generated output, not an independently maintained source of truth. In the current implementation (`scripts/build_theme.py`), resolved theme outputs are generated as per-combination JSON files in `build/themes/<mode>-<category>-<palette>-<neutral>.json` (not CSS Custom Properties), and are contrast-audited across all 120 combinations by `scripts/audit_theme_accessibility.py --strict`.
+The resolved theme is generated output, not an independently maintained source of truth. In the current implementation (`scripts/build_theme.py`), resolved theme outputs are generated as per-combination JSON files in `build/themes/<mode>-<category>-<palette>-<neutral>.json` (not CSS Custom Properties), and are contrast-audited across all 120 combinations by `scripts/audit_theme_accessibility.py --strict`. Each generated file carries a top-level `"schemaVersion"` (currently `"1.0.0"`) alongside `"theme"`, and every `theme.semantic` and `theme.component` leaf keeps the DTCG token object structure (`"$value"` plus `"$description"`) after mode overrides and brand binding. The default output directory is `build/themes/`; `--output-dir` may select `build/` descendants (with `--all` requiring a subdirectory inside `build/`) or non-ancestor directories outside the repository, and resolved paths pointing to repository ancestors or inside the repository outside `build/` are rejected (see `docs/USAGE-AND-THEME-GUIDE.md` §5.4).
 
 #### Token Ownership and Conflict Resolution
 

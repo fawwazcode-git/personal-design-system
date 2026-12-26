@@ -82,14 +82,16 @@ Theme composition is controlled by three independent dimensions registered in [t
 
 ### Consuming Generated `build/themes/*.json`
 
-Generated theme files live at `build/themes/<mode>-<category>-<palette>-<neutral>.json` (gitignored; generate them with `python3 scripts/build_theme.py`).
+Generated theme files live at `build/themes/<mode>-<category>-<palette>-<neutral>.json` by default (gitignored; generate them with `python3 scripts/build_theme.py`). The builder accepts `--output-dir PATH` to write elsewhere (see [Section H](#h-validation-workflow) and [docs/USAGE-AND-THEME-GUIDE.md §5.4](USAGE-AND-THEME-GUIDE.md)); never assume themes were generated into a non-default directory unless you passed `--output-dir` yourself.
 
-Understand the structural difference between the two resolved subtrees:
+Every generated file has two top-level keys: `"schemaVersion"` (currently `"1.0.0"`, the theme output contract version) and `"theme"` (`mode`, `brandPalette`, `neutralProfile`, `semantic`, `component`).
 
-- **`theme.semantic.*` (`118` tokens):** Contains `color`, `dimension`, and `typography`. Tokens preserved from the semantic foundation wrap their value in `{"$value": ..., "$description": ...}`, whereas mode-overridden or brand-bound tokens under `theme.semantic.color.*` (such as `text.primary` or `surface.default`) resolve directly to the color object `{"colorSpace": "srgb", "components": [...], "hex": "..."}`.
-- **`theme.component.*` (`136` tokens):** Contains `button`, `checkbox`, `input`, `select`, and `textarea` resolved read-only against that theme's composed `theme.semantic` tree. Every leaf token is a DTCG object containing `"$value"` (plus `"$description"` and optional `"$type"`).
+Both resolved subtrees use the same DTCG token leaf structure:
 
-Always unwrap resolved values defensively when mapping JSON into a consuming app:
+- **`theme.semantic.*` (`118` tokens):** Contains `color`, `dimension`, and `typography`. **Every** semantic leaf, including mode-overridden and brand-bound color tokens such as `text.primary`, `surface.default`, or `action.primary.background.default`, is a token object `{"$value": ..., "$description": ...}`. Mode overrides and brand bindings replace only `"$value"`; `"$description"` is preserved. Semantic leaves do not carry their own `"$type"`: the effective `$type` is inherited from the nearest ancestor group.
+- **`theme.component.*` (`136` tokens):** Contains `button`, `checkbox`, `input`, `select`, and `textarea` resolved read-only against that theme's composed `theme.semantic` tree. Every leaf token is a DTCG object containing `"$value"` and `"$description"`; `"$type"` appears on a leaf or is inherited from its group.
+
+There are no bare (unwrapped) leaves in the semantic or component trees. Always read the resolved value from `"$value"`; the helper below is kept only as a defensive guard:
 
 ```js
 const unwrap = (node) =>
@@ -199,15 +201,25 @@ python3 scripts/validate_primitives.py [files ...]
 # 2. Validate Component tokens (defaults to tokens/components/*.json)
 python3 scripts/validate_components.py [files ...]
 
-# 3. Build theme(s) into build/themes/*.json
+# 3. Build theme(s) into build/themes/*.json (default output directory)
 python3 scripts/build_theme.py                                                          # default theme from themes.json
 python3 scripts/build_theme.py --mode dark --category creativeDigital \
   --palette digitalViolet --neutral coolNeutral                                         # single custom combination
 python3 scripts/build_theme.py --all                                                    # all 120 combinations (atomic)
+python3 scripts/build_theme.py --all --output-dir /tmp/pds-themes                       # custom output directory (see restrictions below)
 
 # 4. Run WCAG 2.2 AA contrast audit across all 120 built themes (writes build/reports/*)
 python3 scripts/audit_theme_accessibility.py --strict
 ```
+
+`--output-dir` rules (verified against `scripts/build_theme.py`):
+
+- Default (no flag): `build/themes/`. The default path goes through the same validation as an explicit path.
+- Inside the repository, output must be inside `build/` (`build/` itself is accepted for single-theme builds, while `--all` requires a strict subdirectory inside `build/` so `build/reports/` is not deleted). Repository root, ancestors of the repository root (`..`, `../..`, `~`), `scripts/`, `docs/`, `.git/`, `tokens/`, and any other repository path outside `build/` are rejected (`THEME BUILD FAILED: Invalid --output-dir ...`, exit code `1`).
+- Paths are fully resolved before checking, so a symlink (including a symlinked `build/`) that resolves into an ancestor of the repository root or a prohibited repository path is rejected. Symlinks to non-ancestor directories outside the repository are supported.
+- Non-ancestor directories outside the repository are supported.
+- `--all` replaces the target directory atomically from a staging directory, so any other contents of that directory are removed. Never point `--all --output-dir` at a directory that holds unrelated files. Single-theme builds only write one file.
+- `scripts/audit_theme_accessibility.py` reads only `build/themes/`; it cannot audit themes written to a custom `--output-dir`.
 
 ### Automated vs. Manual Verification Matrix
 

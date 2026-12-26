@@ -29,7 +29,12 @@ from validate_primitives import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKENS = ROOT / "tokens"
-OUTPUT = ROOT / "build" / "themes"
+BUILD_DIR = ROOT / "build"
+OUTPUT = BUILD_DIR / "themes"
+
+THEME_OUTPUT_SCHEMA_VERSION = "1.0.0"
+GENERATED_FILE_MODE = 0o644
+GENERATED_DIR_MODE = 0o755
 
 PRIMITIVE_FILES = (
     "color.json",
@@ -96,6 +101,72 @@ def load_token_layer(layer_dir, layer_key, filenames):
     return assembled
 
 
+def apply_permissions(path, mode):
+    if os.name == "nt":
+        return
+    try:
+        os.chmod(path, mode)
+    except NotImplementedError:
+        return
+    except OSError as error:
+        raise OSError(
+            f"Failed to set permissions {oct(mode)} on '{path}': {error}"
+        ) from error
+
+
+def resolve_output_dir(output_dir, *, allow_build_root=True):
+    if output_dir is None:
+        output_dir = OUTPUT
+    if not isinstance(output_dir, (str, os.PathLike)):
+        raise ValueError("Invalid --output-dir: expected a filesystem path")
+    raw = os.fspath(output_dir)
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError("Invalid --output-dir: path must not be empty")
+    if "\x00" in raw:
+        raise ValueError("Invalid --output-dir: path contains null byte")
+
+    target = Path(raw).expanduser().resolve()
+    if target == target.parent:
+        raise ValueError(
+            f"Invalid --output-dir '{target}': cannot use filesystem root"
+        )
+
+    resolved_root = ROOT.resolve()
+    if target in resolved_root.parents:
+        raise ValueError(
+            f"Invalid --output-dir '{target}': cannot use an ancestor directory "
+            f"of repository root '{resolved_root}'"
+        )
+
+    # The allowed build location is the lexical ROOT/build path. It is not
+    # resolved, so a ROOT/build symlink into another repository directory
+    # cannot widen the allowed area.
+    resolved_build = resolved_root / BUILD_DIR.relative_to(ROOT)
+    is_inside_root = (target == resolved_root) or (resolved_root in target.parents)
+    is_inside_build = (target == resolved_build) or (resolved_build in target.parents)
+    if is_inside_root and not is_inside_build:
+        raise ValueError(
+            f"Invalid --output-dir '{target}': output directories inside the "
+            f"repository must be within '{resolved_build}'"
+        )
+    if not allow_build_root and target == resolved_build:
+        raise ValueError(
+            f"Invalid --output-dir '{target}': --all requires a subdirectory "
+            f"inside '{resolved_build}' (cannot replace '{resolved_build}' itself)"
+        )
+
+    if target.exists() and not target.is_dir():
+        raise ValueError(
+            f"Invalid --output-dir '{target}': path exists and is not a directory"
+        )
+    for ancestor in target.parents:
+        if ancestor.exists() and not ancestor.is_dir():
+            raise ValueError(
+                f"Invalid --output-dir '{target}': ancestor '{ancestor}' is not a directory"
+            )
+    return target
+
+
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(data, indent=2) + "\n"
@@ -104,6 +175,7 @@ def save(path, data):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
             tmp_file.write(content)
+        apply_permissions(tmp_path, GENERATED_FILE_MODE)
         os.replace(tmp_path, path)
     except Exception:
         tmp_path.unlink(missing_ok=True)
@@ -121,7 +193,15 @@ def load_and_validate_registry():
 def deep_merge(base, override):
     result = copy.deepcopy(base)
     for key, value in override.items():
-        if key in result and isinstance(result[key], dict) and isinstance(value, dict):
+        if key in result and isinstance(result[key], dict) and "$value" in result[key]:
+            merged_token = copy.deepcopy(result[key])
+            if isinstance(value, dict) and "$value" in value:
+                for meta_key, meta_value in value.items():
+                    merged_token[meta_key] = copy.deepcopy(meta_value)
+            else:
+                merged_token["$value"] = copy.deepcopy(value)
+            result[key] = merged_token
+        elif key in result and isinstance(result[key], dict) and isinstance(value, dict):
             result[key] = deep_merge(result[key], value)
         else:
             result[key] = copy.deepcopy(value)
@@ -440,6 +520,7 @@ def validate_mode_mappings(mode_mapping, semantic_contract, roots, mode, prefix=
                         f"Invalid token override in mode '{mode}' at '{dotted}': "
                         f"unexpected key(s) {', '.join(extra_meta + non_meta)}"
                     )
+                _validate_node_metadata(value, dotted, f"mode '{mode}'")
                 if "$type" in value and value["$type"] != expected_type:
                     raise ValueError(
                         f"Incompatible type in mode '{mode}' at '{dotted}': "
@@ -530,7 +611,7 @@ def verify_semantic_contract(
             "Invalid composed semantic structure: expected an object"
         )
 
-    allowed_bare_overrides = set(mode_overridden_paths or ())
+    _ = mode_overridden_paths
     missing = []
     missing_value = []
     incompatible_type = []
@@ -561,17 +642,6 @@ def verify_semantic_contract(
             if effective_type != expected_type:
                 incompatible_type.append(
                     f"{dotted} (expected '{expected_type}', got '{effective_type}')"
-                )
-        elif (
-            path_tuple in allowed_bare_overrides
-            and (
-                (isinstance(current, str) and bool(REFERENCE_PATTERN.fullmatch(current)))
-                or is_value_compatible_with_type(current, expected_type)
-            )
-        ):
-            if inherited_type != expected_type:
-                incompatible_type.append(
-                    f"{dotted} (expected '{expected_type}', got '{inherited_type}')"
                 )
         else:
             missing_value.append(dotted)
@@ -1066,10 +1136,12 @@ def build(mode, category, palette_id, neutral, components_dir=None):
         theme_output["component"] = resolved_components
 
     return {
-        "theme": theme_output
+        "schemaVersion": THEME_OUTPUT_SCHEMA_VERSION,
+        "theme": theme_output,
     }
 
 def publish_directory_atomically(staging_dir, target_dir):
+    apply_permissions(staging_dir, GENERATED_DIR_MODE)
     if not target_dir.exists():
         staging_dir.rename(target_dir)
         return
@@ -1088,7 +1160,7 @@ def publish_directory_atomically(staging_dir, target_dir):
 def build_all_themes(components_dir=None, output_dir=None):
     combinations, expected_count, _, _ = load_and_validate_registry()
 
-    target_output = Path(output_dir) if output_dir is not None else OUTPUT
+    target_output = resolve_output_dir(output_dir, allow_build_root=False)
     target_output.parent.mkdir(parents=True, exist_ok=True)
     staging_dir = Path(
         tempfile.mkdtemp(prefix=".themes-staging-", dir=target_output.parent)
@@ -1146,14 +1218,24 @@ def main():
     parser.add_argument("--palette", default=None)
     parser.add_argument("--neutral", default=None)
     parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Directory where generated theme JSON files are written (defaults to build/themes)"
+    )
+    parser.add_argument(
         "--all",
         action="store_true",
         help="Build all registered theme combinations"
     )
     args = parser.parse_args()
 
+    target_output = resolve_output_dir(
+        args.output_dir,
+        allow_build_root=not args.all,
+    )
+
     if args.all:
-        build_all_themes()
+        build_all_themes(output_dir=target_output)
         return
 
     _, _, default_cfg, supported_modes = load_and_validate_registry()
@@ -1182,7 +1264,7 @@ def main():
     result = build(mode, category, palette, neutral)
 
     filename = f"{mode}-{category}-{palette}-{neutral}.json"
-    output_path = OUTPUT / filename
+    output_path = target_output / filename
     save(output_path, result)
 
     print("THEME COMPOSITION: PASS")
@@ -1198,5 +1280,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (KeyError, ValueError, TypeError) as error:
+    except (KeyError, ValueError, TypeError, OSError) as error:
         raise SystemExit(f"THEME BUILD FAILED: {error}")

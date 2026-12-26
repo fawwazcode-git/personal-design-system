@@ -100,6 +100,7 @@ The theme builder is [scripts/build_theme.py](../scripts/build_theme.py). Run `p
 --category CATEGORY
 --palette PALETTE
 --neutral NEUTRAL
+--output-dir OUTPUT_DIR
 --all
 ```
 
@@ -146,9 +147,40 @@ Behavior:
 - Validates the theme registry (`supportedCombinationCount`, duplicate combination detection, reference validity, full Cartesian coverage).
 - Runs pre-resolution structural validation and ownership rules across all 120 combinations.
 - Validates and resolves all implemented component token files (`tokens/components/*.json`) read-only against each theme's composed `theme.semantic` tree without modifying `theme.semantic`.
-- Publishes outputs atomically from a temporary staging directory into `build/themes/` only if all `120 / 120` combinations succeed. Any failure aborts the build with a non-zero exit code without publishing partial outputs.
+- Publishes outputs atomically from a temporary staging directory into `build/themes/` (or the directory given by `--output-dir`, see §5.4) only if all `120 / 120` combinations succeed. Any failure aborts the build with a non-zero exit code without publishing partial outputs.
 
-> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files in `build/themes/`. CSS Custom Property generation and a consolidated `tokens.json` bundle are **Planned / Not Implemented**.
+> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files (default `build/themes/`). CSS Custom Property generation and a consolidated `tokens.json` bundle are **Planned / Not Implemented**.
+
+### 5.4 Choose the Output Directory (`--output-dir`)
+
+By default, themes are written to `build/themes/`. Use `--output-dir PATH` to write them elsewhere. It works with single-theme builds and with `--all`:
+
+```bash
+python3 scripts/build_theme.py --all --output-dir /tmp/pds-themes
+python3 scripts/build_theme.py --mode dark --output-dir build/custom
+```
+
+Restrictions (enforced by `resolve_output_dir()`; the default path goes through the same validation as an explicit `--output-dir`):
+
+| Output directory | Result |
+|---|---|
+| Omitted (default `build/themes/`) | Accepted |
+| Strict descendant of `build/` (for example `build/custom`) | Accepted |
+| `build/` itself | Accepted for single-theme builds; **rejected for `--all`** (prevents replacing `build/` and deleting `build/reports/`) |
+| Any directory outside the repository that is not an ancestor of the repository root (for example `/tmp/pds-themes`) | Accepted |
+| Repository root, any ancestor of the repository root (for example `..`, `../..`, `~`), `scripts/`, `docs/`, `.git/`, `tokens/`, or any other repository path outside `build/` | Rejected: `THEME BUILD FAILED: Invalid --output-dir ...`, exit code `1` |
+| A symlink (or a symlinked `build/`) whose resolved target is an ancestor of the repository root, or inside the repository outside `build/` (or `build/` itself under `--all`) | Rejected |
+| A symlink whose resolved target is outside the repository (and not an ancestor of the repository root) | Accepted |
+| Empty path, path containing a null byte, filesystem root, or a path that (or whose ancestor) is not a directory | Rejected |
+
+The path is resolved (symlinks followed) before the check, and the allowed in-repository area is the literal `<repo>/build` path.
+
+Notes:
+
+- **`--all` replaces the target directory.** The 120 files are built in a staging directory next to the target, then swapped in atomically. Any other file already inside the target directory is removed. Use a dedicated directory.
+- A single-theme build writes only one file and leaves other files in the directory untouched.
+- **Permissions (POSIX):** each generated JSON file is set to `0644`. With `--all`, the published directory is set to `0755`. A failed `chmod` aborts the build with an error; on Windows, permission changes are skipped.
+- `scripts/audit_theme_accessibility.py` reads only `build/themes/`. To audit themes, build them into the default directory.
 
 ---
 
@@ -235,8 +267,11 @@ build/themes/<mode>-<category>-<palette>-<neutral>.json
 
 Top-level JSON schema:
 
+`schemaVersion` is the version of this theme output contract (currently `"1.0.0"`). It is a top-level sibling of `theme`, not part of the DTCG token tree.
+
 ```json
 {
+  "schemaVersion": "1.0.0",
   "theme": {
     "mode": "light",
     "brandPalette": {
@@ -253,14 +288,16 @@ Top-level JSON schema:
 }
 ```
 
-### Important Consumption Detail: Unwrapping Resolved Leaf Values
+### Important Consumption Detail: Token Leaf Structure
 
-When reading values from a generated theme JSON file:
+Every token leaf in a generated theme file keeps the DTCG token object structure, including after mode overrides and brand binding:
 
-- All tokens in `theme.component.*` and non-overridden tokens in `theme.semantic.*` (such as `theme.semantic.dimension.*`, `theme.semantic.typography.*`, and status color tokens like `theme.semantic.color.error.border`) are token objects containing `"$value"` (plus `"$description"` and optional `"$type"`).
-- Mode-overridden or brand-bound tokens in `theme.semantic.color.*` (such as `theme.semantic.color.text.primary` or `theme.semantic.color.surface.default`) resolve directly to the color value object (`{"colorSpace": "srgb", "components": [...], "hex": "..."}`) without a `"$value"` wrapper.
+- All `118` tokens in `theme.semantic.*` and all `136` tokens in `theme.component.*` are token objects containing `"$value"` and `"$description"`. This includes mode-overridden and brand-bound color tokens such as `theme.semantic.color.text.primary` or `theme.semantic.color.surface.default`.
+- Mode overrides and brand binding replace only `"$value"`; the `"$description"` is preserved. There are no bare color objects at semantic leaf positions.
+- `"$type"` is not repeated on every leaf. In `theme.semantic.*` it is declared on ancestor groups (for example `theme.semantic.color.text.$type`); in `theme.component.*` it appears on some leaves and otherwise comes from the group. Resolve the effective `$type` from the leaf or its nearest ancestor group.
+- `theme.brandPalette.primary|secondary|accent` are plain color value objects (`{ colorSpace, components, hex }`), not token objects.
 
-Use a small helper in your consumer loader so both shapes are handled cleanly:
+Read resolved values from `"$value"`. The helper below also tolerates a bare value and is optional:
 
 ```js
 function unwrapToken(node) {
@@ -387,6 +424,10 @@ Design tokens in this repository are **declarative visual contracts**, not execu
 ### `validate_primitives.py` fails with `VAL-007` on a color token
 - **Cause:** The `components` sRGB float array `[r, g, b]` does not match the `hex` value (or `colorSpace` is not `"srgb"`).
 - **Fix:** Ensure `components` contains normalized sRGB values in `[0, 1]` corresponding to the 6-digit `#RRGGBB` hex string.
+
+### `build_theme.py` fails with `Invalid --output-dir`
+- **Cause:** The `--output-dir` path is an ancestor of the repository root (`..`, `../..`, `~`), is inside the repository outside `build/`, targets `build/` itself with `--all`, resolves (through a symlink, including a symlinked `build/`) into any of those prohibited paths, is empty or contains a null byte, is the filesystem root, or exists (or has an ancestor) that is not a directory.
+- **Fix:** Use the default `build/themes/`, a subdirectory under `build/` (for example `build/custom`), or a non-ancestor directory outside the repository. See §5.4.
 
 ### `build_theme.py` fails with an ownership or semantic contract error
 - **Cause:** A brand palette or neutral profile attempts to reference outside `primitive.color.brandPalettes.*` / `primitive.color.neutralProfiles.*`, or a mode file overrides an invalid semantic path or incompatible type.
