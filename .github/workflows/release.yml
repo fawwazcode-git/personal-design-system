@@ -10,11 +10,13 @@ permissions:
 
 jobs:
   publish:
-    name: Validate, Publish npm Package & Create GitHub Release
+    name: Validate & Publish npm Package (OIDC)
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
+    outputs:
+      tarball_name: ${{ steps.pack.outputs.tarball_name }}
 
     steps:
       - name: Checkout repository
@@ -28,8 +30,34 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+          node-version: "24"
+
+      - name: Ensure npm CLI version is at least 11.5.1
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+
+          def parse_semver(raw):
+              m = re.match(r"(\d+)\.(\d+)\.(\d+)", raw.strip())
+              if not m:
+                  raise SystemExit(f"Unable to parse npm version: {raw!r}")
+              return tuple(int(part) for part in m.groups())
+
+          def current_npm():
+              return subprocess.check_output(["npm", "--version"], text=True).strip()
+
+          min_ver = (11, 5, 1)
+          ver_str = current_npm()
+          print(f"Detected npm version: {ver_str}")
+          if parse_semver(ver_str) < min_ver:
+              print("npm < 11.5.1; upgrading npm CLI for OIDC Trusted Publishing...")
+              subprocess.run(["npm", "install", "-g", "npm@latest"], check=True)
+              ver_str = current_npm()
+              print(f"Upgraded npm version: {ver_str}")
+          if parse_semver(ver_str) < min_ver:
+              raise SystemExit(f"npm version {ver_str} does not meet minimum 11.5.1")
+          print(f"npm version check PASS: {ver_str} >= 11.5.1")
+          PY
 
       - name: Verify release tag, package.json version, CHANGELOG.md, and LICENSE
         run: |
@@ -144,13 +172,16 @@ jobs:
 
           python3 scripts/validate_css.py --css-dir "$EXTRACT_DIR/package/build/css"
 
-          # Create resolved theme JSON archive and copy accessibility evidence
-          tar -czf "$RELEASE_DIR/pds-themes-json-v${VERSION}.tar.gz" -C build themes
-          cp build/reports/accessibility-audit.json "$RELEASE_DIR/accessibility-audit.json"
-          cp build/reports/accessibility-audit.md "$RELEASE_DIR/accessibility-audit.md"
+          # Assemble release artifacts into a clean directory for upload
+          ARTIFACTS_DIR="$RELEASE_DIR/artifacts"
+          mkdir -p "$ARTIFACTS_DIR"
+          cp "$TARBALL_PATH" "$ARTIFACTS_DIR/$TARBALL_NAME"
+          tar -czf "$ARTIFACTS_DIR/pds-themes-json-v${VERSION}.tar.gz" -C build themes
+          cp build/reports/accessibility-audit.json "$ARTIFACTS_DIR/accessibility-audit.json"
+          cp build/reports/accessibility-audit.md "$ARTIFACTS_DIR/accessibility-audit.md"
 
           (
-            cd "$RELEASE_DIR"
+            cd "$ARTIFACTS_DIR"
             sha256sum \
               "$TARBALL_NAME" \
               "pds-themes-json-v${VERSION}.tar.gz" \
@@ -158,26 +189,50 @@ jobs:
               "accessibility-audit.md" > SHA256SUMS.txt
           )
 
-          echo "release_dir=$RELEASE_DIR" >> "$GITHUB_OUTPUT"
+          echo "artifacts_dir=$ARTIFACTS_DIR" >> "$GITHUB_OUTPUT"
           echo "tarball_name=$TARBALL_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Publish to public npm with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          npm publish --access public --provenance "${{ steps.pack.outputs.release_dir }}/${{ steps.pack.outputs.tarball_name }}"
+      - name: Upload verified release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: ${{ steps.pack.outputs.artifacts_dir }}
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish to public npm with provenance (OIDC Trusted Publishing)
+        run: npm publish --access public --provenance "${{ steps.pack.outputs.artifacts_dir }}/${{ steps.pack.outputs.tarball_name }}"
+
+  github-release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download verified release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: release-artifacts
+
+      - name: Verify release artifact checksums
+        working-directory: release-artifacts
+        run: sha256sum -c SHA256SUMS.txt
 
       - name: Create GitHub Release with verification artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          RELEASE_DIR="${{ steps.pack.outputs.release_dir }}"
           VERSION="${GITHUB_REF_NAME#v}"
+          TARBALL_NAME="${{ needs.publish.outputs.tarball_name }}"
           gh release create "${GITHUB_REF_NAME}" \
-            "${RELEASE_DIR}/${{ steps.pack.outputs.tarball_name }}" \
-            "${RELEASE_DIR}/pds-themes-json-v${VERSION}.tar.gz" \
-            "${RELEASE_DIR}/accessibility-audit.json" \
-            "${RELEASE_DIR}/accessibility-audit.md" \
-            "${RELEASE_DIR}/SHA256SUMS.txt" \
+            "release-artifacts/${TARBALL_NAME}" \
+            "release-artifacts/pds-themes-json-v${VERSION}.tar.gz" \
+            "release-artifacts/accessibility-audit.json" \
+            "release-artifacts/accessibility-audit.md" \
+            "release-artifacts/SHA256SUMS.txt" \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "Personal Design System ${GITHUB_REF_NAME}" \
             --generate-notes
