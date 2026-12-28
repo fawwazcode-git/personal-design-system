@@ -38,6 +38,9 @@ jobs:
           python3 scripts/validate_primitives.py
           python3 scripts/validate_components.py
 
+      - name: Build consolidated Design Tokens JSON
+        run: python3 scripts/build_tokens.py
+
       - name: Build all 120 themes and run strict WCAG 2.2 AA audit
         run: |
           python3 scripts/build_theme.py --all
@@ -48,7 +51,7 @@ jobs:
           python3 scripts/build_css.py
           python3 scripts/validate_css.py
 
-      - name: Verify deterministic theme and CSS outputs
+      - name: Verify deterministic token, theme, and CSS outputs
         run: |
           python3 - <<'PY'
           import hashlib, subprocess, sys, tempfile
@@ -63,18 +66,24 @@ jobs:
 
           with tempfile.TemporaryDirectory(prefix="pds-det-") as tmp:
               tmp_path = Path(tmp)
+              tok1, tok2 = tmp_path / "tokens-1.json", tmp_path / "tokens-2.json"
               t1, t2 = tmp_path / "themes-1", tmp_path / "themes-2"
               c1, c2 = tmp_path / "css-1", tmp_path / "css-2"
+              subprocess.run([sys.executable, "scripts/build_tokens.py", "--output", str(tok1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_tokens.py", "--output", str(tok2)], check=True)
               subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t1)], check=True)
               subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t2)], check=True)
               subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c1)], check=True)
               subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c2)], check=True)
 
+              htok1 = hashlib.sha256(tok1.read_bytes()).hexdigest()
+              htok2 = hashlib.sha256(tok2.read_bytes()).hexdigest()
               ht1, ht2 = hash_dir(t1), hash_dir(t2)
               hc1, hc2 = hash_dir(c1), hash_dir(c2)
+              assert htok1 == htok2, "Consolidated tokens JSON output is not deterministic"
               assert len(ht1) == 120 and ht1 == ht2, "Theme JSON outputs are not deterministic"
               assert len(hc1) == 38 and hc1 == hc2, "CSS distribution outputs are not deterministic"
-              print(f"Determinism PASS: themes={len(ht1)}/120, css={len(hc1)}/38")
+              print(f"Determinism PASS: tokens=1/1, themes={len(ht1)}/120, css={len(hc1)}/38")
           PY
 
       - name: Verify plain-HTML smoke test references only existing CSS variables
@@ -130,7 +139,14 @@ jobs:
           )
           assert len(expected_css) == 38, f"Expected 38 CSS/manifest files, got {len(expected_css)}"
 
-          expected_total = expected_css | {"package.json", "README.md", "CHANGELOG.md", "LICENSE"}
+          expected_total = expected_css | {
+              "build/tokens/tokens.json",
+              "package.json",
+              "README.md",
+              "CHANGELOG.md",
+              "LICENSE",
+          }
+          assert len(expected_total) == 43, f"Expected 43 tarball files, got {len(expected_total)}"
           assert actual_files == expected_total, (
               f"Tarball inventory mismatch.\n"
               f"Missing: {sorted(expected_total - actual_files)}\n"
@@ -143,6 +159,9 @@ jobs:
 
           pkg = json.loads((pkg_root / "package.json").read_text(encoding="utf-8"))
           assert (pkg_root / pkg["style"]).is_file(), f"Missing style entry: {pkg['style']}"
+          assert pkg["exports"].get("./tokens") == "./build/tokens/tokens.json", (
+              f"Unexpected ./tokens export: {pkg['exports'].get('./tokens')!r}"
+          )
           for key, target in pkg["exports"].items():
               if "*" in target:
                   prefix, suffix = target.split("*", 1)
@@ -152,7 +171,12 @@ jobs:
               else:
                   assert (pkg_root / target).is_file(), f"Export target missing: {key} -> {target}"
 
-          print(f"Tarball inventory PASS: {len(actual_files)} files (38 CSS/manifest + 4 root metadata files)")
+          tokens_bundle = json.loads((pkg_root / "build/tokens/tokens.json").read_text(encoding="utf-8"))
+          assert tuple(tokens_bundle.keys()) == ("primitive", "semantic", "component"), (
+              f"Unexpected consolidated tokens roots: {tuple(tokens_bundle.keys())}"
+          )
+
+          print(f"Tarball inventory PASS: {len(actual_files)} files (38 CSS/manifest + 1 consolidated tokens JSON + 4 root metadata files)")
           PY
 
           python3 scripts/validate_css.py --css-dir "$EXTRACT_DIR/package/build/css"

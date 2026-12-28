@@ -18,7 +18,7 @@
 This document is the human-readable reference for all tokens currently implemented in the modular JSON source files under `tokens/`.
 
 - **Authoritative Source of Truth:** The modular JSON files under `tokens/primitives/`, `tokens/semantic/`, `tokens/components/`, and `tokens/themes/` are authoritative. When verifying exact sRGB components or full brand palette definitions, inspect the JSON source files directly.
-- **Declarative Boundary:** Token definitions are platform-agnostic visual contracts. They are **not** production UI components. Resolved per-theme JSON (`build/themes/*.json`) and layered CSS Custom Properties (`build/css/`) are generated from these sources; a consolidated `tokens.json` bundle and `TypeScript`/`Dart` transformers remain **Planned / Not Implemented**.
+- **Declarative Boundary:** Token definitions are platform-agnostic visual contracts. They are **not** production UI components. Consolidated DTCG Design Tokens JSON (`build/tokens/tokens.json`, exported as `@fawwazcode-git/personal-design-system/tokens`), resolved per-theme JSON (`build/themes/*.json`), and layered CSS Custom Properties (`build/css/`) are generated distribution outputs derived from the modular `tokens/` sources; `TypeScript`/`Dart` transformers remain **Planned / Not Implemented**.
 - **Lifecycle Status:**
 
 | Status | Meaning |
@@ -223,6 +223,7 @@ For complete per-token component mappings and consumer UI state precedence contr
 - **Validators:**
   - [scripts/validate_primitives.py](../scripts/validate_primitives.py) validates all `160` Primitive tokens.
   - [scripts/validate_components.py](../scripts/validate_components.py) validates all `136` Component tokens.
+- **Consolidated Tokens Builder:** [scripts/build_tokens.py](../scripts/build_tokens.py) deterministically merges the `11` authoritative modular source files into `build/tokens/tokens.json` (`primitive`, `semantic`, `component` roots; `414` tokens: `160` primitive, `118` semantic, `136` component; `254` curly-brace aliases preserved unchanged; `120` theme configurations excluded), distributed via the `@fawwazcode-git/personal-design-system/tokens` (`./tokens`) package export.
 - **Theme Builder:** [scripts/build_theme.py](../scripts/build_theme.py) composes themes deterministically and resolves implemented component tokens read-only into `build/themes/<mode>-<category>-<palette>-<neutral>.json` (`schemaVersion: "1.0.0"`).
 - **CSS Distribution Builder & Validator:** [scripts/build_css.py](../scripts/build_css.py) generates `38` layered CSS files (`build/css/`, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`) covering all `120` themes; [scripts/validate_css.py](../scripts/validate_css.py) verifies syntax, `@layer` order, `160/160` primitive parity, and `30,480/30,480` theme parity.
 - **Accessibility Auditor:** [scripts/audit_theme_accessibility.py](../scripts/audit_theme_accessibility.py) (`--strict`) audits WCAG 2.2 AA contrast across all `120` themes (`14,880` total pairs; `10,920` required pairs) and writes reports to `build/reports/accessibility-audit.{json,md}`.
@@ -251,7 +252,7 @@ For complete per-token component mappings and consumer UI state precedence contr
 | Shadow, Elevation, Opacity, Overlay, Blur, Motion JSON Tokens | **Planned / Not Implemented** | Conceptual guidelines in `foundations/visual-effects/` |
 | Layout, Container, Grid, Breakpoint, Icon Size JSON Tokens | **Planned / Not Implemented** | Conceptual guidelines in `foundations/layout-grid/` and `foundations/responsive/` |
 | Layered CSS Custom Properties Distribution (`build/css/`, `38` files, `120` themes) | **Active** | `scripts/build_css.py` + `scripts/validate_css.py` (`30,480/30,480` parity PASS) |
-| Additional Platform Transformers (`TypeScript`, `Dart`) | **Planned / Not Implemented** | Current generated outputs are resolved JSON and layered CSS |
-| Consolidated `tokens.json` Bundle | **Planned / Not Implemented** | Current outputs are per-theme JSON files in `build/themes/` |
+| Consolidated Design Tokens JSON Bundle (`build/tokens/tokens.json`) | **Active** | `scripts/build_tokens.py` (`414` tokens under `primitive`, `semantic`, `component`; `254` aliases preserved; `120` themes excluded; exported via `./tokens`) |
+| Additional Platform Transformers (`TypeScript`, `Dart`) | **Planned / Not Implemented** | Current generated outputs are consolidated DTCG JSON, per-theme resolved JSON, and layered CSS |
 | JSON Pointer (`$ref`) & DTCG Resolver Module 2025.10 Document | **Planned / Not Implemented** | Current builder uses curly-brace aliases and `tokens/themes/themes.json` |
 | Production UI Framework Components & Manual Assistive-Tech Audit | **Planned / Not Implemented** | Responsibility of consumer applications / future UI packages |

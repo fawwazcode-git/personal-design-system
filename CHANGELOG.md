@@ -9,7 +9,23 @@ The format follows a simplified Keep a Changelog structure and Semantic Versioni
 
 ## [Unreleased]
 
-_No unreleased changes yet._
+_No unreleased changes recorded yet._
+
+---
+
+## [0.2.0] - 2026-12-28
+
+**Release Scope:** Consolidated Design Tokens JSON Bundle (`@fawwazcode-git/personal-design-system@0.2.0`, `MIT` License, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`).
+
+### Added
+- **Consolidated Design Tokens JSON Bundle (`build/tokens/tokens.json`):** Added deterministic generator [scripts/build_tokens.py](scripts/build_tokens.py) (Python 3 standard library only) that recursively merges all `11` modular DTCG source files into `build/tokens/tokens.json` under the `primitive`, `semantic`, and `component` root groups (`414` tokens: `160` primitive, `118` semantic, `136` component).
+  - Preserves all `$value`, `$type`, `$description`, and `254` DTCG curly-brace token aliases unchanged without resolving references, and explicitly excludes the `120` theme combinations (`tokens/themes/`) from the consolidated bundle.
+  - Enforces strict duplicate-key, duplicate-token, metadata-key, and token-vs-group conflict detection, dynamic token count verification against sources, atomic file writes, and post-write JSON verification.
+- **npm Package Export & Build/Validation Pipeline Integration (`package.json`):** Added `build/tokens/` to `"files"`, exposed the `"./tokens": "./build/tokens/tokens.json"` export, added the `"build:tokens"` npm script, and integrated `build:tokens` into both the `build` and `validate` scripts.
+
+### Changed
+- **CI & Release Workflow Integration (`.github/workflows/ci.yml`, `.github/workflows/release.yml`):** Integrated `scripts/build_tokens.py` execution and determinism verification into CI and release pipelines, updated the verified npm tarball inventory from `42` to `43` files (including `build/tokens/tokens.json`), and added automated validation for the `./tokens` export and its `primitive`/`semantic`/`component` root groups.
+- **Documentation Sync:** Updated [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md), [docs/AI-AGENT-USAGE.md](docs/AI-AGENT-USAGE.md), [docs/TOKEN-REFERENCE.md](docs/TOKEN-REFERENCE.md), [docs/MASTER-SPECIFICATION.md](docs/MASTER-SPECIFICATION.md), [docs/DECISION-REGISTER.md](docs/DECISION-REGISTER.md) (`DEC-096`, `DEC-099`, `DEC-100`), and [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) to reflect the consolidated Design Tokens JSON bundle and `./tokens` package export.
 
 ---
 

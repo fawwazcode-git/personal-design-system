@@ -105,12 +105,13 @@ jobs:
           python3 -m py_compile scripts/*.py
           python3 scripts/validate_primitives.py
           python3 scripts/validate_components.py
+          python3 scripts/build_tokens.py
           python3 scripts/build_theme.py --all
           python3 scripts/audit_theme_accessibility.py --strict
           python3 scripts/build_css.py
           python3 scripts/validate_css.py
 
-      - name: Verify deterministic theme and CSS outputs
+      - name: Verify deterministic token, theme, and CSS outputs
         run: |
           python3 - <<'PY'
           import hashlib, subprocess, sys, tempfile
@@ -125,15 +126,19 @@ jobs:
 
           with tempfile.TemporaryDirectory(prefix="pds-rel-det-") as tmp:
               tmp_path = Path(tmp)
+              tok1, tok2 = tmp_path / "tokens-1.json", tmp_path / "tokens-2.json"
               t1, t2 = tmp_path / "themes-1", tmp_path / "themes-2"
               c1, c2 = tmp_path / "css-1", tmp_path / "css-2"
+              subprocess.run([sys.executable, "scripts/build_tokens.py", "--output", str(tok1)], check=True)
+              subprocess.run([sys.executable, "scripts/build_tokens.py", "--output", str(tok2)], check=True)
               subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t1)], check=True)
               subprocess.run([sys.executable, "scripts/build_theme.py", "--all", "--output-dir", str(t2)], check=True)
               subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c1)], check=True)
               subprocess.run([sys.executable, "scripts/build_css.py", "--output-dir", str(c2)], check=True)
+              assert hashlib.sha256(tok1.read_bytes()).hexdigest() == hashlib.sha256(tok2.read_bytes()).hexdigest()
               assert hash_dir(t1) == hash_dir(t2) and len(hash_dir(t1)) == 120
               assert hash_dir(c1) == hash_dir(c2) and len(hash_dir(c1)) == 38
-              print("Release determinism PASS")
+              print("Release determinism PASS: tokens=1/1, themes=120/120, css=38/38")
           PY
 
       - name: Pack npm tarball, verify extracted contents, and assemble release artifacts
@@ -166,8 +171,41 @@ jobs:
               | {f"build/css/{b['file']}" for b in manifest["files"]["brands"]}
               | {f"build/css/{p}" for p in manifest["files"]["components"]}
           )
-          expected_total = expected_css | {"package.json", "README.md", "CHANGELOG.md", "LICENSE"}
-          assert len(expected_css) == 38 and actual_files == expected_total, "Tarball inventory mismatch"
+          expected_total = expected_css | {
+              "build/tokens/tokens.json",
+              "package.json",
+              "README.md",
+              "CHANGELOG.md",
+              "LICENSE",
+          }
+          assert len(expected_css) == 38 and len(expected_total) == 43 and actual_files == expected_total, (
+              f"Tarball inventory mismatch.\n"
+              f"Missing: {sorted(expected_total - actual_files)}\n"
+              f"Extra:   {sorted(actual_files - expected_total)}"
+          )
+
+          forbidden_prefixes = ("scripts/", "build/themes/", "build/reports/", "tokens/", "docs/", "examples/", "foundations/", ".github/")
+          leaked = [f for f in actual_files if f.startswith(forbidden_prefixes)]
+          assert not leaked, f"Prohibited files found in npm tarball: {leaked}"
+
+          pkg = json.loads((pkg_root / "package.json").read_text(encoding="utf-8"))
+          assert (pkg_root / pkg["style"]).is_file(), f"Missing style entry: {pkg['style']}"
+          assert pkg["exports"].get("./tokens") == "./build/tokens/tokens.json", (
+              f"Unexpected ./tokens export: {pkg['exports'].get('./tokens')!r}"
+          )
+          for key, target in pkg["exports"].items():
+              if "*" in target:
+                  prefix, suffix = target.split("*", 1)
+                  base_dir = pkg_root / prefix
+                  matches = list(base_dir.glob(f"*{suffix}"))
+                  assert matches, f"Wildcard export {key} -> {target} matched no files"
+              else:
+                  assert (pkg_root / target).is_file(), f"Export target missing: {key} -> {target}"
+
+          tokens_bundle = json.loads((pkg_root / "build/tokens/tokens.json").read_text(encoding="utf-8"))
+          assert tuple(tokens_bundle.keys()) == ("primitive", "semantic", "component"), (
+              f"Unexpected consolidated tokens roots: {tuple(tokens_bundle.keys())}"
+          )
           PY
 
           python3 scripts/validate_css.py --css-dir "$EXTRACT_DIR/package/build/css"

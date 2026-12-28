@@ -7,9 +7,9 @@ Operational guide for validating tokens, building resolved themes, running stric
 ## 1. Prerequisites & Setup
 
 - **Python:** Python **3.10+** (`python3`).
-- **Dependencies:** None. All six CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
+- **Dependencies:** None. All seven CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
 - **Working Directory:** Run commands from the repository root (`personal-design-system/`).
-- **Generated Directory:** Build outputs and audit reports are written to `build/` (`build/themes/`, `build/css/`, and `build/reports/`), which is gitignored and regenerated deterministically from `tokens/`.
+- **Generated Directory:** Build outputs and audit reports are written to `build/` (`build/tokens/`, `build/themes/`, `build/css/`, and `build/reports/`), which is gitignored and regenerated deterministically from `tokens/`.
 
 Verify your Python environment:
 
@@ -26,6 +26,7 @@ Run the full verification and build pipeline from the repository root:
 ```bash
 python3 scripts/validate_primitives.py
 python3 scripts/validate_components.py
+python3 scripts/build_tokens.py
 python3 scripts/build_theme.py --all
 python3 scripts/audit_theme_accessibility.py --strict
 python3 scripts/build_css.py
@@ -36,6 +37,7 @@ Expected results on a clean baseline:
 
 - Primitive validation: `3` files, `160` tokens PASS, `0` FAIL.
 - Component validation: `5` files (`button`, `checkbox`, `input`, `select`, `textarea`), `136` tokens PASS, `0` FAIL.
+- Consolidated tokens build: `11` modular source files merged into `build/tokens/tokens.json` (`414` tokens: `160` primitive, `118` semantic, `136` component; `254` aliases preserved; `120` theme configurations excluded).
 - Theme build: `120 / 120` combinations PASS, written to `build/themes/*.json`.
 - Accessibility audit (`--strict`): `120 / 120` themes PASS, `10,920 / 10,920` required contrast pairs PASS, `0` FAIL.
 - CSS build: `38` files (`37` CSS + `manifest.json`) written to `build/css/`, covering all `120` themes.
@@ -153,7 +155,7 @@ Behavior:
 - Validates and resolves all implemented component token files (`tokens/components/*.json`) read-only against each theme's composed `theme.semantic` tree without modifying `theme.semantic`.
 - Publishes outputs atomically from a temporary staging directory into `build/themes/` (or the directory given by `--output-dir`, see §5.4) only if all `120 / 120` combinations succeed. Any failure aborts the build with a non-zero exit code without publishing partial outputs.
 
-> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files (default `build/themes/`). For web CSS Custom Properties distribution (`build/css/`), use `scripts/build_css.py` (see §5.5). Additional platform transformers (`TypeScript`, `Dart`) and a consolidated `tokens.json` bundle remain **Planned / Not Implemented**.
+> **Current Output Boundary:** `scripts/build_theme.py` produces per-theme resolved JSON files (default `build/themes/`). For the consolidated DTCG Design Tokens JSON bundle (`build/tokens/tokens.json`), use `scripts/build_tokens.py` (see §5.6). For web CSS Custom Properties distribution (`build/css/`), use `scripts/build_css.py` (see §5.5). Additional platform transformers (`TypeScript`, `Dart`) remain **Planned / Not Implemented**.
 
 ### 5.4 Choose the Output Directory (`--output-dir`)
 
@@ -232,7 +234,7 @@ Consumers installing the public npm package (`MIT` License, zero runtime depende
 npm install @fawwazcode-git/personal-design-system
 ```
 
-Supported `package.json` export subpaths (mapped directly to `build/css/`):
+Supported `package.json` export subpaths (mapped directly to `build/css/` and `build/tokens/`):
 
 | Import Subpath | Package Target | Purpose |
 |---|---|---|
@@ -246,8 +248,11 @@ Supported `package.json` export subpaths (mapped directly to `build/css/`):
 | `@fawwazcode-git/personal-design-system/css/brands/*.css` | `./build/css/brands/*.css` | `20` brand palette files (with 3-way contrast rules) |
 | `@fawwazcode-git/personal-design-system/css/components` | `./build/css/components/index.css` | All `5` component alias sheets |
 | `@fawwazcode-git/personal-design-system/css/components/*.css` | `./build/css/components/*.css` | Individual component alias sheets (`button`, `checkbox`, `input`, `select`, `textarea`) |
+| `@fawwazcode-git/personal-design-system/tokens` | `./build/tokens/tokens.json` | Consolidated DTCG Design Tokens JSON (`414` tokens under `primitive`, `semantic`, `component`; `254` aliases preserved; `120` theme configs excluded) |
 
-**Package contents & exclusions:** The published npm tarball contains **42 files** (`38` files under `build/css/` plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`.
+**Consolidated tokens JSON (`build/tokens/tokens.json`):** Built deterministically from the `11` authoritative modular source files (`tokens/{primitives,semantic,components}/*.json`) via `python3 scripts/build_tokens.py` (or `npm run build:tokens`). Unlike the modular source files under `tokens/`, `build/tokens/tokens.json` is a generated distribution bundle (gitignored, never edited manually) that preserves all `$value`, `$type`, `$description`, and `254` curly-brace token aliases unchanged without including the `120` theme configurations (`tokens/themes/`).
+
+**Package contents & exclusions:** The published npm tarball contains **43 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`.
 
 **Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`, initial release `0.1.0`), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
 

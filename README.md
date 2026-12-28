@@ -16,7 +16,7 @@ Core principles:
 
 ## Current Implementation & Token Inventory
 
-The repository currently implements **414 source tokens** across three token layers, a **120-combination** deterministic JSON theme builder, a contrast-preserving **CSS Custom Properties** distribution pipeline (`38` generated files under `build/css/`), and an automated WCAG 2.2 contrast auditor:
+The repository currently implements **414 source tokens** across three token layers, a deterministic **consolidated Design Tokens JSON** bundle (`build/tokens/tokens.json`), a **120-combination** deterministic JSON theme builder, a contrast-preserving **CSS Custom Properties** distribution pipeline (`38` generated files under `build/css/`), and an automated WCAG 2.2 contrast auditor:
 
 | Layer | Files | Token Count |
 |---|---|---:|
@@ -75,6 +75,7 @@ personal-design-system/
 ├── scripts/                                   # Python 3 standard-library validation, build, and audit CLI
 │   ├── validate_primitives.py
 │   ├── validate_components.py
+│   ├── build_tokens.py
 │   ├── build_theme.py
 │   ├── build_css.py
 │   ├── validate_css.py
@@ -85,7 +86,7 @@ personal-design-system/
 │   ├── semantic/                              # color.json, dimension.json, typography.json
 │   ├── components/                            # button.json, checkbox.json, input.json, select.json, textarea.json
 │   └── themes/                                # themes.json, modes/, configurations/
-└── build/                                     # Generated outputs (gitignored): themes/*.json, css/*, reports/*
+└── build/                                     # Generated outputs (gitignored): tokens/tokens.json, themes/*.json, css/*, reports/*
 ```
 
 ## npm Installation & CSS Consumption (Consumers)
@@ -116,7 +117,35 @@ For selective loading, **always import `layers.css` first**:
 @import "@fawwazcode-git/personal-design-system/css/components/button.css";
 ```
 
-Select themes with co-located HTML attributes (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral`) on `<html>`, `<body>`, or a nested container. The npm tarball includes only `build/css/` (`38` CSS + `manifest.json` files), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`. See [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md) §5.5–§5.6 for the full export map and version compatibility matrix.
+Select themes with co-located HTML attributes (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral`) on `<html>`, `<body>`, or a nested container. The npm tarball includes `build/css/` (`38` CSS + `manifest.json` files), `build/tokens/tokens.json` (`1` consolidated DTCG JSON bundle), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`. See [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md) §5.5–§5.6 for the full CSS export map and version compatibility matrix.
+
+### Consolidated Design Tokens JSON
+
+After installing `@fawwazcode-git/personal-design-system` via `npm install` above, JavaScript and Node.js consumers can access the consolidated DTCG Design Tokens JSON bundle through the `@fawwazcode-git/personal-design-system/tokens` package export (mapped to `build/tokens/tokens.json`):
+
+```js
+// CommonJS direct import
+const tokens = require("@fawwazcode-git/personal-design-system/tokens");
+
+console.log(tokens.primitive.color.blue.scale600.$value.hex); // "#2563EB"
+console.log(tokens.semantic.color.text.primary.$value);       // "{primitive.color.neutralProfiles.pureNeutral.neutral900}"
+console.log(tokens.component.button.base.radius.$value);      // "{semantic.dimension.radius.medium}"
+```
+
+```js
+// Reading and parsing explicitly via require.resolve()
+const fs = require("node:fs");
+
+const tokensPath = require.resolve("@fawwazcode-git/personal-design-system/tokens");
+const tokens = JSON.parse(fs.readFileSync(tokensPath, "utf8"));
+```
+
+Key characteristics of the consolidated JSON bundle:
+
+- **Root Structure:** Contains three top-level groups matching the layered architecture — `primitive`, `semantic`, and `component`.
+- **Token Coverage:** Consolidates all **414** modular source tokens (`160` primitive, `118` semantic, `136` component) across the 11 authoritative source files.
+- **Preserved Aliases & DTCG Metadata:** All `254` DTCG curly-brace token aliases (`118` semantic + `136` component), along with `$value`, `$type`, and `$description` metadata, are preserved unchanged without resolution.
+- **Theme Boundary:** The `120` theme configurations are **not** included in the consolidated JSON bundle; theme distributions remain separate (layered CSS in `build/css/` via the CSS exports above, and per-theme resolved JSON in `build/themes/` via `scripts/build_theme.py`).
 
 ## Maintainer Quick Start
 
@@ -129,13 +158,17 @@ python3 scripts/validate_primitives.py
 # 2. Validate Component tokens (136 tokens across 5 components)
 python3 scripts/validate_components.py
 
-# 3. Build all 120 resolved theme JSON files into build/themes/
+# 3. Build consolidated DTCG Design Tokens JSON into build/tokens/tokens.json (414 tokens)
+#    (Optional when running `npm run build` or `npm run validate`, which already invoke `build:tokens`)
+python3 scripts/build_tokens.py
+
+# 4. Build all 120 resolved theme JSON files into build/themes/
 python3 scripts/build_theme.py --all
 
-# 4. Run strict WCAG 2.2 AA contrast audit across all 120 themes
+# 5. Run strict WCAG 2.2 AA contrast audit across all 120 themes
 python3 scripts/audit_theme_accessibility.py --strict
 
-# 5. Build & validate layered CSS Custom Properties into build/css/ (38 files, all 120 themes)
+# 6. Build & validate layered CSS Custom Properties into build/css/ (38 files, all 120 themes)
 python3 scripts/build_css.py
 python3 scripts/validate_css.py
 ```
@@ -161,14 +194,13 @@ For full CLI options, theme selection, output JSON consumption, component state 
 
 ## Project Status & MVP Boundaries
 
-**Status:** Active MVP development — Primitive, Semantic, Theme composition (120 combinations), layered CSS Custom Properties distribution (`build/css/`), automated WCAG 2.2 AA contrast auditing, and five Component token sets (`button`, `checkbox`, `input`, `select`, `textarea`) are implemented and validated.
+**Status:** Active MVP development — Primitive, Semantic, Consolidated Design Tokens JSON (`build/tokens/tokens.json`), Theme composition (120 combinations), layered CSS Custom Properties distribution (`build/css/`), automated WCAG 2.2 AA contrast auditing, and five Component token sets (`button`, `checkbox`, `input`, `select`, `textarea`) are implemented and validated.
 
 ### Planned / Not Implemented
 
 The following capabilities are **not** yet implemented in this repository:
 
 - Additional platform token transformers (`TypeScript`, `Dart`) — **Planned / Not Implemented** (layered CSS Custom Properties are implemented in `scripts/build_css.py` → `build/css/`).
-- Consolidated distribution bundle (`tokens.json`) — **Planned / Not Implemented** (current build outputs per-theme JSON files in `build/themes/`).
 - DTCG Resolver Module 2025.10 standard resolver document and JSON Pointer (`$ref`) resolution — **Planned / Not Implemented** (current builder resolves curly-brace `{...}` references using `tokens/themes/themes.json`).
 - Ready-made UI framework components (HTML/CSS/React/Flutter runtime widgets) — **Planned / Not Implemented**.
 - Additional component token sets beyond Button, Checkbox, Input, Select, and Textarea — **Planned / Not Implemented**.

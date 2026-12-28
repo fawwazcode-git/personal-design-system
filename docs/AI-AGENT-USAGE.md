@@ -25,7 +25,7 @@ Core operating principles:
 - **Layered token architecture (`Primitive → Semantic → Component`):** Themes compose alternative semantic mappings without altering semantic contracts.
 - **Declarative visual contracts, not UI components:** The repository's `414` source tokens (`160` Primitive, `118` Semantic, `136` Component) and `120` built theme JSON files define visual values only. They are **not** ready-made React, Vue, HTML, CSS, or Flutter components.
 
-> **Implementation Boundary:** Resolved theme JSON (`build/themes/*.json`) and layered CSS Custom Properties (`build/css/`) are **Implemented & Automated-Validated**. Additional platform transformers (`TypeScript`, `Dart`), consolidated `tokens.json`, JSON Pointer (`$ref`), standard DTCG Resolver Module 2025.10 documents, production UI component libraries, and `SKILL.md` automated AI skill packages remain **Planned / Not Implemented**.
+> **Implementation Boundary:** Consolidated DTCG Design Tokens JSON (`build/tokens/tokens.json`, exported as `@fawwazcode-git/personal-design-system/tokens`), resolved theme JSON (`build/themes/*.json`), and layered CSS Custom Properties (`build/css/`) are **Implemented & Automated-Validated**. Additional platform transformers (`TypeScript`, `Dart`), JSON Pointer (`$ref`), standard DTCG Resolver Module 2025.10 documents, production UI component libraries, and `SKILL.md` automated AI skill packages remain **Planned / Not Implemented**.
 
 ---
 
@@ -208,17 +208,20 @@ python3 scripts/validate_primitives.py [files ...]
 # 2. Validate Component tokens (defaults to tokens/components/*.json)
 python3 scripts/validate_components.py [files ...]
 
-# 3. Build theme(s) into build/themes/*.json (default output directory)
+# 3. Build consolidated DTCG Design Tokens JSON into build/tokens/tokens.json (414 tokens, 254 aliases preserved)
+python3 scripts/build_tokens.py [--output PATH]
+
+# 4. Build theme(s) into build/themes/*.json (default output directory)
 python3 scripts/build_theme.py                                                          # default theme from themes.json
 python3 scripts/build_theme.py --mode dark --category creativeDigital \
   --palette digitalViolet --neutral coolNeutral                                         # single custom combination
 python3 scripts/build_theme.py --all                                                    # all 120 combinations (atomic)
 python3 scripts/build_theme.py --all --output-dir /tmp/pds-themes                       # custom output directory (see restrictions below)
 
-# 4. Run WCAG 2.2 AA contrast audit across all 120 built themes (writes build/reports/*)
+# 5. Run WCAG 2.2 AA contrast audit across all 120 built themes (writes build/reports/*)
 python3 scripts/audit_theme_accessibility.py --strict
 
-# 5. Build & validate layered CSS Custom Properties into build/css/ (38 files, 120 themes)
+# 6. Build & validate layered CSS Custom Properties into build/css/ (38 files, 120 themes)
 python3 scripts/build_css.py [--output-dir PATH]
 python3 scripts/validate_css.py [--css-dir PATH]
 ```
@@ -238,6 +241,7 @@ python3 scripts/validate_css.py [--css-dir PATH]
 |---|---|---|
 | JSON syntax, duplicate keys (`VAL-009`), `camelCase` (`VAL-006`), DTCG `$type` & value rules (`VAL-001`–`VAL-007`) | Automated | `scripts/validate_primitives.py`, `scripts/validate_components.py` |
 | Component `{semantic.*}`-only dependency, circular references, `$type` compatibility (`VAL-004`, `VAL-005`, `VAL-011`) | Automated | `scripts/validate_components.py` |
+| Consolidated DTCG JSON merge (`11` modular sources → `build/tokens/tokens.json`: `414` tokens, `254` aliases, conflict checks, no themes) | Automated | `scripts/build_tokens.py` |
 | Theme registry integrity (`120` combinations), ownership rules, deterministic resolution | Automated | `scripts/build_theme.py --all` |
 | WCAG 2.2 AA contrast across `120` themes (`10,920` required pairs) | Automated | `scripts/audit_theme_accessibility.py --strict` |
 | Layered CSS syntax, `@layer` order, `160/160` primitive & `30,480/30,480` theme parity, omitted defaults, scoped containers | Automated | `scripts/build_css.py`, `scripts/validate_css.py` |
