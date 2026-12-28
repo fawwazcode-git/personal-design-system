@@ -7,7 +7,7 @@
 | Version | 0.1.0 |
 | Status | Draft |
 | Decision Status | Approved Draft |
-| Last Updated | 2026-12-26 |
+| Last Updated | 2026-12-28 |
 | Format | JSON |
 | Architecture | Platform-Agnostic |
 
@@ -1032,6 +1032,7 @@ The token build process follows this sequence:
 - **Platform Transformation:** Layered CSS Custom Properties generation is implemented (`scripts/build_css.py` → `build/css/`, validated by `scripts/validate_css.py`). Additional platform targets (`TypeScript`, `Dart`) remain **Planned / Not Implemented**.
 - **Output Generation:** Currently generates the consolidated DTCG Design Tokens JSON bundle in `build/tokens/tokens.json` (`scripts/build_tokens.py`, preserving `414` tokens and `254` aliases without theme configurations), resolved per-theme JSON files in `build/themes/`, layered CSS Custom Properties in `build/css/`, and audit reports in `build/reports/`. Additional platform outputs (`TypeScript`, `Dart`) remain **Planned / Not Implemented**.
 - **Final Validation:** Verify generated outputs against their target requirements and compatibility rules.
+
 ### Pipeline Requirements
 
 - The pipeline must be modular and tool-agnostic.

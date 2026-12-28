@@ -1,6 +1,10 @@
 # Usage & Theme Guide
 
-Operational guide for validating tokens, building resolved themes, running strict WCAG 2.2 accessibility audits, and consuming generated theme outputs in applications.
+Operational guide for consuming `@fawwazcode-git/personal-design-system` CSS and JSON distributions in applications, and for validating tokens, building resolved themes, and running strict WCAG 2.2 accessibility audits in the repository.
+
+> **Start Here by Role:**
+> - **External npm Consumers (no Python required):** Jump directly to [§5.5 Layered CSS Custom Properties](#55-build--consume-layered-css-custom-properties-buildcss) and [§5.6 npm Package Installation & Exports](#56-npm-package-installation--exports-fawwazcode-gitpersonal-design-system), then reference [§7 Theme Configuration](#7-theme-configuration) and [§10 Component State Contract](#10-component-state-contract).
+> - **Repository Maintainers (Python 3.10+ CLI):** Start at [§1 Prerequisites & Setup](#1-prerequisites--setup) through [§6 Running Strict Accessibility Audits](#6-running-strict-accessibility-audits).
 
 ---
 
@@ -224,6 +228,31 @@ python3 scripts/validate_css.py                          # verifies syntax, @lay
 <section data-pds-mode="dark" data-pds-brand="digitalViolet" data-pds-neutral="warmNeutral">
 ```
 
+**Using CSS Custom Properties (`--pds-semantic-*` and `--pds-component-*`):**
+
+```css
+.panel {
+  background: var(--pds-semantic-color-surface-default);
+  color: var(--pds-semantic-color-text-primary);
+  border: 1px solid var(--pds-semantic-color-border-default);
+}
+
+.btn-primary {
+  background: var(--pds-component-button-variant-primary-default-background);
+  color: var(--pds-component-button-variant-primary-default-text);
+  border: var(--pds-component-button-variant-primary-border-width) solid
+    var(--pds-component-button-variant-primary-default-border);
+  border-radius: var(--pds-component-button-base-radius);
+  padding: var(--pds-component-button-base-padding-vertical)
+    var(--pds-component-button-base-padding-horizontal);
+}
+
+.btn-primary:hover {
+  background: var(--pds-component-button-variant-primary-hover-background);
+  border-color: var(--pds-component-button-variant-primary-hover-border);
+}
+```
+
 > **Scoping & Import Order Rules:** Always **co-locate** `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **same theme root element** (`<html>`, `<body>`, or a self-contained nested container). Because `base.css` resets semantic defaults and `components/*.css` re-evaluates component `var()` aliases on `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`, nested partial theme roots (such as `<section data-pds-brand="forestGreen">` or `<section data-pds-mode="light">` inside a dark parent) safely fall back to `theme.registry.default` for omitted attributes without leaking parent colors. When selectively importing individual files (instead of `index.css` or `all-themes.css`), always load `layers.css` **first**. Requires browsers supporting CSS `@layer` (Chrome 99+, Firefox 97+, Safari 15.4+, Edge 99+).
 
 ### 5.6 npm Package Installation & Exports (`@fawwazcode-git/personal-design-system`)
@@ -249,12 +278,27 @@ Supported `package.json` export subpaths (mapped directly to `build/css/` and `b
 | `@fawwazcode-git/personal-design-system/css/components` | `./build/css/components/index.css` | All `5` component alias sheets |
 | `@fawwazcode-git/personal-design-system/css/components/*.css` | `./build/css/components/*.css` | Individual component alias sheets (`button`, `checkbox`, `input`, `select`, `textarea`) |
 | `@fawwazcode-git/personal-design-system/tokens` | `./build/tokens/tokens.json` | Consolidated DTCG Design Tokens JSON (`414` tokens under `primitive`, `semantic`, `component`; `254` aliases preserved; `120` theme configs excluded) |
+| `@fawwazcode-git/personal-design-system/package.json` | `./package.json` | Package metadata |
 
-**Consolidated tokens JSON (`build/tokens/tokens.json`):** Built deterministically from the `11` authoritative modular source files (`tokens/{primitives,semantic,components}/*.json`) via `python3 scripts/build_tokens.py` (or `npm run build:tokens`). Unlike the modular source files under `tokens/`, `build/tokens/tokens.json` is a generated distribution bundle (gitignored, never edited manually) that preserves all `$value`, `$type`, `$description`, and `254` curly-brace token aliases unchanged without including the `120` theme configurations (`tokens/themes/`).
+**Consuming the consolidated tokens JSON (`@fawwazcode-git/personal-design-system/tokens`):**
+
+```js
+// CommonJS
+const tokens = require("@fawwazcode-git/personal-design-system/tokens");
+const buttonRadius = tokens.component.button.base.radius.$value; // "{semantic.dimension.radius.medium}"
+```
+
+```js
+// ESM (JSON import attributes — stable by default in Node.js 18.20.5+, 20.18.3+, 22.12.0+, 23.1.0+, 24+)
+import tokens from "@fawwazcode-git/personal-design-system/tokens" with { type: "json" };
+const errorText = tokens.semantic.color.text.error.$value; // "{primitive.color.red.scale800}"
+```
+
+`build/tokens/tokens.json` is built deterministically from the `11` authoritative modular source files (`tokens/{primitives,semantic,components}/*.json`) via `python3 scripts/build_tokens.py` (or `npm run build:tokens`). Unlike the modular source files under `tokens/`, `build/tokens/tokens.json` is a generated distribution bundle (gitignored, never edited manually) that preserves all `$value`, `$type`, `$description`, and `254` curly-brace token aliases unchanged without including the `120` theme configurations (`tokens/themes/`).
 
 **Package contents & exclusions:** The published npm tarball contains **43 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`.
 
-**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`, initial release `0.1.0`), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
+**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`; initial release `0.1.0`, current release `0.2.0` adding the consolidated `./tokens` export), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
 
 ---
 

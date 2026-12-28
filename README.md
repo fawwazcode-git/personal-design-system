@@ -117,15 +117,50 @@ For selective loading, **always import `layers.css` first**:
 @import "@fawwazcode-git/personal-design-system/css/components/button.css";
 ```
 
-Select themes with co-located HTML attributes (`data-pds-mode`, `data-pds-brand`, `data-pds-neutral`) on `<html>`, `<body>`, or a nested container. The npm tarball includes `build/css/` (`38` CSS + `manifest.json` files), `build/tokens/tokens.json` (`1` consolidated DTCG JSON bundle), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`. See [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md) §5.5–§5.6 for the full CSS export map and version compatibility matrix.
+Select themes by co-locating `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on `<html>`, `<body>`, or a nested container (omitted attributes fall back to `light` / `corporateBlue` / `pureNeutral`):
+
+```html
+<html data-pds-mode="dark" data-pds-brand="digitalViolet" data-pds-neutral="coolNeutral">
+  <body>
+    <button class="btn-primary">Save changes</button>
+  </body>
+</html>
+```
+
+Consume public `--pds-semantic-*` and `--pds-component-*` custom properties in your stylesheet:
+
+```css
+body {
+  background: var(--pds-semantic-color-surface-canvas);
+  color: var(--pds-semantic-color-text-primary);
+}
+
+.btn-primary {
+  background: var(--pds-component-button-variant-primary-default-background);
+  color: var(--pds-component-button-variant-primary-default-text);
+  border: var(--pds-component-button-variant-primary-border-width) solid
+    var(--pds-component-button-variant-primary-default-border);
+  border-radius: var(--pds-component-button-base-radius);
+  padding: var(--pds-component-button-base-padding-vertical)
+    var(--pds-component-button-base-padding-horizontal);
+}
+
+.btn-primary:focus-visible {
+  outline: var(--pds-component-button-base-focus-ring-width) solid
+    var(--pds-component-button-base-state-focus-ring);
+  outline-offset: var(--pds-component-button-base-focus-ring-offset);
+}
+```
+
+The npm tarball contains **43 files**: `build/css/` (`38` CSS + `manifest.json` files), `build/tokens/tokens.json` (`1` consolidated DTCG JSON bundle), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `build/themes/`, and `build/reports/`. See [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md) §5.5–§5.6 for scoping details and version compatibility.
 
 ### Consolidated Design Tokens JSON
 
 After installing `@fawwazcode-git/personal-design-system` via `npm install` above, JavaScript and Node.js consumers can access the consolidated DTCG Design Tokens JSON bundle through the `@fawwazcode-git/personal-design-system/tokens` package export (mapped to `build/tokens/tokens.json`):
 
 ```js
-// CommonJS direct import
-const tokens = require("@fawwazcode-git/personal-design-system/tokens");
+// ESM (JSON import attributes)
+import tokens from "@fawwazcode-git/personal-design-system/tokens" with { type: "json" };
 
 console.log(tokens.primitive.color.blue.scale600.$value.hex); // "#2563EB"
 console.log(tokens.semantic.color.text.primary.$value);       // "{primitive.color.neutralProfiles.pureNeutral.neutral900}"
@@ -133,11 +168,13 @@ console.log(tokens.component.button.base.radius.$value);      // "{semantic.dime
 ```
 
 ```js
-// Reading and parsing explicitly via require.resolve()
-const fs = require("node:fs");
+// CommonJS direct import
+const tokens = require("@fawwazcode-git/personal-design-system/tokens");
 
+// Or reading and parsing explicitly via require.resolve()
+const fs = require("node:fs");
 const tokensPath = require.resolve("@fawwazcode-git/personal-design-system/tokens");
-const tokens = JSON.parse(fs.readFileSync(tokensPath, "utf8"));
+const parsedTokens = JSON.parse(fs.readFileSync(tokensPath, "utf8"));
 ```
 
 Key characteristics of the consolidated JSON bundle:
@@ -146,6 +183,31 @@ Key characteristics of the consolidated JSON bundle:
 - **Token Coverage:** Consolidates all **414** modular source tokens (`160` primitive, `118` semantic, `136` component) across the 11 authoritative source files.
 - **Preserved Aliases & DTCG Metadata:** All `254` DTCG curly-brace token aliases (`118` semantic + `136` component), along with `$value`, `$type`, and `$description` metadata, are preserved unchanged without resolution.
 - **Theme Boundary:** The `120` theme configurations are **not** included in the consolidated JSON bundle; theme distributions remain separate (layered CSS in `build/css/` via the CSS exports above, and per-theme resolved JSON in `build/themes/` via `scripts/build_theme.py`).
+
+### Package Exports
+
+All `12` subpaths declared in [package.json](package.json) `"exports"`:
+
+| Export Subpath | Target | Purpose |
+|---|---|---|
+| `./css` | `./build/css/index.css` | Default theme (`light` / `corporateBlue` / `pureNeutral`) + all `5` components |
+| `./css/all` | `./build/css/all-themes.css` | All `120` theme combinations (`layers` + `base` + `6` modes + `20` brands + `5` components) |
+| `./css/layers.css` | `./build/css/layers.css` | Mandatory first import for selective loading (`@layer` priority order) |
+| `./css/base.css` | `./build/css/base.css` | Default `118` semantic tokens on `:root` and `[data-pds-*]` theme roots |
+| `./css/primitives.css` | `./build/css/primitives.css` | Opt-in internal primitive variables (`--pds-internal-primitive-*`) |
+| `./css/manifest.json` | `./build/css/manifest.json` | Machine-readable CSS distribution metadata and schema versions |
+| `./css/modes/*.css` | `./build/css/modes/*.css` | `6` mode × neutral profile stylesheets |
+| `./css/brands/*.css` | `./build/css/brands/*.css` | `20` brand palette stylesheets (including 3-way contrast rules) |
+| `./css/components` | `./build/css/components/index.css` | All `5` component alias stylesheets |
+| `./css/components/*.css` | `./build/css/components/*.css` | Individual component stylesheets (`button`, `checkbox`, `input`, `select`, `textarea`) |
+| `./tokens` | `./build/tokens/tokens.json` | Consolidated DTCG Design Tokens JSON (`414` tokens, `254` aliases preserved) |
+| `./package.json` | `./package.json` | Package metadata |
+
+### Compatibility
+
+- **Browsers (CSS Cascade Layers `@layer`):** Chrome `99+`, Firefox `97+`, Safari `15.4+`, Edge `99+` (Baseline Widely Available per MDN Web Docs).
+- **Node.js (Consolidated JSON `/tokens`):** ESM JSON import attributes (`with { type: "json" }`) are stable by default in Node.js `v18.20.5+`, `v20.18.3+`, `v22.12.0+`, `v23.1.0+`, and `24+` (experimental support began in `v18.20.0`, `v20.10.0`, and `v21.0.0`). CommonJS `require()` works in Node.js versions supporting `package.json` `"exports"`.
+- **Python:** Python `3.10+` (standard library only) is required **only for repository maintainers** running validation and build scripts, **not** for npm package consumers.
 
 ## Maintainer Quick Start
 

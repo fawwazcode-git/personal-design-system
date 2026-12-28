@@ -4,9 +4,9 @@
 | Metadata | Value |
 |---|---|
 | Document Type | Master Specification |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Active Conceptual Specification (MVP Token Layer Implemented) |
-| Last Updated | 2026-12-26 |
+| Last Updated | 2026-12-28 |
 | Design Direction | Modern Minimalist |
 | Design Approach | Adaptive |
 | Color Approach | Balanced |
@@ -65,7 +65,7 @@ It is designed to help human creators and AI agents build:
 The conceptual system spans eight layers (with current MVP implementation status noted):
 
 1. Core Foundations *(conceptual specifications under `foundations/`, partially tokenized)*.
-2. Design Tokens *(**Implemented MVP:** 414 source tokens + 120-combination JSON theme builder)*.
+2. Design Tokens *(**Implemented MVP:** 414 source tokens, consolidated DTCG JSON bundle in `build/tokens/tokens.json`, 120-combination JSON theme builder, and layered CSS Custom Properties distribution in `build/css/`)*.
 3. Component System *(**Partially Implemented:** 5 declarative component token sets — Button, Checkbox, Input, Select, Textarea; runtime UI libraries are Planned / Not Implemented)*.
 4. Design Profiles *(conceptual guidance in Part 4)*.
 5. Medium-Specific Architecture *(conceptual guidance in Part 5)*.
