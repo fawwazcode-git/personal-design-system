@@ -8,7 +8,7 @@
 | Status | Active MVP Agent Guide |
 | Last Updated | 2026-12-28 |
 | Audience | AI Coding Agents & Human Reviewers |
-| Related Documents | [README.md](../README.md), [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md), [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) |
+| Related Documents | [README.md](../README.md), [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md), [INTEGRATION-RECIPES.md](INTEGRATION-RECIPES.md), [CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md), [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md) |
 
 ---
 
@@ -117,7 +117,7 @@ Choose the consumption path that matches your workspace role:
 
 Shared CSS & theme rules for both roles:
 
-- **Public variable prefixes:** `--pds-semantic-*` (`118` tokens) and `--pds-component-*` (`136` `var()` aliases). Never consume opt-in `--pds-internal-primitive-*` (`primitives.css`) in UI styles.
+- **Public variable prefixes:** `--pds-semantic-*` (`118` tokens) and `--pds-component-*` (`136` `var()` aliases) — see [docs/CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md) for the complete `254`-variable reference. Never consume opt-in `--pds-internal-primitive-*` (`primitives.css`) in UI styles.
 - **Theme selection:** Set `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` (exact `camelCase` registry IDs) **co-located on the same theme root element** (`<html>`, `<body>`, or a nested container). Omitted attributes safely fall back to `theme.registry.default` (`light` / `corporateBlue` / `pureNeutral`).
 - **Still consumer responsibilities:** Tailwind theme configs, TypeScript/Dart outputs, OS `prefers-color-scheme` (`System` mode) switching, and runtime HTML/JS/ARIA UI components remain the consuming application's responsibility.
 

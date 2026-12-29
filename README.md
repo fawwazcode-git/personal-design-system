@@ -65,7 +65,7 @@ Co-locate `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **sam
 </html>
 ```
 
-Consume public `--pds-semantic-*` and `--pds-component-*` custom properties in your stylesheet:
+Consume public `--pds-semantic-*` and `--pds-component-*` custom properties in your stylesheet (for the complete catalog of all `254` public CSS variables — `118` semantic and `136` component — see [docs/CSS-VARIABLE-REFERENCE.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/CSS-VARIABLE-REFERENCE.md)):
 
 ```css
 body {
@@ -174,7 +174,7 @@ All `12` subpaths declared in [package.json](package.json) `"exports"`:
 | `./tokens` | `./build/tokens/tokens.json` | Consolidated DTCG Design Tokens JSON (`414` tokens, `254` raw aliases preserved) |
 | `./package.json` | `./package.json` | Package metadata |
 
-The published npm tarball contains **43 files**: `build/css/` (`38` CSS + `manifest.json` files), `build/tokens/tokens.json` (`1` consolidated DTCG JSON bundle), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `docs/`, `examples/`, `foundations/`, `build/themes/`, and `build/reports/`.
+The published npm tarball contains **44 files**: `build/css/` (`38` CSS + `manifest.json` files), `build/tokens/tokens.json` (`1` consolidated DTCG JSON bundle), `types/css-side-effect.d.mts` (`1` side-effect-only CSS module declaration), `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` — excluding `scripts/`, `tokens/`, `docs/`, `examples/`, `foundations/`, `build/themes/`, and `build/reports/`.
 
 ### Common Consumer Issues
 
@@ -183,7 +183,7 @@ The published npm tarball contains **43 files**: `build/css/` (`38` CSS + `manif
 - **Unexpected CSS specificity overrides with selective imports:** Always import `@fawwazcode-git/personal-design-system/css/layers.css` first.
 - **Raw `"{...}"` strings from `/tokens`:** Expected behavior — `/tokens` preserves raw DTCG aliases. Use `/css` or `/css/all` for web styling.
 
-For additional troubleshooting and scoping rules, see [docs/USAGE-AND-THEME-GUIDE.md §12.1 (Consumer Troubleshooting)](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/USAGE-AND-THEME-GUIDE.md#121-consumer-troubleshooting-npm-package).
+For additional troubleshooting and scoping rules, see [docs/USAGE-AND-THEME-GUIDE.md §12.1 (Consumer Troubleshooting)](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/USAGE-AND-THEME-GUIDE.md#121-consumer-troubleshooting-npm-package). For tested consumer setups with Vite 8, TypeScript, Tailwind CSS v4, and Vanilla JavaScript, see [docs/INTEGRATION-RECIPES.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/INTEGRATION-RECIPES.md).
 
 ---
 
@@ -191,7 +191,7 @@ For additional troubleshooting and scoping rules, see [docs/USAGE-AND-THEME-GUID
 
 - **Browsers (CSS Cascade Layers `@layer`):** Chrome `99+`, Firefox `97+`, Safari `15.4+`, Edge `99+` (Baseline Widely Available per MDN Web Docs).
 - **Node.js (Consolidated JSON `/tokens` & `manifest.json`):** ESM JSON import attributes (`with { type: "json" }`) are stable by default in Node.js `v18.20.5+`, `v20.18.3+`, `v22.12.0+`, `v23.1.0+`, and `24+` (experimental support began in `v18.20.0`, `v20.10.0`, and `v21.0.0`). CommonJS `require()` works in Node.js versions supporting `package.json` `"exports"`.
-- **TypeScript:** This package does **not** currently ship `.d.ts` type declaration files (`0` `.d.ts` files).
+- **TypeScript:** Ships a side-effect-only module declaration (`types/css-side-effect.d.mts`) mapped to the extensionless CSS exports (`./css`, `./css/all`, `./css/components`) for strict `noUncheckedSideEffectImports` compatibility (verified with TypeScript `7.1.2`); JSON exports (`./tokens`, `./css/manifest.json`) infer concrete types with `"resolveJsonModule": true`. See [docs/INTEGRATION-RECIPES.md §2 (TypeScript)](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/INTEGRATION-RECIPES.md#2-typescript).
 - **Python:** Python `3.10+` (standard library only) is required **only for repository maintainers** running validation and build scripts, **not** for npm package consumers.
 
 ---
@@ -253,8 +253,11 @@ python3 scripts/build_theme.py --all
 python3 scripts/audit_theme_accessibility.py --strict
 
 # 6. Build & validate layered CSS Custom Properties into build/css/ (38 files, all 120 themes)
-python3 scripts/build_css.py
+python3 scripts/build_css.py            # or: npm run build:css
 python3 scripts/validate_css.py
+
+# 7. Verify generated public CSS Variable Reference (254 public vars; requires build/css/ from step 6)
+python3 scripts/build_css_reference.py --check   # or: npm run validate:css-reference (regenerate: npm run build:css-reference)
 ```
 
 To build only the default theme (`light-technologyCorporate-corporateBlue-pureNeutral.json`):
@@ -274,7 +277,9 @@ personal-design-system/
 ├── CHANGELOG.md                               # Version history
 ├── docs/
 │   ├── USAGE-AND-THEME-GUIDE.md               # Operational CLI, theme, and consumption guide
+│   ├── INTEGRATION-RECIPES.md                 # Verified Vite 8, TypeScript, Tailwind v4 & Vanilla JS recipes
 │   ├── AI-AGENT-USAGE.md                      # Operational guide and rules for AI coding agents
+│   ├── CSS-VARIABLE-REFERENCE.md              # Generated reference for all 254 public CSS variables
 │   ├── TOKEN-REFERENCE.md                     # Human-readable token reference
 │   ├── MASTER-SPECIFICATION.md                # Conceptual system specification
 │   └── DECISION-REGISTER.md                   # Design decision register
@@ -295,6 +300,7 @@ personal-design-system/
 │   ├── build_theme.py
 │   ├── build_css.py
 │   ├── validate_css.py
+│   ├── build_css_reference.py
 │   └── audit_theme_accessibility.py
 ├── tokens/                                    # Authoritative modular DTCG JSON sources
 │   ├── TOKEN-ARCHITECTURE-SPECIFICATION.md    # Authoritative token architecture specification
@@ -302,6 +308,8 @@ personal-design-system/
 │   ├── semantic/                              # color.json, dimension.json, typography.json
 │   ├── components/                            # button.json, checkbox.json, input.json, select.json, textarea.json
 │   └── themes/                                # themes.json, modes/, configurations/
+├── types/
+│   └── css-side-effect.d.mts                  # Side-effect-only declaration for extensionless CSS exports
 └── build/                                     # Generated outputs (gitignored): tokens/tokens.json, themes/*.json, css/*, reports/*
 ```
 
@@ -310,6 +318,8 @@ personal-design-system/
 ## Primary Documentation
 
 - **Operational & Theme Guide:** [docs/USAGE-AND-THEME-GUIDE.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/USAGE-AND-THEME-GUIDE.md)
+- **Ecosystem Integration Recipes (Vite 8, TypeScript, Tailwind v4, Vanilla JS):** [docs/INTEGRATION-RECIPES.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/INTEGRATION-RECIPES.md)
+- **CSS Variable Reference (`254` Public Variables):** [docs/CSS-VARIABLE-REFERENCE.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/CSS-VARIABLE-REFERENCE.md)
 - **AI Agent Usage Guide:** [docs/AI-AGENT-USAGE.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/AI-AGENT-USAGE.md)
 - **Token Architecture Specification:** [tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md)
 - **Token Reference:** [docs/TOKEN-REFERENCE.md](https://github.com/fawwazcode-git/personal-design-system/blob/main/docs/TOKEN-REFERENCE.md)

@@ -3,7 +3,7 @@
 Operational guide for consuming `@fawwazcode-git/personal-design-system` CSS and JSON distributions in applications, and for validating tokens, building resolved themes, and running strict WCAG 2.2 accessibility audits in the repository.
 
 > **Start Here by Role:**
-> - **External npm Consumers (no Python required):** Jump directly to [§5.5 Layered CSS Custom Properties](#55-build--consume-layered-css-custom-properties-buildcss) and [§5.6 npm Package Installation & Exports](#56-npm-package-installation--exports-fawwazcode-gitpersonal-design-system), then reference [§7 Theme Configuration](#7-theme-configuration), [§10 Component State Contract](#10-component-state-contract), and [§12.1 Consumer Troubleshooting](#121-consumer-troubleshooting-npm-package).
+> - **External npm Consumers (no Python required):** Jump directly to [§5.5 Layered CSS Custom Properties](#55-build--consume-layered-css-custom-properties-buildcss) and [§5.6 npm Package Installation & Exports](#56-npm-package-installation--exports-fawwazcode-gitpersonal-design-system), then reference [docs/INTEGRATION-RECIPES.md](INTEGRATION-RECIPES.md) (Vite 8, TypeScript, Tailwind CSS v4, Vanilla JS), [§7 Theme Configuration](#7-theme-configuration), [§10 Component State Contract](#10-component-state-contract), and [§12.1 Consumer Troubleshooting](#121-consumer-troubleshooting-npm-package).
 > - **Repository Maintainers (Python 3.10+ CLI):** Start at [§1 Prerequisites & Setup](#1-prerequisites--setup) through [§6 Running Strict Accessibility Audits](#6-running-strict-accessibility-audits) and [§12.2 Maintainer Troubleshooting](#122-maintainer-troubleshooting-repository-cli).
 
 ---
@@ -197,9 +197,11 @@ Notes:
 The CSS distribution builder is [scripts/build_css.py](../scripts/build_css.py) and its validator is [scripts/validate_css.py](../scripts/validate_css.py):
 
 ```bash
-python3 scripts/build_css.py                             # writes build/css/ (38 files)
+python3 scripts/build_css.py                             # writes build/css/ (38 files); npm run build:css
 python3 scripts/build_css.py --output-dir /tmp/pds-css   # custom output dir (same safety rules as §5.4 --all)
 python3 scripts/validate_css.py                          # verifies syntax, @layer order, 30,480/30,480 parity
+python3 scripts/build_css_reference.py                   # regenerates docs/CSS-VARIABLE-REFERENCE.md (npm run build:css-reference)
+python3 scripts/build_css_reference.py --check           # verifies 254/254 reference parity (npm run validate:css-reference; requires build/css/)
 ```
 
 `build_css.py` builds all `120` resolved themes freshly from authoritative `tokens/` sources (preventing stale `build/themes/*.json` consumption), validates `themeSchemaVersion == "1.0.0"`, and emits `38` deterministic files (`0644` files, `0755` directories, atomic swap):
@@ -213,7 +215,7 @@ python3 scripts/validate_css.py                          # verifies syntax, @lay
 - `primitives.css` (opt-in only, **not** imported by `index.css` or `all-themes.css`): `160` internal `--pds-internal-primitive-*` tokens
 - Entry points: `index.css` (default theme + all `5` components) and `all-themes.css` (all `120` theme combinations)
 
-**Naming contract:** `semantic.<path>` → `--pds-semantic-<kebab-path>`, `component.<path>` → `--pds-component-<kebab-path>`, `primitive.<path>` → `--pds-internal-primitive-<kebab-path>` (strict `camelCase` → `kebab-case`, e.g., `--pds-semantic-color-text-primary`, `--pds-component-button-base-focus-ring-width`).
+**Naming contract:** `semantic.<path>` → `--pds-semantic-<kebab-path>`, `component.<path>` → `--pds-component-<kebab-path>`, `primitive.<path>` → `--pds-internal-primitive-<kebab-path>` (strict `camelCase` → `kebab-case`, e.g., `--pds-semantic-color-text-primary`, `--pds-component-button-base-focus-ring-width`). For the complete generated catalog of all `254` public CSS custom properties (`118` semantic + `136` component), see [docs/CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md). Regenerate it with `npm run build:css-reference` (`python3 scripts/build_css_reference.py`) and verify parity with `npm run validate:css-reference` (`python3 scripts/build_css_reference.py --check`). Standalone `--check` / `npm run validate:css-reference` validates live parity against `build/css/`, so `build/css/` must exist first — run `npm run build:css` (`python3 scripts/build_css.py`) whenever CSS artifacts have not been built yet or need rebuilding (`npm run validate` runs `npm run build:css` automatically beforehand).
 
 **Theme selection (zero JavaScript required for static themes):**
 
@@ -313,9 +315,9 @@ const errorText = tokens.semantic.color.text.error.$value; // "{primitive.color.
 
 `build/tokens/tokens.json` is built deterministically from the `11` authoritative modular source files (`tokens/{primitives,semantic,components}/*.json`) via `python3 scripts/build_tokens.py` (or `npm run build:tokens`). Unlike the modular source files under `tokens/`, `build/tokens/tokens.json` is a generated distribution bundle (gitignored, never edited manually) that preserves all `$value`, `$type`, `$description`, and `254` curly-brace token aliases unchanged without including the `120` theme configurations (`tokens/themes/`).
 
-**Package contents & exclusions:** The published npm tarball contains **43 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`. The package currently ships `0` `.d.ts` TypeScript declaration files.
+**Package contents & exclusions:** The published npm tarball contains **44 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, `1` `types/css-side-effect.d.mts` side-effect-only CSS declaration, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`. Extensionless CSS exports (`./css`, `./css/all`, `./css/components`) use `types/css-side-effect.d.mts`, while JSON exports (`./tokens`, `./css/manifest.json`) infer concrete types via TypeScript's `resolveJsonModule: true` without shipping separate `.d.ts` wrappers (see [docs/INTEGRATION-RECIPES.md §2](INTEGRATION-RECIPES.md#2-typescript)).
 
-**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`; initial release `0.1.0`, the `0.2.0` release adding the consolidated `./tokens` export), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
+**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`; initial release `0.1.0`, the `0.2.0` release adding the consolidated `./tokens` export, and `0.3.0` adding conditional TypeScript side-effect declarations for extensionless CSS exports), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
 
 ---
 
@@ -563,9 +565,9 @@ Design tokens in this repository are **declarative visual contracts**, not execu
 - **Cause:** Static ESM JSON imports require `with { type: "json" }` (stable by default in Node.js `v18.20.5+`, `v20.18.3+`, `v22.12.0+`, `v23.1.0+`, and `24+`).
 - **Fix:** Include `with { type: "json" }` on supported Node.js versions, or load the file via CommonJS `require("@fawwazcode-git/personal-design-system/tokens")` / `fs.readFileSync(require.resolve(...))`.
 
-#### TypeScript type declarations not found
-- **Cause:** `@fawwazcode-git/personal-design-system` does not currently ship `.d.ts` files (`0` `.d.ts` files in the npm package).
-- **Fix:** Do not assume built-in TypeScript declarations are bundled; handle CSS/JSON module resolution according to your project's own TypeScript/bundler configuration.
+#### TypeScript module resolution errors on CSS or JSON imports
+- **Cause:** Extensionless CSS exports (`./css`, `./css/all`, `./css/components`) use the package's bundled `types/css-side-effect.d.mts` declaration (side-effect-only; default or named JS imports are intentionally rejected with `TS1192`/`TS2305`/`TS1286`), `.css`-suffixed subpaths require bundler CSS types (such as `"types": ["vite/client"]`), and JSON exports (`./tokens`, `./css/manifest.json`) require `"resolveJsonModule": true`.
+- **Fix:** Configure `tsconfig.json` and side-effect CSS imports according to [docs/INTEGRATION-RECIPES.md §2 (TypeScript)](INTEGRATION-RECIPES.md#2-typescript).
 
 ---
 

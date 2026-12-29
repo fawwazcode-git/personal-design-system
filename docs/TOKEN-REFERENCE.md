@@ -7,7 +7,7 @@
 | Version | 0.1.0 |
 | Status | Active MVP Reference |
 | Last Updated | 2026-12-26 |
-| Related Documents | [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md), [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md) |
+| Related Documents | [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md), [CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md), [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md) |
 | Token Architecture | Primitive → Semantic → Component (with Composable Themes) |
 | Source Format | DTCG Design Tokens Format Module 2025.10 (JSON) |
 
@@ -235,7 +235,7 @@ For complete per-token component mappings and consumer UI state precedence contr
 - **JSON Property Naming:** Strict `camelCase` across all layers (`primitive`, `semantic`, `component`, `theme`), enforced by automated validators (`VAL-006`).
 - **Reference Syntax (Implemented):** Curly-brace logical-path aliases such as `{primitive.color.green.scale600}` and `{semantic.color.text.primary}`.
 - **JSON Pointer (`$ref`) Syntax:** **Planned / Not Implemented** in current scripts.
-- **CSS Custom Property Output Naming (Implemented via `scripts/build_css.py`):** Deterministic `camelCase` → `kebab-case` mapping with explicit layer prefixes: `--pds-semantic-<kebab-path>` (public semantic), `--pds-component-<kebab-path>` (public component `var()` alias), and `--pds-internal-primitive-<kebab-path>` (opt-in internal `primitives.css`).
+- **CSS Custom Property Output Naming (Implemented via `scripts/build_css.py`):** Deterministic `camelCase` → `kebab-case` mapping with explicit layer prefixes: `--pds-semantic-<kebab-path>` (public semantic), `--pds-component-<kebab-path>` (public component `var()` alias), and `--pds-internal-primitive-<kebab-path>` (opt-in internal `primitives.css`). See [CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md) for the complete generated catalog of all `254` public CSS variables (`118` semantic + `136` component).
 - **Additional Platform Output Naming (`TypeScript`, `Dart`):** **Planned / Not Implemented**.
 
 ---

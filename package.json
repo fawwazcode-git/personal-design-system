@@ -1,6 +1,6 @@
 {
   "name": "@fawwazcode-git/personal-design-system",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Framework-agnostic DTCG design tokens distributed as contrast-preserving layered CSS Custom Properties and a consolidated DTCG Design Tokens JSON bundle.",
   "license": "MIT",
   "author": "Muhammad Ghani Al Fawwazi",
@@ -32,20 +32,33 @@
   "files": [
     "build/css/",
     "build/tokens/",
+    "types/css-side-effect.d.mts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
   "exports": {
-    "./css": "./build/css/index.css",
-    "./css/all": "./build/css/all-themes.css",
+    "./css": {
+      "types": "./types/css-side-effect.d.mts",
+      "style": "./build/css/index.css",
+      "default": "./build/css/index.css"
+    },
+    "./css/all": {
+      "types": "./types/css-side-effect.d.mts",
+      "style": "./build/css/all-themes.css",
+      "default": "./build/css/all-themes.css"
+    },
     "./css/layers.css": "./build/css/layers.css",
     "./css/base.css": "./build/css/base.css",
     "./css/primitives.css": "./build/css/primitives.css",
     "./css/manifest.json": "./build/css/manifest.json",
     "./css/modes/*.css": "./build/css/modes/*.css",
     "./css/brands/*.css": "./build/css/brands/*.css",
-    "./css/components": "./build/css/components/index.css",
+    "./css/components": {
+      "types": "./types/css-side-effect.d.mts",
+      "style": "./build/css/components/index.css",
+      "default": "./build/css/components/index.css"
+    },
     "./css/components/*.css": "./build/css/components/*.css",
     "./tokens": "./build/tokens/tokens.json",
     "./package.json": "./package.json"
@@ -58,7 +71,9 @@
     "audit:a11y": "python3 scripts/audit_theme_accessibility.py --strict",
     "build:css": "python3 scripts/build_css.py",
     "validate:css": "python3 scripts/validate_css.py",
+    "build:css-reference": "python3 scripts/build_css_reference.py",
+    "validate:css-reference": "python3 scripts/build_css_reference.py --check",
     "build": "npm run build:tokens && npm run build:themes && npm run build:css",
-    "validate": "npm run validate:primitives && npm run validate:components && npm run build:tokens && npm run build:themes && npm run audit:a11y && npm run build:css && npm run validate:css"
+    "validate": "npm run validate:primitives && npm run validate:components && npm run build:tokens && npm run build:themes && npm run audit:a11y && npm run build:css && npm run validate:css && npm run validate:css-reference"
   }
 }

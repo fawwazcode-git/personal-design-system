@@ -110,6 +110,7 @@ jobs:
           python3 scripts/audit_theme_accessibility.py --strict
           python3 scripts/build_css.py
           python3 scripts/validate_css.py
+          python3 scripts/build_css_reference.py --check
 
       - name: Verify deterministic token, theme, and CSS outputs
         run: |
@@ -173,12 +174,13 @@ jobs:
           )
           expected_total = expected_css | {
               "build/tokens/tokens.json",
+              "types/css-side-effect.d.mts",
               "package.json",
               "README.md",
               "CHANGELOG.md",
               "LICENSE",
           }
-          assert len(expected_css) == 38 and len(expected_total) == 43 and actual_files == expected_total, (
+          assert len(expected_css) == 38 and len(expected_total) == 44 and actual_files == expected_total, (
               f"Tarball inventory mismatch.\n"
               f"Missing: {sorted(expected_total - actual_files)}\n"
               f"Extra:   {sorted(actual_files - expected_total)}"
@@ -193,14 +195,45 @@ jobs:
           assert pkg["exports"].get("./tokens") == "./build/tokens/tokens.json", (
               f"Unexpected ./tokens export: {pkg['exports'].get('./tokens')!r}"
           )
-          for key, target in pkg["exports"].items():
-              if "*" in target:
-                  prefix, suffix = target.split("*", 1)
-                  base_dir = pkg_root / prefix
-                  matches = list(base_dir.glob(f"*{suffix}"))
-                  assert matches, f"Wildcard export {key} -> {target} matched no files"
+
+          def verify_export_target(key, target, cond_path=""):
+              label = f"{key} ({cond_path})" if cond_path else key
+              if isinstance(target, str):
+                  if "*" in target:
+                      prefix, suffix = target.split("*", 1)
+                      base_dir = pkg_root / prefix
+                      matches = list(base_dir.glob(f"*{suffix}"))
+                      assert matches, f"Wildcard export {label} -> {target} matched no files"
+                  else:
+                      assert (pkg_root / target).is_file(), f"Export target missing: {label} -> {target}"
+              elif isinstance(target, dict):
+                  assert target, f"Empty conditional export object for {label}"
+                  keys = list(target.keys())
+                  if "types" in target:
+                      assert keys[0] == "types", f"'types' condition must come first for {label}, got {keys}"
+                  assert "default" in target, f"Conditional export for {label} must define a 'default' fallback"
+                  for cond, subtarget in target.items():
+                      sub_path = f"{cond_path}.{cond}" if cond_path else cond
+                      verify_export_target(key, subtarget, sub_path)
               else:
-                  assert (pkg_root / target).is_file(), f"Export target missing: {key} -> {target}"
+                  raise AssertionError(f"Unsupported export target type for {label}: {type(target).__name__}")
+
+          expected_typed_css = {
+              "./css": "./build/css/index.css",
+              "./css/all": "./build/css/all-themes.css",
+              "./css/components": "./build/css/components/index.css",
+          }
+          for css_key, css_target in expected_typed_css.items():
+              entry = pkg["exports"].get(css_key)
+              assert isinstance(entry, dict), f"Expected conditional export object for {css_key}, got {entry!r}"
+              assert list(entry.keys())[0] == "types", f"'types' must be first condition for {css_key}"
+              assert entry.get("types") == "./types/css-side-effect.d.mts", f"Unexpected types target for {css_key}: {entry!r}"
+              assert entry.get("style") == css_target and entry.get("default") == css_target, (
+                  f"Unexpected CSS targets for {css_key}: {entry!r}"
+              )
+
+          for key, target in pkg["exports"].items():
+              verify_export_target(key, target)
 
           tokens_bundle = json.loads((pkg_root / "build/tokens/tokens.json").read_text(encoding="utf-8"))
           assert tuple(tokens_bundle.keys()) == ("primitive", "semantic", "component"), (
