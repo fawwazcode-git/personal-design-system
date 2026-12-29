@@ -3,8 +3,8 @@
 Operational guide for consuming `@fawwazcode-git/personal-design-system` CSS and JSON distributions in applications, and for validating tokens, building resolved themes, and running strict WCAG 2.2 accessibility audits in the repository.
 
 > **Start Here by Role:**
-> - **External npm Consumers (no Python required):** Jump directly to [§5.5 Layered CSS Custom Properties](#55-build--consume-layered-css-custom-properties-buildcss) and [§5.6 npm Package Installation & Exports](#56-npm-package-installation--exports-fawwazcode-gitpersonal-design-system), then reference [§7 Theme Configuration](#7-theme-configuration) and [§10 Component State Contract](#10-component-state-contract).
-> - **Repository Maintainers (Python 3.10+ CLI):** Start at [§1 Prerequisites & Setup](#1-prerequisites--setup) through [§6 Running Strict Accessibility Audits](#6-running-strict-accessibility-audits).
+> - **External npm Consumers (no Python required):** Jump directly to [§5.5 Layered CSS Custom Properties](#55-build--consume-layered-css-custom-properties-buildcss) and [§5.6 npm Package Installation & Exports](#56-npm-package-installation--exports-fawwazcode-gitpersonal-design-system), then reference [§7 Theme Configuration](#7-theme-configuration), [§10 Component State Contract](#10-component-state-contract), and [§12.1 Consumer Troubleshooting](#121-consumer-troubleshooting-npm-package).
+> - **Repository Maintainers (Python 3.10+ CLI):** Start at [§1 Prerequisites & Setup](#1-prerequisites--setup) through [§6 Running Strict Accessibility Audits](#6-running-strict-accessibility-audits) and [§12.2 Maintainer Troubleshooting](#122-maintainer-troubleshooting-repository-cli).
 
 ---
 
@@ -253,7 +253,10 @@ python3 scripts/validate_css.py                          # verifies syntax, @lay
 }
 ```
 
-> **Scoping & Import Order Rules:** Always **co-locate** `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **same theme root element** (`<html>`, `<body>`, or a self-contained nested container). Because `base.css` resets semantic defaults and `components/*.css` re-evaluates component `var()` aliases on `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`, nested partial theme roots (such as `<section data-pds-brand="forestGreen">` or `<section data-pds-mode="light">` inside a dark parent) safely fall back to `theme.registry.default` for omitted attributes without leaking parent colors. When selectively importing individual files (instead of `index.css` or `all-themes.css`), always load `layers.css` **first**. Requires browsers supporting CSS `@layer` (Chrome 99+, Firefox 97+, Safari 15.4+, Edge 99+).
+> **Scoping, Silent Fallback & Import Order Rules:**
+> - **Silent fallback on `/css` (`index.css`):** `index.css` (`@fawwazcode-git/personal-design-system/css`) loads **only** `layers.css`, `base.css`, and `components/index.css` (the default `light` / `corporateBlue` / `pureNeutral` theme). Setting `data-pds-mode="dark"`, `data-pds-brand="..."`, or `data-pds-neutral="..."` without importing `all-themes.css` (`/css/all`) or the matching `modes/*.css` and `brands/*.css` will **silently fall back** to default values with no browser or CSS error.
+> - **Co-located attributes:** Always **co-locate** `data-pds-mode`, `data-pds-brand`, and `data-pds-neutral` on the **same theme root element** (`<html>`, `<body>`, or a self-contained nested container). All attribute values are **case-sensitive `camelCase`** (see §7 or `manifest.json`). Because `base.css` resets semantic defaults and `components/*.css` re-evaluates component `var()` aliases on `:root, [data-pds-mode], [data-pds-brand], [data-pds-neutral]`, nested partial theme roots (such as `<section data-pds-brand="forestGreen">` or `<section data-pds-mode="light">` inside a dark parent) safely fall back to `theme.registry.default` for omitted attributes without leaking parent colors.
+> - **Import order & bundler vs. no-bundler:** When selectively importing individual files (instead of `index.css` or `all-themes.css`), always load `layers.css` **first**. With a CSS bundler, `all-themes.css` inlines its internal `@import` chain at build time; in plain HTML without a bundler, `all-themes.css` chains `35` CSS files via relative `@import` (`29` in `all-themes.css` + `5` in `components/index.css`), so prefer loading selective files (`layers.css`, `base.css`, the required `modes/*.css` / `brands/*.css`, and needed `components/*.css`). Requires browsers supporting CSS `@layer` (Chrome 99+, Firefox 97+, Safari 15.4+, Edge 99+).
 
 ### 5.6 npm Package Installation & Exports (`@fawwazcode-git/personal-design-system`)
 
@@ -263,7 +266,7 @@ Consumers installing the public npm package (`MIT` License, zero runtime depende
 npm install @fawwazcode-git/personal-design-system
 ```
 
-Supported `package.json` export subpaths (mapped directly to `build/css/` and `build/tokens/`):
+Supported `package.json` export subpaths (`12` total, mapped directly to `build/css/`, `build/tokens/`, and `package.json`). Importing the bare package name `@fawwazcode-git/personal-design-system` or unexported internal paths (such as `/build/tokens/tokens.json`) is intentionally rejected with `ERR_PACKAGE_PATH_NOT_EXPORTED`:
 
 | Import Subpath | Package Target | Purpose |
 |---|---|---|
@@ -279,6 +282,20 @@ Supported `package.json` export subpaths (mapped directly to `build/css/` and `b
 | `@fawwazcode-git/personal-design-system/css/components/*.css` | `./build/css/components/*.css` | Individual component alias sheets (`button`, `checkbox`, `input`, `select`, `textarea`) |
 | `@fawwazcode-git/personal-design-system/tokens` | `./build/tokens/tokens.json` | Consolidated DTCG Design Tokens JSON (`414` tokens under `primitive`, `semantic`, `component`; `254` aliases preserved; `120` theme configs excluded) |
 | `@fawwazcode-git/personal-design-system/package.json` | `./package.json` | Package metadata |
+
+**Choosing between `/css`, `/css/all`, and `/tokens`:**
+
+- Use `@fawwazcode-git/personal-design-system/css` for web apps that only need the default theme (`light` / `corporateBlue` / `pureNeutral`).
+- Use `@fawwazcode-git/personal-design-system/css/all` (or selective `/css/layers.css` + `/css/base.css` + `/css/modes/*.css` + `/css/brands/*.css` + `/css/components/*.css`) for web apps that switch mode, brand palette, or neutral profile.
+- Use `@fawwazcode-git/personal-design-system/tokens` for DTCG token pipelines, tooling, or inspection. Unlike `build/themes/*.json` (per-theme resolved values), `/tokens` intentionally preserves all **`254` raw DTCG curly-brace aliases** (`"{primitive...}"`, `"{semantic...}"`) on semantic and component tokens without resolving them — do not pass raw alias strings directly to CSS inline styles in JS.
+
+**Reading the theme index (`@fawwazcode-git/personal-design-system/css/manifest.json`):**
+
+```js
+// Inspect valid brand IDs, mode/component files, layer order, and schema versions locally
+const manifest = require("@fawwazcode-git/personal-design-system/css/manifest.json");
+const brandIds = manifest.files.brands.map((brand) => brand.id); // 20 valid data-pds-brand values
+```
 
 **Consuming the consolidated tokens JSON (`@fawwazcode-git/personal-design-system/tokens`):**
 
@@ -296,9 +313,9 @@ const errorText = tokens.semantic.color.text.error.$value; // "{primitive.color.
 
 `build/tokens/tokens.json` is built deterministically from the `11` authoritative modular source files (`tokens/{primitives,semantic,components}/*.json`) via `python3 scripts/build_tokens.py` (or `npm run build:tokens`). Unlike the modular source files under `tokens/`, `build/tokens/tokens.json` is a generated distribution bundle (gitignored, never edited manually) that preserves all `$value`, `$type`, `$description`, and `254` curly-brace token aliases unchanged without including the `120` theme configurations (`tokens/themes/`).
 
-**Package contents & exclusions:** The published npm tarball contains **43 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`.
+**Package contents & exclusions:** The published npm tarball contains **43 files** (`38` files under `build/css/`, `1` `build/tokens/tokens.json`, plus `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE`). It explicitly excludes `scripts/`, `tokens/`, `build/themes/`, `build/reports/`, `docs/`, `examples/`, `foundations/`, and `.github/`. The package currently ships `0` `.d.ts` TypeScript declaration files.
 
-**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`; initial release `0.1.0`, current release `0.2.0` adding the consolidated `./tokens` export), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
+**Version compatibility:** Package version follows SemVer (`MAJOR.MINOR.PATCH`; initial release `0.1.0`, the `0.2.0` release adding the consolidated `./tokens` export), while `build/css/manifest.json` tracks `cssSchemaVersion: "1.0.0"` and `themeSchemaVersion: "1.0.0"`. Additive tokens, palettes, and components bump package `MINOR` without changing schema version `1.0.0`; breaking variable/attribute/layer/export changes require a schema and package breaking bump. A zero-bundler consumer example lives at [examples/html-smoke/index.html](../examples/html-smoke/index.html).
 
 ---
 
@@ -523,34 +540,65 @@ Design tokens in this repository are **declarative visual contracts**, not execu
 
 ## 12. Troubleshooting
 
-### `audit_theme_accessibility.py` fails with missing theme files
+### 12.1 Consumer Troubleshooting (npm Package)
+
+#### `ERR_PACKAGE_PATH_NOT_EXPORTED` when importing the package
+- **Cause:** Importing the bare package name (`@fawwazcode-git/personal-design-system`) or an unexported internal path (such as `@fawwazcode-git/personal-design-system/build/tokens/tokens.json` or `/build/css/index.css`). The package intentionally omits a `"."` main entry and restricts access to its `12` explicit subpath exports.
+- **Fix:** Use one of the `12` documented export subpaths in §5.6 (for example `@fawwazcode-git/personal-design-system/css/all`, `@fawwazcode-git/personal-design-system/css`, `@fawwazcode-git/personal-design-system/tokens`, or `@fawwazcode-git/personal-design-system/css/manifest.json`).
+
+#### `data-pds-mode="dark"`, `data-pds-brand`, or `data-pds-neutral` has no visual effect (silent fallback)
+- **Cause 1:** You imported `@fawwazcode-git/personal-design-system/css` (`build/css/index.css`), which contains **only** the default theme (`light` / `corporateBlue` / `pureNeutral`) and does not include `modes/*.css` or `brands/*.css`.
+- **Cause 2:** A typo or wrong casing in an attribute value (values are case-sensitive `camelCase`, e.g., `modernSaas` not `modernSaaS`, `digitalViolet` not `digital-violet`), or the attributes are split across different parent/child elements instead of co-located on the same theme root.
+- **Fix:** Import `@fawwazcode-git/personal-design-system/css/all` (or selectively import `layers.css`, `base.css`, and the specific `modes/*.css` / `brands/*.css` files), verify exact IDs in §7 or `@fawwazcode-git/personal-design-system/css/manifest.json`, and place all active `data-pds-*` attributes on the same element.
+
+#### Unexpected CSS override order when using selective imports
+- **Cause:** Importing `modes/*.css`, `brands/*.css`, `base.css`, or `components/*.css` before `layers.css`, allowing browser layer declaration order to depend on file load order.
+- **Fix:** Always import `@fawwazcode-git/personal-design-system/css/layers.css` first.
+
+#### `@fawwazcode-git/personal-design-system/tokens` returns `"{primitive...}"` or `"{semantic...}"` strings instead of HEX or pixel values
+- **Cause:** By design, `/tokens` distributes the consolidated DTCG source contract with all `254` semantic and component token aliases preserved unresolved (and excludes the `120` theme configurations).
+- **Fix:** For web styling, consume CSS Custom Properties via `/css` or `/css/all` (`var(--pds-semantic-*)`, `var(--pds-component-*)`). If you need resolved per-theme JSON values, download `pds-themes-json-v*.tar.gz` from GitHub Releases or run `scripts/build_theme.py` in the repository.
+
+#### ESM `import ... from "@fawwazcode-git/personal-design-system/tokens"` fails with a JSON import attribute syntax or module error
+- **Cause:** Static ESM JSON imports require `with { type: "json" }` (stable by default in Node.js `v18.20.5+`, `v20.18.3+`, `v22.12.0+`, `v23.1.0+`, and `24+`).
+- **Fix:** Include `with { type: "json" }` on supported Node.js versions, or load the file via CommonJS `require("@fawwazcode-git/personal-design-system/tokens")` / `fs.readFileSync(require.resolve(...))`.
+
+#### TypeScript type declarations not found
+- **Cause:** `@fawwazcode-git/personal-design-system` does not currently ship `.d.ts` files (`0` `.d.ts` files in the npm package).
+- **Fix:** Do not assume built-in TypeScript declarations are bundled; handle CSS/JSON module resolution according to your project's own TypeScript/bundler configuration.
+
+---
+
+### 12.2 Maintainer Troubleshooting (Repository CLI)
+
+#### `audit_theme_accessibility.py` fails with missing theme files
 - **Cause:** `build/themes/` is empty or stale (for example, right after cloning, since `build/` is gitignored).
 - **Fix:** Run `python3 scripts/build_theme.py --all` before running `python3 scripts/audit_theme_accessibility.py --strict`.
 
-### `THEME BUILD FAILED: Unsupported mode / Unknown category / Unknown palette / Unknown neutral profile`
+#### `THEME BUILD FAILED: Unsupported mode / Unknown category / Unknown palette / Unknown neutral profile`
 - **Cause:** One of `--mode`, `--category`, `--palette`, or `--neutral` does not match an identifier in [tokens/themes/themes.json](../tokens/themes/themes.json) (all identifiers are case-sensitive `camelCase`).
 - **Fix:** Check Section 7 above or inspect `tokens/themes/themes.json` for exact spelling (e.g., `modernSaas`, not `modernSaaS`; `technologyCorporate`, not `technology-corporate`).
 
-### `validate_components.py` fails with `VAL-004` or `VAL-007`
+#### `validate_components.py` fails with `VAL-004` or `VAL-007`
 - **Cause:** A component token uses a raw literal value (e.g., `"#FFFFFF"` or `"8px"`), a `{primitive.*}` reference, a `{component.*}` reference, or a missing `{semantic.*}` path.
 - **Fix:** Replace the `$value` with an existing `{semantic.*}` reference whose effective `$type` matches the component token's `$type` (`VAL-011`).
 
-### `validate_primitives.py` or `validate_components.py` fails with `VAL-009` (duplicate key) or `VAL-006` (naming)
+#### `validate_primitives.py` or `validate_components.py` fails with `VAL-009` (duplicate key) or `VAL-006` (naming)
 - **Cause:** A JSON object contains duplicate property names or a non-`camelCase` key (such as `snake_case`, `kebab-case`, or forbidden characters `$`, `{`, `}`, `.`).
 - **Fix:** Remove the duplicate key or rename the token/group key to strict `camelCase`.
 
-### `validate_primitives.py` fails with `VAL-007` on a color token
+#### `validate_primitives.py` fails with `VAL-007` on a color token
 - **Cause:** The `components` sRGB float array `[r, g, b]` does not match the `hex` value (or `colorSpace` is not `"srgb"`).
 - **Fix:** Ensure `components` contains normalized sRGB values in `[0, 1]` corresponding to the 6-digit `#RRGGBB` hex string.
 
-### `build_theme.py` fails with `Invalid --output-dir`
+#### `build_theme.py` fails with `Invalid --output-dir`
 - **Cause:** The `--output-dir` path is an ancestor of the repository root (`..`, `../..`, `~`), is inside the repository outside `build/`, targets `build/` itself with `--all`, resolves (through a symlink, including a symlinked `build/`) into any of those prohibited paths, is empty or contains a null byte, is the filesystem root, or exists (or has an ancestor) that is not a directory.
 - **Fix:** Use the default `build/themes/`, a subdirectory under `build/` (for example `build/custom`), or a non-ancestor directory outside the repository. See §5.4.
 
-### `build_theme.py` fails with an ownership or semantic contract error
+#### `build_theme.py` fails with an ownership or semantic contract error
 - **Cause:** A brand palette or neutral profile attempts to reference outside `primitive.color.brandPalettes.*` / `primitive.color.neutralProfiles.*`, or a mode file overrides an invalid semantic path or incompatible type.
 - **Fix:** Keep brand/neutral configurations strictly mapped to their respective primitive namespaces, and ensure mode overrides only target existing semantic paths with matching `$type`.
 
-### `audit_theme_accessibility.py --strict` exits with status `1`
+#### `audit_theme_accessibility.py --strict` exits with status `1`
 - **Cause:** One or more required foreground/background pairs fell below WCAG 2.2 AA thresholds (`4.5:1` for normal text, `3.0:1` for UI borders/indicators/focus rings).
 - **Fix:** Inspect `build/reports/accessibility-audit.md` or `build/reports/accessibility-audit.json` to locate the failing theme combination and token pair, adjust the underlying semantic or mode mapping, rebuild with `python3 scripts/build_theme.py --all`, and re-run `--strict`.

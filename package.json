@@ -1,6 +1,6 @@
 {
   "name": "@fawwazcode-git/personal-design-system",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Framework-agnostic DTCG design tokens distributed as contrast-preserving layered CSS Custom Properties and a consolidated DTCG Design Tokens JSON bundle.",
   "license": "MIT",
   "author": "Muhammad Ghani Al Fawwazi",

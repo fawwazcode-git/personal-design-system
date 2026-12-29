@@ -13,6 +13,17 @@ _No unreleased changes recorded yet._
 
 ---
 
+## [0.2.1] - 2026-12-29
+
+**Release Scope:** Consumer Documentation & Developer Experience Patch (`@fawwazcode-git/personal-design-system@0.2.1`, `MIT` License, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`). No changes to source tokens (`414`), aliases (`254`), theme combinations (`120`), CSS outputs (`38`), package exports (`12`), or tarball file count (`43`).
+
+### Changed
+- **Consumer-First npm Onboarding ([README.md](README.md)):** Restructured `README.md` (including the `4b41e8a` documentation alignment and Phase A DX remediation) so npm installation, first-use HTML/CSS examples (`--pds-semantic-*` and `--pds-component-*`), and ESM/CommonJS `/tokens` usage appear first for external consumers, with Maintainer Quick Start and Repository Structure placed afterward; converted non-tarball links (`docs/`, `tokens/`, `foundations/`, `examples/`) to absolute GitHub URLs so they remain accessible from npm and `node_modules/`.
+- **Theme Configuration & Export Guidance ([README.md](README.md), [docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md)):** Added explicit guidance comparing `/css`, `/css/all`, and `/tokens`, documented the silent fallback behavior when using `/css` (default-only) with `data-pds-mode`/`data-pds-brand`/`data-pds-neutral`, added the complete reference of `2` modes, `3` neutral profiles, and `20` case-sensitive `camelCase` brand palette IDs, documented `@fawwazcode-git/personal-design-system/css/manifest.json` as the local machine-readable theme index, clarified that `/tokens` preserves `254` raw DTCG curly-brace aliases (unresolved), added bundler vs. no-bundler CSS loading guidance, and listed all `12` package exports alongside browser/Node.js/Python/TypeScript compatibility notes.
+- **Consumer Troubleshooting ([docs/USAGE-AND-THEME-GUIDE.md](docs/USAGE-AND-THEME-GUIDE.md), [README.md](README.md)):** Added §12.1 *Consumer Troubleshooting (npm Package)* covering `ERR_PACKAGE_PATH_NOT_EXPORTED` on bare/internal imports, silent theme fallback, selective import `layers.css` ordering, raw DTCG aliases in `/tokens`, ESM JSON import attribute requirements, and the absence of bundled `.d.ts` declarations, while preserving §12.2 *Maintainer Troubleshooting (Repository CLI)*.
+
+---
+
 ## [0.2.0] - 2026-12-28
 
 **Release Scope:** Consolidated Design Tokens JSON Bundle (`@fawwazcode-git/personal-design-system@0.2.0`, `MIT` License, `cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`).
