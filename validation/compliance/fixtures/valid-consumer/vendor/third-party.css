@@ -1,0 +1,5 @@
+/* Third-party vendor stylesheet that must be ignored by the compliance validator */
+.vendor-btn {
+  color: #ff0000;
+  background: var(--pds-semantic-color-nonexistent-vendor);
+}

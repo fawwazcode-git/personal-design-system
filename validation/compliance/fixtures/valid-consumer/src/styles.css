@@ -1,0 +1,56 @@
+@import "@fawwazcode-git/personal-design-system/css/all";
+
+:root {
+  --app-sidebar-width: 260px;
+  --brand-logo-gold: #D4AF37;
+}
+
+body {
+  background: var(--pds-semantic-color-surface-canvas);
+  color: var(--pds-semantic-color-text-primary);
+  font-family: var(--pds-semantic-typography-font-family-body);
+}
+
+.page-card {
+  background: var(--pds-semantic-color-surface-default);
+  border: var(--pds-semantic-dimension-border-width-default) solid
+    var(--pds-semantic-color-border-subtle);
+  border-radius: var(--pds-semantic-dimension-radius-large);
+  padding: var(--pds-semantic-dimension-inset-spacious);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.btn-primary {
+  background: var(--pds-component-button-variant-primary-default-background);
+  color: var(--pds-component-button-variant-primary-default-text);
+  border: var(--pds-component-button-variant-primary-border-width) solid
+    var(--pds-component-button-variant-primary-default-border);
+  border-radius: var(--pds-component-button-base-radius);
+  padding: var(--pds-component-button-base-padding-vertical)
+    var(--pds-component-button-base-padding-horizontal);
+}
+
+.btn-primary:focus-visible {
+  outline: var(--pds-component-button-base-focus-ring-width) solid
+    var(--pds-component-button-base-state-focus-ring);
+  outline-offset: var(--pds-component-button-base-focus-ring-offset);
+}
+
+.icon-reset {
+  background: transparent;
+  color: currentColor;
+  border-color: inherit;
+}
+
+.hero-asset {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ff0000'/%3E") no-repeat center;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.6));
+}
+
+.logo-mark {
+  /* pds-ignore-color: registered partner logo color */
+  color: #D4AF37;
+}

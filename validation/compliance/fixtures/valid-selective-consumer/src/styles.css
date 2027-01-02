@@ -1,0 +1,10 @@
+@import "@fawwazcode-git/personal-design-system/css/layers.css";
+@import "@fawwazcode-git/personal-design-system/css/base.css";
+@import "@fawwazcode-git/personal-design-system/css/modes/dark-warmNeutral.css";
+@import "@fawwazcode-git/personal-design-system/css/brands/forestGreen.css";
+@import "@fawwazcode-git/personal-design-system/css/components/button.css";
+
+.btn {
+  background: var(--pds-component-button-variant-primary-default-background);
+  color: var(--pds-component-button-variant-primary-default-text);
+}

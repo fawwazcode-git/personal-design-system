@@ -1,0 +1,11 @@
+@import "@fawwazcode-git/personal-design-system/css";
+
+body {
+  background: var(--pds-semantic-color-surface-canvas);
+  color: var(--pds-semantic-color-text-primary);
+}
+
+.btn {
+  background: var(--pds-component-button-variant-primary-default-background);
+  color: var(--pds-component-button-variant-primary-default-text);
+}

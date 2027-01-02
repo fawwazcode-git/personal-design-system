@@ -1,0 +1,15 @@
+@import "@fawwazcode-git/personal-design-system";
+@import "@fawwazcode-git/personal-design-system/css/base.css";
+@import "@fawwazcode-git/personal-design-system/css/primitives.css";
+
+.broken {
+  color: var(--pds-semantic-color-text-link);
+  background: var(--pds-internal-primitive-color-blue-scale600);
+  border-color: var(--pds-component-card-border);
+  outline-color: var(--pds-component-button-variant-ghost-background);
+}
+
+.hardcoded {
+  color: #171717;
+  border: 1px solid red;
+}

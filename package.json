@@ -73,6 +73,8 @@
     "validate:css": "python3 scripts/validate_css.py",
     "build:css-reference": "python3 scripts/build_css_reference.py",
     "validate:css-reference": "python3 scripts/build_css_reference.py --check",
+    "validate:compliance": "python3 scripts/validate_pds_compliance.py",
+    "test:compliance": "python3 -m unittest discover -s validation/compliance -v",
     "build": "npm run build:tokens && npm run build:themes && npm run build:css",
     "validate": "npm run validate:primitives && npm run validate:components && npm run build:tokens && npm run build:themes && npm run audit:a11y && npm run build:css && npm run validate:css && npm run validate:css-reference"
   }
