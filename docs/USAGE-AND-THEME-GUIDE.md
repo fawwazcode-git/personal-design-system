@@ -11,7 +11,7 @@ Operational guide for consuming `@fawwazcode-git/personal-design-system` CSS and
 ## 1. Prerequisites & Setup
 
 - **Python:** Python **3.10+** (`python3`).
-- **Dependencies:** None. All seven CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
+- **Dependencies:** None. All eight CLI scripts in `scripts/` use the Python standard library exclusively (`argparse`, `json`, `pathlib`, `re`, `tempfile`, etc.).
 - **Working Directory:** Run commands from the repository root (`personal-design-system/`).
 - **Generated Directory:** Build outputs and audit reports are written to `build/` (`build/tokens/`, `build/themes/`, `build/css/`, and `build/reports/`), which is gitignored and regenerated deterministically from `tokens/`.
 
@@ -35,6 +35,7 @@ python3 scripts/build_theme.py --all
 python3 scripts/audit_theme_accessibility.py --strict
 python3 scripts/build_css.py
 python3 scripts/validate_css.py
+python3 scripts/build_css_reference.py --check
 ```
 
 Expected results on a clean baseline:
@@ -46,6 +47,7 @@ Expected results on a clean baseline:
 - Accessibility audit (`--strict`): `120 / 120` themes PASS, `10,920 / 10,920` required contrast pairs PASS, `0` FAIL.
 - CSS build: `38` files (`37` CSS + `manifest.json`) written to `build/css/`, covering all `120` themes.
 - CSS validation: `160 / 160` primitive parity, `30,480 / 30,480` theme parity (`14,160` semantic + `16,320` component), `0` errors PASS.
+- CSS variable reference check: `254 / 254` public CSS variables (`118` semantic + `136` component), `0` errors PASS.
 
 ---
 

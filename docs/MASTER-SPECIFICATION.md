@@ -4,9 +4,9 @@
 | Metadata | Value |
 |---|---|
 | Document Type | Master Specification |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Active Conceptual Specification (MVP Token Layer Implemented) |
-| Last Updated | 2026-12-28 |
+| Last Updated | 2027-01-02 |
 | Design Direction | Modern Minimalist |
 | Design Approach | Adaptive |
 | Color Approach | Balanced |
@@ -70,8 +70,8 @@ The conceptual system spans eight layers (with current MVP implementation status
 4. Design Profiles *(conceptual guidance in Part 4)*.
 5. Medium-Specific Architecture *(conceptual guidance in Part 5)*.
 6. Governance & AI Rules *(conceptual rules in Part 6 + operational agent guide in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
-7. Validation & QA *(**Partially Implemented:** automated token validators + strict WCAG 2.2 AA contrast audit across 120 themes; manual UI/browser QA remains consumer responsibility)*.
-8. AI Skill *(**Planned / Not Implemented:** `SKILL.md` not yet created; operational agent instructions live in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
+7. Validation & QA *(**Partially Implemented:** automated token validators, strict WCAG 2.2 AA contrast audit across 120 themes, M8.1 static PDS compliance validator [`scripts/validate_pds_compliance.py`], and M8.2 empirical consumer validation PASS; full manual WCAG 2.2 AA certification, assistive technology testing, and negative-control consumer compliance testing remain outstanding)*.
+8. AI Skill *(**Implemented — Repository-Only, M6–M8 Complete:** `skills/personal-design-system/SKILL.md` registered via `.agents/skills.json`, verified in Google Antigravity [M7] and empirically validated [M8.2]; operational rules in [AGENTS.md](../AGENTS.md) and [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md))*.
 
 ---
 
@@ -1158,22 +1158,28 @@ Current repository source-of-truth structure:
 - Modular DTCG JSON files under `tokens/` (`414` source tokens across Primitive, Semantic, and Component layers plus `tokens/themes/themes.json`) are authoritative for implemented token values.
 - Generated distribution outputs (gitignored; never edited manually) include the consolidated DTCG Design Tokens JSON bundle in `build/tokens/tokens.json` (`scripts/build_tokens.py`, exported via `@fawwazcode-git/personal-design-system/tokens`; `414` tokens under `primitive`, `semantic`, `component` with `254` aliases preserved and `120` theme configurations excluded), per-theme resolved JSON files in `build/themes/*.json` (`scripts/build_theme.py`), and layered CSS Custom Properties in `build/css/` (`scripts/build_css.py` / `scripts/validate_css.py`).
 - Markdown documents explain rules, architecture, and operational workflows.
-- Operational AI agent guidance currently lives in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md) (`SKILL.md` is **Planned / Not Implemented**).
+- Operational AI agent guidance lives in [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md) alongside repository-level maintainer rules in [AGENTS.md](../AGENTS.md), the Google Antigravity consumer skill in [skills/personal-design-system/SKILL.md](../skills/personal-design-system/SKILL.md) (via [.agents/skills.json](../.agents/skills.json)), and the static compliance validator in [scripts/validate_pds_compliance.py](../scripts/validate_pds_compliance.py) (all repository-only; excluded from the `44`-file `v0.3.0` npm tarball per `DEC-101`).
 - Consumer UI implementations remain separate from this token specification repository.
 
 ## Supporting Documents
 
 1. [README.md](../README.md)
-2. [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md)
-3. [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md)
-4. [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md)
-5. [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md)
-6. [DECISION-REGISTER.md](DECISION-REGISTER.md)
-7. [CHANGELOG.md](../CHANGELOG.md)
+2. [AGENTS.md](../AGENTS.md)
+3. [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md)
+4. [INTEGRATION-RECIPES.md](INTEGRATION-RECIPES.md)
+5. [CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md)
+6. [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md)
+7. [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md)
+8. [COMPLIANCE-VALIDATOR.md](COMPLIANCE-VALIDATOR.md)
+9. [M8.1-COMPLIANCE-VALIDATOR-REPORT.md](M8.1-COMPLIANCE-VALIDATOR-REPORT.md)
+10. [M8.2-EMPIRICAL-VALIDATION-REPORT.md](M8.2-EMPIRICAL-VALIDATION-REPORT.md)
+11. [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md)
+12. [DECISION-REGISTER.md](DECISION-REGISTER.md)
+13. [CHANGELOG.md](../CHANGELOG.md)
 
 ## Current Document Status
 
-**Active Conceptual Specification (MVP Token & Theme Layer Implemented).**
+**Active Conceptual Specification (MVP Token & Theme Layer Implemented; AI Agent Integration M6–M8 Complete).**
 
-- **Implemented & Automated-Validated:** `160` Primitive tokens, `118` Semantic tokens, `136` Component tokens (Button, Checkbox, Input, Select, Textarea v1), consolidated DTCG Design Tokens JSON bundle (`scripts/build_tokens.py` → `build/tokens/tokens.json`, `414` tokens, `254` aliases preserved, exported via `./tokens`), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), contrast-preserving layered CSS Custom Properties generator and 120-theme parity validator (`scripts/build_css.py`, `scripts/validate_css.py` → `build/css/`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), and strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS).
-- **Planned / Not Implemented:** Additional platform transformers (`TypeScript`, `Dart`), JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, `SKILL.md`, and real-project UI/assistive-technology testing.
+- **Implemented & Validated:** `160` Primitive tokens, `118` Semantic tokens, `136` Component tokens (Button, Checkbox, Input, Select, Textarea v1), consolidated DTCG Design Tokens JSON bundle (`scripts/build_tokens.py` → `build/tokens/tokens.json`, `414` tokens, `254` aliases preserved, exported via `./tokens`), `120`-combination deterministic JSON theme builder (`scripts/build_theme.py`), contrast-preserving layered CSS Custom Properties generator and 120-theme parity validator (`scripts/build_css.py`, `scripts/validate_css.py` → `build/css/`), primitive/component validators (`scripts/validate_primitives.py`, `scripts/validate_components.py`), strict WCAG 2.2 AA contrast audit (`scripts/audit_theme_accessibility.py --strict`, `120/120` themes PASS), and repository-only AI Agent Integration **M6–M8** (`AGENTS.md`, upgraded `docs/AI-AGENT-USAGE.md`, `skills/personal-design-system/SKILL.md`, `.agents/skills.json`, `scripts/validate_pds_compliance.py`, and M8.2 empirical consumer validation — all PASS).
+- **Planned / Not Implemented & Outstanding Verification Boundaries:** Additional platform transformers (`TypeScript`, `Dart`), JSON Pointer (`$ref`) and DTCG Resolver Module 2025.10 standard resolver documents, shadow/elevation/opacity/motion/layout/breakpoint JSON tokens, production UI framework components, full manual WCAG 2.2 AA certification, assistive technology testing (screen readers, `200%` text-only zoom, forced-colors mode), and negative-control empirical consumer compliance testing.

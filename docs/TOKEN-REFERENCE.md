@@ -4,9 +4,9 @@
 | Metadata | Value |
 |---|---|
 | Document Type | Token Reference |
-| Version | 0.1.0 |
+| Version | 0.3.0 |
 | Status | Active MVP Reference |
-| Last Updated | 2026-12-26 |
+| Last Updated | 2027-01-02 |
 | Related Documents | [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [USAGE-AND-THEME-GUIDE.md](USAGE-AND-THEME-GUIDE.md), [CSS-VARIABLE-REFERENCE.md](CSS-VARIABLE-REFERENCE.md), [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md) |
 | Token Architecture | Primitive → Semantic → Component (with Composable Themes) |
 | Source Format | DTCG Design Tokens Format Module 2025.10 (JSON) |

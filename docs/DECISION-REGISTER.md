@@ -4,10 +4,10 @@
 | Metadata | Value |
 |---|---|
 | Document Type | Decision Register |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Active MVP Register |
-| Last Updated | 2026-12-28 |
-| Related Documents | [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) |
+| Last Updated | 2027-01-02 |
+| Related Documents | [AGENTS.md](../AGENTS.md), [AI-AGENT-USAGE.md](AI-AGENT-USAGE.md), [MASTER-SPECIFICATION.md](MASTER-SPECIFICATION.md), [TOKEN-ARCHITECTURE-SPECIFICATION.md](../tokens/TOKEN-ARCHITECTURE-SPECIFICATION.md), [TOKEN-REFERENCE.md](TOKEN-REFERENCE.md) |
 | Purpose | Record and track approved design, architecture, and implementation decisions |
 
 ---
@@ -163,7 +163,7 @@
 | DEC-073 | Performance | Validate efficiency and relevant performance metrics | Approved Draft *(Consumer UI Pending)* |
 | DEC-074 | Profile Compliance | Validate design intent and contextual adaptation | Approved Draft *(Conceptual)* |
 | DEC-075 | Content Quality | Validate accuracy, clarity, and relevance | Approved Draft |
-| DEC-076 | AI Compliance | Validate AI adherence to system rules | Approved Draft |
+| DEC-076 | AI Compliance | Validate AI adherence to system rules | Partially Implemented *(Static compliance validator implemented & fixture-tested in M8.1 [`scripts/validate_pds_compliance.py`]; positive-control empirical consumer validation PASS in M8.2 [`docs/M8.2-EMPIRICAL-VALIDATION-REPORT.md`]; negative-control empirical testing & assistive-tech audits Pending)* |
 | DEC-077 | Release Readiness | Release only after required verification | Partially Implemented *(Applied to token/component releases via validation gates)* |
 
 ---
@@ -175,7 +175,7 @@
 | DEC-078 | Token Layers | Primitive → Semantic → Component | Implemented (Automated Validated) |
 | DEC-079 | Token Source | JSON DTCG (Format Module 2025.10 baseline) | Implemented (Automated Validated) *(Curly-brace aliases active; `$ref` & Resolver doc Planned via DEC-096)* |
 | DEC-080 | Documentation Format | Markdown | Implemented |
-| DEC-081 | AI Instruction Entry Point | `SKILL.md` | Approved Draft *(Planned / Not Implemented; interim guide in `docs/AI-AGENT-USAGE.md`)* |
+| DEC-081 | AI Instruction Entry Point | `SKILL.md` | Implemented *(M7 `skills/personal-design-system/SKILL.md` & `.agents/skills.json` verified in Google Antigravity and empirically validated in M8.2; repository-only per `DEC-101`)* |
 | DEC-082 | CSS Implementation | Generated CSS Custom Properties | Implemented (Automated Validated) *(via DEC-098; `scripts/build_css.py` + `scripts/validate_css.py` → `build/css/`)* |
 | DEC-083 | Repository Source of Truth | GitHub repository after publication | Implemented *(Active on `main`)* |
 | DEC-084 | AI Integration | Core + Skill + Integration Adapter | Approved Draft *(Planned / Not Implemented)* |
@@ -184,9 +184,9 @@
 
 ---
 
-## 12. Implemented Architecture & MVP Decisions (`DEC-087` – `DEC-100`)
+## 12. Implemented & Active Architecture and Governance Decisions (`DEC-087` – `DEC-101`)
 
-These records document actual implementation decisions verified in repository Git history and automated validation suites.
+These records document implemented MVP decisions alongside active architecture and governance decisions. Each row's **Evidence** and **Status** columns indicate its verification basis — distinguishing architecture and governance decisions (including repository documentation and boundary decisions that may be uncommitted) from implementation evidence backed by repository Git history and automated validation suites.
 
 | ID | Decision | Approved & Implemented Standard | Supersedes / Refines | Evidence | Status |
 |---|---|---|---|---|---|
@@ -204,14 +204,15 @@ These records document actual implementation decisions verified in repository Gi
 | DEC-098 | Contrast-Preserving Layered CSS Custom Properties Distribution | Generate `38` deterministic CSS distribution files under `build/css/` (`cssSchemaVersion: "1.0.0"`, `themeSchemaVersion: "1.0.0"`) using five CSS Cascade Layers (`pds.primitives`, `pds.base`, `pds.mode`, `pds.brand`, `pds.components`), `--pds-{semantic,component,internal-primitive}-*` naming, co-located `data-pds-{mode,brand,neutral}` theme-root selection with default-attribute fallbacks and scoped component alias re-evaluation, and explicit 3-way `(mode, brand, neutral)` handling for the four WCAG-coupled action foreground tokens; validate all `120` themes (`30,480/30,480` parity) and `160/160` primitives via Python stdlib | Implements `DEC-082`; refines `DEC-096` | `92311cb` (`scripts/build_css.py`, `scripts/validate_css.py`), `30,480/30,480` parity PASS, SHA-256 deterministic | Implemented (Automated Validated) |
 | DEC-099 | Public npm CSS Packaging, MIT License & Release Automation | Distribute prebuilt `build/css/` (`38` files) as public npm package `@fawwazcode-git/personal-design-system` (`0.1.0`, MIT License, Copyright 2026 Muhammad Ghani Al Fawwazi, zero runtime dependencies, `"sideEffects": ["**/*.css"]`, explicit `"exports"` and `"files"` allowlist excluding `scripts/`, `tokens/`, `build/themes/`, `build/reports/`) with GitHub Actions CI & tag-triggered release gates (`.github/workflows/{ci,release}.yml`) and plain-HTML smoke test (`examples/html-smoke/index.html`); keep Python stdlib scripts as internal maintainer/CI tooling only | Implements `DEC-056`, `DEC-077`; extends `DEC-098` | `2dde9c2`, `998c3a0`, `c931746` (`LICENSE`, `package.json`, `.github/workflows/`, `examples/html-smoke/index.html`) | Implemented (Automated Validated) |
 | DEC-100 | Consolidated DTCG Design Tokens JSON Bundle (`build/tokens/tokens.json`) | Generate a deterministic consolidated DTCG JSON bundle at `build/tokens/tokens.json` via `scripts/build_tokens.py` by merging the `11` authoritative modular source files under `primitive`, `semantic`, and `component` root groups (`414` tokens: `160` primitive, `118` semantic, `136` component), preserving all `$value`/`$type`/`$description` metadata and `254` curly-brace token aliases unchanged while keeping the `120` theme configurations separate; expose via `@fawwazcode-git/personal-design-system/tokens` (`./tokens`) in `package.json` (`43` tarball files total) | Refines `DEC-096`, `DEC-099` | `f0fb2e7` (tag `v0.2.0`, `scripts/build_tokens.py`, `package.json`, `.github/workflows/{ci,release}.yml`, CI run `52301390945`, Release run `52303525895`, npm `@0.2.0` SLSA provenance) | Implemented (Automated Validated) |
+| DEC-101 | AI Agent Integration Architecture & Repository-Only M6–M8 Boundary | Structure AI agent integration around two explicit personas — **Repository Maintainer Agent** (governed by root `AGENTS.md` and `docs/AI-AGENT-USAGE.md` Part B) and **External Consumer / Vibe-Coding Agent** (governed by `docs/AI-AGENT-USAGE.md` Part A and `skills/personal-design-system/SKILL.md`, CSS-first over npm exports without assuming `tokens/`, `scripts/`, or `build/themes/` exist locally). Upgrade `docs/AI-AGENT-USAGE.md` in place rather than creating a duplicate `AI-AGENT-GUIDE.md`. Keep M6–M8 deliverables repository-only (do not bundle `skills/`, `.agents/`, or the compliance validator into the npm package) and preserve the `v0.3.0` `44`-file npm tarball contract and `12` package exports until any separately approved future release. Initiative status — **M6–M8 COMPLETE:** **M6** (`AGENTS.md`, upgraded `docs/AI-AGENT-USAGE.md`, doc drift fixes — **PASS**), **M7** (`skills/personal-design-system/SKILL.md` + `.agents/skills.json` verified in Google Antigravity — **PASS**), **M8.1** (`scripts/validate_pds_compliance.py` + `8/8` fixture tests + `docs/COMPLIANCE-VALIDATOR.md` — **PASS**), **M8.2** (empirical vibe-coding consumer validation in isolated project consuming published `@0.3.0` — **PASS**, preserving explicit limitations: no full manual WCAG 2.2 AA certification, assistive technology testing outstanding, and negative-control consumer compliance testing not yet established) | Refines `DEC-061`, `DEC-062`, `DEC-076`, `DEC-081`, `DEC-084`, `DEC-096`, `DEC-099` | `AGENTS.md`, `docs/AI-AGENT-USAGE.md`, `.agents/skills.json`, `skills/personal-design-system/SKILL.md`, `scripts/validate_pds_compliance.py`, `docs/COMPLIANCE-VALIDATOR.md`, `docs/M8.1-COMPLIANCE-VALIDATOR-REPORT.md`, `docs/M8.2-EMPIRICAL-VALIDATION-REPORT.md` (M6–M8 COMPLETE; uncommitted) | Implemented |
 
 ---
 
 ## 13. Decision ID & Change Policy
 
 - `DEC-001` through `DEC-086` were assigned during initial documentation consolidation (`879ad78`) and are preserved intact.
-- `DEC-087` through `DEC-100` record verified MVP implementation decisions and explicit supersessions.
-- Future decisions must receive sequential unique IDs (`DEC-101+`). Existing IDs must never be silently reused, deleted, or renumbered.
+- `DEC-087` through `DEC-101` record verified MVP implementation and active architectural decisions and explicit supersessions.
+- Future decisions must receive sequential unique IDs (`DEC-102+`). Existing IDs must never be silently reused, deleted, or renumbered.
 - Every meaningful change must record: Decision ID, previous decision, proposed change, reason, impact analysis, approval status, version, date, and related documents. AI agents must not silently alter approved decisions.
 
 ---
@@ -220,10 +221,10 @@ These records document actual implementation decisions verified in repository Gi
 
 | Metric | Count |
 |---|---:|
-| **Total Decision Records (`DEC-001` – `DEC-100`)** | **100** |
-| Implemented / Implemented (Automated Validated) | 30 |
-| Partially Implemented | 12 |
-| Approved Draft *(Conceptual / Planned / Pending Implementation)* | 50 |
+| **Total Decision Records (`DEC-001` – `DEC-101`)** | **101** |
+| Implemented / Implemented (Automated Validated) | 32 |
+| Partially Implemented | 13 |
+| Approved Draft *(Conceptual / Planned / Pending Implementation)* | 48 |
 | Superseded / Scoped *(Preserved Historical Records linked to `DEC-087`–`DEC-093`)* | 8 |
 | Rejected | 0 |
 
